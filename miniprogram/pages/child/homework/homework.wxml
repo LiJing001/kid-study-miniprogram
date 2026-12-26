@@ -122,7 +122,7 @@
 <view class="rv-page" wx:elif="{{mode === 'review'}}">
     <text class="rv-eyebrow">这一步做好啦 · 回听词语</text>
     <text class="rv-title">{{stepTitle}}</text>
-    <text class="rv-sub">{{reviewTotalText}}，点一个词再听一遍，也可以从头往下听。</text>
+    <text class="rv-sub">{{reviewTotalText}}，点一个词再听一遍，也可以从头往下听；想再自己写一遍就点「重新听写」。</text>
     <view class="rv-group" wx:for="{{reviewGroups}}" wx:for-item="rg" wx:key="k">
         <text class="rv-group-title" wx:if="{{reviewGroups.length > 1}}">{{rg.title}}</text>
         <view class="rv-words">
@@ -134,7 +134,57 @@
         <button class="btn btn-primary btn-sm rv-main-btn" bindtap="reviewAgain">从头听一遍</button>
         <button class="btn btn-soft btn-sm" disabled="{{!reviewCanNext}}" bindtap="reviewNext">下一个</button>
     </view>
+    <button class="btn btn-soft btn-lg btn-block rv-redo" bindtap="startRedo">重新听写</button>
     <button class="btn btn-ghost btn-lg btn-block rv-back" bindtap="backToday">回今日</button>
+</view>
+
+<!-- 已完成的听写任务：重新听写（多练一遍：不记星星、不记时间、不改完成状态，读完回到回听） -->
+<view class="hw-page" wx:elif="{{mode === 'redo'}}">
+    <view class="hw-top">
+        <text class="hw-item-title">{{itemTitle}}</text>
+        <view class="hw-progress-row">
+            <text class="hw-step-count">重新听写</text>
+            <text class="hw-redo-group" wx:if="{{redoGroupText}}">{{redoGroupText}}</text>
+        </view>
+    </view>
+
+    <view class="hw-main">
+        <text class="hw-step-title">{{stepTitle}}</text>
+        <text class="hw-guide">再练一遍：不记星星、不记时间，全部读完自动回到回听。</text>
+
+        <view class="hw-dict-card" wx:if="{{dict.stage !== 'broken'}}">
+            <view class="hw-dict-head">
+                <text class="hw-dict-title">{{dict.stageTitle}}</text>
+                <text class="hw-dict-label" wx:if="{{dict.stage !== 'idle'}}">{{dict.label}}</text>
+            </view>
+            <view class="dots hw-dict-pips" wx:if="{{dict.total > 1}}">
+                <view class="dot-item {{p.cls}}" wx:for="{{dict.pips}}" wx:key="i"></view>
+            </view>
+            <text class="hw-dict-text">{{dict.stageText}}</text>
+            <text class="hw-dict-count" wx:if="{{dict.countText}}">{{dict.countText}}</text>
+            <view class="hw-dict-actions" wx:if="{{dict.stage !== 'done'}}">
+                <view class="hw-dict-row" wx:if="{{dict.btnText || dict.canReplay || !paused}}">
+                    <button class="btn btn-primary btn-lg grow" wx:if="{{dict.btnText}}" bindtap="startDictation">{{dict.btnText}}</button>
+                    <button class="btn btn-soft btn-sm hw-dict-side" wx:if="{{dict.canReplay}}" bindtap="replayWord">重播这个词</button>
+                    <button class="btn btn-soft btn-sm hw-dict-side" wx:if="{{!paused}}" bindtap="pauseStep">暂停一下</button>
+                </view>
+                <view class="hw-dict-row hw-dict-nav" wx:if="{{dict.total > 1}}">
+                    <button class="btn btn-ghost btn-sm" disabled="{{!dict.canPrev}}" bindtap="prevWord">上一个</button>
+                    <button class="btn btn-ghost btn-sm hw-dict-side" disabled="{{!dict.canNext}}" bindtap="nextWordBtn">下一个</button>
+                </view>
+            </view>
+        </view>
+
+        <view class="hw-pause-card" wx:if="{{dict.stage === 'broken'}}">
+            <text class="hw-pause-title">播报没声音，重听暂时用不了</text>
+            <text class="hw-guide">{{dictHint}}</text>
+            <button class="btn btn-primary btn-lg" bindtap="exitRedo">回到回听</button>
+        </view>
+    </view>
+
+    <view class="hw-bottom">
+        <button class="btn btn-ghost btn-lg btn-block" bindtap="exitRedo">先不听了，回听</button>
+    </view>
 </view>
 
 <view class="hw-result" wx:elif="{{mode === 'loading'}}">

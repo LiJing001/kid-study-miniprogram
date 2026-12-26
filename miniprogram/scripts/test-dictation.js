@@ -641,6 +641,114 @@ function stepAsync(name, fn) {
         cleanup(page);
     });
 
+    await stepAsync('已完成的听写：重新听写（单组）——可暂停继续，逐词读两遍 20/18 秒，读完回到回听；不改完成状态、不发星、不记时长', async function () {
+        seedState();
+        const st = store.load();
+        st.plans[0].steps[0].status = 'done';
+        st.plans[0].steps[1].status = 'done';
+        store.save(st);
+        const before = store.load();
+        audio.played.length = 0;
+        const page = loadHomework({ itemId: 'p1', review: '1' });
+        assert.strictEqual(page.data.mode, 'review');
+        page.startRedo();
+        assert.strictEqual(page.data.mode, 'redo', '回听页点「重新听写」进入重新听写');
+        assert.strictEqual(page.data.practice, true);
+        assert.strictEqual(page.data.isDictation, true);
+        assert.strictEqual(page.data.dict.stage, 'idle');
+        assert.strictEqual(page.data.dict.btnText, '开始听写');
+        assert.strictEqual(page.data.dict.total, 5);
+        assert.strictEqual(page.data.redoGroupText, '', '只有一组时不显示组号');
+        assert.strictEqual(page.data.stepTitle, '听写第 1 单元 挑的易错词 第 1 组（5 个）');
+        assert.strictEqual(page.data.paused, false);
+        assert.strictEqual(page.currentIdx, -1, '重新听写不挂在待做步骤上');
+        assert.strictEqual(page.running, false, '重新听写不启动写作业计时');
+        // 点「开始听写」先播开始鼓励，说完再读第 1 个词
+        startDict(page);
+        assert.strictEqual(page.data.dict.stage, 'first');
+        assert.strictEqual(dictPlayed()[dictPlayed().length - 1], SRC['妈妈']);
+        assert.strictEqual(page.running, false, '开始听写仍不计时');
+        // 暂停一下留在重听页：停播报，点「继续听写」从当前词接着听（不启动计时）
+        page.pauseStep();
+        assert.strictEqual(page.data.paused, true);
+        assert.strictEqual(page.data.dict.stage, 'paused');
+        assert.strictEqual(page.data.dict.btnText, '继续听写');
+        page.startDictation();
+        assert.strictEqual(page.data.paused, false);
+        assert.strictEqual(page.data.dict.stage, 'first');
+        assert.strictEqual(dictPlayed()[dictPlayed().length - 1], SRC['妈妈']);
+        assert.strictEqual(page.running, false);
+        // 5 个词逐词走完（每词两遍、20 秒 / 18 秒）→ 全部读完 + 结尾提示音
+        for (let w = 0; w < 5; w++) completeWord(page);
+        assert.strictEqual(page.data.dict.stage, 'done', '5 个词读完');
+        assert.strictEqual(lastAudio().src, END, '读完播结尾提示音');
+        fireEnded();
+        assert.strictEqual(page.data.mode, 'review', '读完回到回听页');
+        assert.strictEqual(page.data.practice, false);
+        assert.strictEqual(page.data.reviewGroups.length, 1);
+        assert.strictEqual(playedVoice('dict_done').length, 0, '重新听写不播结束鼓励、不弹小结');
+        assert.strictEqual(page.data.reviewGroups[0].words[0].cls, '', '回到回听不自动从头播（不高亮当前词）');
+        const after = store.load();
+        const p1 = after.plans.filter(function (p) { return p.id === 'p1'; })[0];
+        assert.strictEqual(p1.steps[0].status, 'done');
+        assert.strictEqual(p1.steps[1].status, 'done');
+        assert.strictEqual(after.stars, before.stars, '重新听写不发星');
+        assert.strictEqual(after.sessions.length, before.sessions.length, '重新听写不记时长');
+        cleanup(page);
+    });
+
+    await stepAsync('重新听写（整组多步）：一组读完停在下一组的「开始听写」，最后一组读完回到回听；中途「先不听了」随时退出', async function () {
+        seedState();
+        const st = store.load();
+        st.plans[0].steps[0].status = 'done';
+        st.plans[0].steps[1].status = 'done';
+        st.plans[0].steps.push({
+            id: 's3', seq: 3, title_child: '听写第 2 组', est_min: 6, guide: '',
+            verify_mode: 'program_read', task_kind: 'dictation', words: ['看见', '我们'],
+            scheduled_date: TODAY, status: 'done',
+        });
+        store.save(st);
+        const before = store.load();
+        audio.played.length = 0;
+        const page = loadHomework({ itemId: 'p1', review: '1' });
+        assert.strictEqual(page.data.reviewGroups.length, 2, '回听页列出 2 个已完成的听写步骤');
+        assert.strictEqual(page.data.reviewCount, 7);
+        page.startRedo();
+        assert.strictEqual(page.data.mode, 'redo');
+        assert.strictEqual(page.data.redoGroupText, '第 1 组 / 共 2 组');
+        assert.strictEqual(page.data.dict.total, 5);
+        assert.strictEqual(page.data.stepTitle, '听写第 1 单元 挑的易错词 第 1 组（5 个）');
+        startDict(page);
+        for (let i = 0; i < 5; i++) completeWord(page);
+        assert.strictEqual(page.data.dict.stage, 'done');
+        fireEnded();   // 结尾提示音播完 → 进入第 2 组，停在「开始听写」
+        assert.strictEqual(page.data.mode, 'redo');
+        assert.strictEqual(page.data.redoGroupText, '第 2 组 / 共 2 组');
+        assert.strictEqual(page.data.dict.stage, 'idle');
+        assert.strictEqual(page.data.dict.btnText, '开始听写');
+        assert.strictEqual(page.data.dict.total, 2);
+        assert.strictEqual(page.data.stepTitle, '听写第 2 组');
+        startDict(page);
+        for (let i = 0; i < 2; i++) completeWord(page);
+        assert.strictEqual(page.data.dict.stage, 'done');
+        fireEnded();
+        assert.strictEqual(page.data.mode, 'review', '最后一组读完回到回听');
+        assert.strictEqual(page.data.reviewGroups.length, 2);
+        assert.strictEqual(page.data.reviewCanPrev, false);
+        // 再进一次，中途「先不听了，回听」→ 停掉播报回回听，不发星不记时长
+        page.startRedo();
+        startDict(page);
+        assert.strictEqual(page.data.dict.stage, 'first');
+        page.exitRedo();
+        assert.strictEqual(page.data.mode, 'review');
+        assert.strictEqual(page.data.practice, false);
+        assert.ok(lastAudio().stopped >= 1, '退出重新听写要停掉正在播的音频');
+        const after = store.load();
+        assert.strictEqual(after.stars, before.stars);
+        assert.strictEqual(after.sessions.length, before.sessions.length);
+        cleanup(page);
+    });
+
     await stepAsync('音频接口既不结束也不报错（空壳环境）→ 看门狗超时后自动退回家长读词，不让孩子干等', async function () {
         seedState();
         audio.played.length = 0;

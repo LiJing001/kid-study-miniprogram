@@ -286,3 +286,16 @@
 - 验证：`check-project.js` ALL PASS；`test-dictation.js` 15/15；`test-voice.js` 19/19；`test-planner.js` 22/22；`smoke-pages.js` 10/10。
 - 影响：`miniprogram/pages/child/today/today.js`、`miniprogram/pages/child/homework/homework.js`、`miniprogram/scripts/test-dictation.js`、`README.md`、`miniprogram/README.md`。
 - 影响与风险：孩子端会一次看到全部步骤（长任务步骤条较长），长任务的「今日」语义与家长端排期不再一一对应；提前做完的步骤到了那天直接显示 ✓；星数 / 写作业时长按实际执行日期记录（`this.today`），不影响家长端统计口径。真机观感（步骤多时今日页滚动、写作业页圆点条）未实测。
+
+## ADR-028 已完成的听写任务增加「重新听写」
+- 日期：2026-12-26 晚｜状态：**已执行**
+- 触发：家长「已完成的任务里面增加一个重新听写的功能」。确认口径：只是多练一遍（不记星 / 不记时长）；单个听写步骤与整组已完成的多个听写步骤都能；全部读完回到回听页。
+- 决策：
+  1. **入口**：回听页（`mode = 'review'`）在「上一个 / 从头听一遍 / 下一个」下方新增主操作按钮**「重新听写」**（`btn-soft btn-lg btn-block rv-redo` → `startRedo`），副标题补一句「想再自己写一遍就点『重新听写』」。
+  2. **模式**：新增 `mode = 'redo'`（`practice: true`）页面段，复用听写播报全套流程（开始鼓励 `dict_start` → 读第一遍 → 20 秒 → 「再听一遍」提示音 + 第二遍 → 18 秒 → 下一词；`composeDict` / `playWord` / `startWrite` / `playAgain` / `replayWord` / `goWord` / `pauseStep` / `pauseDict` 抽 `isDictMode()` 允许 `work | redo`）。顶栏「重新听写 · 第 x 组 / 共 y 组」，卡片下方说明「再练一遍：不记星星、不记时间，全部读完自动回到回听」，底部「先不听了，回听」（`exitRedo`）。
+  3. **整组多步**：`startRedo()` 取回听页 `reviewGroups`（每个已完成听写步骤一组）→ `loadRedoGroup(gi)` 把该组词装进 `dictWords`、停在 `idle`（按钮「开始听写」）；`finishDictation()` 在 `redo` 分支：结尾提示音 `p-end` 播完 → `afterRedoGroup()` → 还有下一组就 `loadRedoGroup(next)`（等孩子点「开始听写」），最后一组就 `backToReview()`（`showReview(true)` 静默回回听页，不自动从头播）。
+  4. **只练不结算**：`redo` 不启动写作业计时（`startDictation` 的 `paused` 分支只在 `work` 里 `startTimer()`），`currentIdx = -1`（不挂在任何步骤上），不改步骤 `status`、不发星、不写 `sessions`（`onUnload` 的 `recordSession` 排除 `redo`），不弹小结、不播 `dict_done`；播不出来时 `breakDict()` 的排查提示 + 「回到回听」按钮（`dictHint`）。
+  5. 测试：`scripts/test-dictation.js` 新增 2 条（单组：进入 redo 状态、开始鼓励→词、暂停/继续听写、20/18 秒、读完 `p-end` 回回听、不播 `dict_done`、不改状态/星数/会话；整组多步：第 1 组读完停第 2 组「开始听写」、最后一组回回听、中途 `exitRedo` 停播报不结算）→ **17/17**。
+- 验证：`check-project.js` ALL PASS；`test-dictation.js` 17/17 通过；`test-voice.js` 19/19；`test-planner.js` 22/22；`smoke-pages.js` 10/10；`validate_content.py` ALL PASS；主包 2,087,192 B（1.991 MiB，余量约 10 KB）。
+- 影响：`miniprogram/pages/child/homework/homework.{js,wxml,wxss}`、`miniprogram/scripts/test-dictation.js`、`README.md`、`miniprogram/README.md`。
+- 未覆盖 / 风险：无真机，重新听写页的排版（顶栏组号、底部「先不听了，回听」）、整组逐组衔接的节奏、与回听页之间的切换观感均只在 Node 模拟验证；主包余量缩到约 10 KB（本次 WXML 复制了一份听写卡、JS 加约 4 KB），后续再加音频/界面需先腾空间。

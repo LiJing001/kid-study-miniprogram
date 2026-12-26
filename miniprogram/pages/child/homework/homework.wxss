@@ -484,6 +484,15 @@
     margin: 0 20rpx;
 }
 
+.rv-redo {
+    margin-top: 28rpx;
+}
+
 .rv-back {
     margin-top: 36rpx;
+}
+
+.hw-redo-group {
+    font-size: 26rpx;
+    color: #55736C;
 }

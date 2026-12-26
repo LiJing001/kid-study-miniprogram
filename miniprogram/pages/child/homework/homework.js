@@ -74,6 +74,8 @@ Page({
         reviewTotalText: '',
         reviewCanPrev: false,
         reviewCanNext: false,
+        practice: false,
+        redoGroupText: '',
     },
 
     onLoad(options) {
@@ -103,6 +105,8 @@ Page({
         this.reviewIndex = -1;
         this.reviewAuto = false;
         this.reviewTimer = null;
+        this.redoGroups = [];      // 重新听写：按组（原听写步骤）逐组再听一遍
+        this.redoGroupIdx = 0;
         this.runtime = { startAt: Date.now(), pauses: 0, calledParent: 0, activeSeconds: 0, doneCount: 0, stars: 0, estBank: 0 };
         this.init();
     },
@@ -132,7 +136,7 @@ Page({
             clearTimeout(this.feedbackTimer);
             this.feedbackTimer = null;
         }
-        if (this.ready && !this.finished && this.data.mode !== 'summary' && this.data.mode !== 'invalid' && this.data.mode !== 'review') {
+        if (this.ready && !this.finished && this.data.mode !== 'summary' && this.data.mode !== 'invalid' && this.data.mode !== 'review' && this.data.mode !== 'redo') {
             this.recordSession(true);
         }
     },
@@ -269,8 +273,8 @@ Page({
     // ---------- 暂停 / 继续（页内停留，不跳走） ----------
 
     pauseStep() {
-        if (this.data.mode !== 'work' || this.data.paused) return;
-        this.stopTimer();
+        if (!this.isDictMode() || this.data.paused) return;
+        if (this.data.mode === 'work') this.stopTimer();
         if (this.data.isDictation && !this.dictBroken && this.data.dict.stage !== 'done') {
             this.stopDictTimer();
             this.stopClip();
@@ -324,12 +328,18 @@ Page({
         this.setData({ dict: this.composeDict(patch) });
     },
 
+    // 听写播报允许在写作业（work）与重新听写（redo）两种模式下跑
+    isDictMode() {
+        const m = this.data.mode;
+        return m === 'work' || m === 'redo';
+    },
+
     isDictPlaying() {
-        return this.data.mode === 'work' && DICT_PLAYING.indexOf(this.data.dict.stage) >= 0;
+        return this.isDictMode() && DICT_PLAYING.indexOf(this.data.dict.stage) >= 0;
     },
 
     startDictation() {
-        if (!this.data.isDictation || this.data.mode !== 'work' || this.dictBroken) return;
+        if (!this.data.isDictation || !this.isDictMode() || this.dictBroken) return;
         const stage = this.data.dict.stage;
         if (stage === 'idle') {
             this.startWithEncouragement();
@@ -337,14 +347,14 @@ Page({
         }
         if (stage === 'paused') {
             if (this.data.paused) this.setData({ paused: false });
-            this.startTimer();
+            if (this.data.mode === 'work') this.startTimer();   // 重新听写不计时
             this.playWord();
         }
     },
 
     // 第一次点「开始听写」：先播一句开始鼓励，说完再读第一个词
     startWithEncouragement() {
-        if (this.dictBroken || this.data.mode !== 'work' || this.data.dict.stage !== 'idle') return;
+        if (this.dictBroken || !this.isDictMode() || this.data.dict.stage !== 'idle') return;
         this.stopDictTimer();
         this.setDict({
             stage: 'starting', stageTitle: '准备好了', countdown: 0, canReplay: false, btnText: '',
@@ -352,7 +362,7 @@ Page({
         });
         const self = this;
         const go = function () {
-            if (self.dictBroken || self.data.mode !== 'work' || self.data.dict.stage !== 'starting') return;
+            if (self.dictBroken || !self.isDictMode() || self.data.dict.stage !== 'starting') return;
             self.playWord();
         };
         if (!voice.say('dict_start', { onDone: go })) go();
@@ -360,7 +370,7 @@ Page({
 
     // 播当前词的第一遍
     playWord() {
-        if (!this.data.isDictation || this.data.mode !== 'work' || this.dictBroken) return;
+        if (!this.data.isDictation || !this.isDictMode() || this.dictBroken) return;
         this.stopDictTimer();
         this.dictRound = 1;
         this.dictLeft = 0;
@@ -379,7 +389,7 @@ Page({
 
     // 读完留时间写：round 1 → 20 秒后读第二遍；round 2 → 18 秒后轮到下一个词
     startWrite(round) {
-        if (this.dictBroken || this.data.mode !== 'work') return;
+        if (this.dictBroken || !this.isDictMode()) return;
         const sec = round === 1 ? DICT_FIRST_WAIT : DICT_SECOND_WAIT;
         this.dictRound = round;
         this.dictLeft = sec;
@@ -398,7 +408,7 @@ Page({
     },
 
     tickDict() {
-        if (this.data.mode !== 'work' || this.dictBroken) {
+        if (!this.isDictMode() || this.dictBroken) {
             this.stopDictTimer();
             return;
         }
@@ -415,7 +425,7 @@ Page({
     // 提示音「再听一遍」+ 再读一遍这个词
     // 提示音只是点缀：提示音播不出来也照样接着读词，不因此退回家长读词
     playAgain() {
-        if (this.dictBroken || this.data.mode !== 'work') return;
+        if (this.dictBroken || !this.isDictMode()) return;
         const wordSrc = dictAudio.srcFor(this.dictWords[this.dictIndex]);
         const promptSrc = dictAudio.promptSrc('again');
         this.setDict({
@@ -444,12 +454,27 @@ Page({
 
     finishDictation() {
         this.stopDictTimer();
+        const redo = this.data.mode === 'redo';
         this.setDict({
             stage: 'done', stageTitle: '全部读完啦', countdown: 0, canReplay: false, btnText: '',
-            stageText: '检查一下有没有漏掉的，再看看每个字写全了没有，然后点「我做好了」。',
+            stageText: redo
+                ? '这一组读完啦，听一听有没有漏掉的。'
+                : '检查一下有没有漏掉的，再看看每个字写全了没有，然后点「我做好了」。',
         });
         const endSrc = dictAudio.promptSrc('end');
         const self = this;
+        if (redo) {
+            // 重新听写：结尾提示音播完 → 还有下一组就等孩子点「开始听写」，没有就回到回听页（不弹小结、不发星、不记时长）
+            const afterRedo = function () {
+                if (self.data.mode === 'redo' && self.data.dict.stage === 'done') self.afterRedoGroup();
+            };
+            if (endSrc) {
+                if (!this.playClip(endSrc, afterRedo, { silent: true, optional: true })) afterRedo();
+            } else {
+                afterRedo();
+            }
+            return;
+        }
         const talk = function () {
             if (self.data.mode === 'work' && self.data.dict.stage === 'done') self.speak('dict_done');
         };
@@ -462,7 +487,7 @@ Page({
 
     // 重播当前词：读完后按当前轮次继续计时（round 1 重写 20 秒 / round 2 重等 18 秒）
     replayWord() {
-        if (!this.data.isDictation || this.dictBroken || this.data.mode !== 'work') return;
+        if (!this.data.isDictation || this.dictBroken || !this.isDictMode()) return;
         const stage = this.data.dict.stage;
         if (DICT_PLAYING.indexOf(stage) < 0) return;
         const round = (stage === 'write2' || stage === 'again') ? 2 : 1;
@@ -488,7 +513,7 @@ Page({
     },
 
     goWord(delta) {
-        if (!this.data.isDictation || this.data.mode !== 'work' || this.dictBroken) return;
+        if (!this.data.isDictation || !this.isDictMode() || this.dictBroken) return;
         const stage = this.data.dict.stage;
         if (stage === 'done' || stage === 'broken') return;
         const next = this.dictIndex + delta;
@@ -511,7 +536,7 @@ Page({
 
     // 离开页面 / 去休息 / 冷静角：暂停播报，回来点「继续听写」从当前这个词接着听
     pauseDict() {
-        if (!this.data.isDictation || this.data.mode !== 'work') return;
+        if (!this.data.isDictation || !this.isDictMode()) return;
         const stage = this.data.dict.stage;
         if (DICT_PLAYING.indexOf(stage) < 0) return;
         this.stopDictTimer();
@@ -676,7 +701,7 @@ Page({
         if (!this.playClip(dictAudio.srcFor(word), next, { optional: true })) next();
     },
 
-    showReview() {
+    showReview(quiet) {
         let picked = [];
         if (this.startStepId) {
             const hit = this.steps.filter((s) => s.id === this.startStepId && s.status === 'done')[0];
@@ -715,9 +740,94 @@ Page({
             reviewCanNext: false,
             paused: false,
             resting: false,
+            practice: false,
+            redoGroupText: '',
         });
-        this.playReviewAt(0, true);
+        if (!quiet) this.playReviewAt(0, true);
         return true;
+    },
+
+    // ---------- 已完成的听写任务：重新听写（多练一遍，不改完成状态、不发星、不记时长） ----------
+
+    startRedo() {
+        if (this.data.mode !== 'review') return;
+        const src = this.data.reviewGroups || [];
+        const groups = [];
+        src.forEach(function (rg) {
+            const words = (rg.words || []).map(function (w) { return w.text; });
+            if (words.length) groups.push({ title: rg.title || '', words: words });
+        });
+        if (!groups.length) return;
+        this.stopReviewTimer();
+        this.stopClip();
+        voice.stop();
+        this.redoGroups = groups;
+        this.redoGroupIdx = 0;
+        this.loadRedoGroup(0);
+    },
+
+    // 装入第 gi 组词，停在「开始听写」等孩子点（第 1 组也一样）
+    loadRedoGroup(gi) {
+        const g = (this.redoGroups || [])[gi];
+        if (!g) {
+            this.backToReview();
+            return;
+        }
+        this.redoGroupIdx = gi;
+        this.stopDictTimer();
+        this.stopClip();
+        this.dictWords = g.words.slice();
+        this.dictIndex = 0;
+        this.dictRound = 1;
+        this.dictLeft = 0;
+        this.dictBroken = false;
+        this.currentIdx = -1;   // 重新听写不挂在任何待做步骤上：不会改完成状态、不会触发小结/星星/时长
+        const n = this.redoGroups.length;
+        const dict = this.composeDict({
+            stage: 'idle', stageTitle: '重新听写', countdown: 0, canReplay: false, btnText: '开始听写',
+            stageText: '准备好了就开始。小步星球会把词一个一个读给你听，每个词读两遍；多练一遍，不记星星、不记时间。',
+        });
+        this.setData({
+            mode: 'redo',
+            practice: true,
+            isDictation: true,
+            paused: false,
+            resting: false,
+            askedMore: false,
+            needsParent: false,
+            parentTip: '',
+            parentWords: [],
+            revealWords: false,
+            calledParent: false,
+            dictHint: '',
+            stepTitle: g.title || (this.item && this.item.title) || '听写',
+            redoGroupText: n > 1 ? ('第 ' + (gi + 1) + ' 组 / 共 ' + n + ' 组') : '',
+            dict: dict,
+        });
+    },
+
+    // 一组读完（结尾提示音之后）：还有下一组 → 停到下一组的「开始听写」；最后一组 → 回到回听页
+    afterRedoGroup() {
+        if (this.data.mode !== 'redo') return;
+        const next = this.redoGroupIdx + 1;
+        if (next < (this.redoGroups || []).length) {
+            this.loadRedoGroup(next);
+            return;
+        }
+        this.backToReview();
+    },
+
+    backToReview() {
+        this.stopDictTimer();
+        this.stopClip();
+        voice.stop();
+        this.setData({ practice: false, paused: false, resting: false, needsParent: false, dictHint: '', askedMore: false });
+        this.showReview(true);   // 回到回听页，不从头自动播
+    },
+
+    exitRedo() {
+        if (this.data.mode !== 'redo') return;
+        this.backToReview();
     },
 
     tapReviewWord(e) {
