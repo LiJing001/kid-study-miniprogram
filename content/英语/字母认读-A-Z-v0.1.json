@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "subject": "英语",
+    "textbook": "沪教版（一起，2024，山西用）二年级上册（教材照片未获得）",
+    "generated_at": "2026-12-26",
+    "count": 26,
+    "scope_note": "仅生成 A-Z 字母认读（通用内容）；教材 Unit 1-6 的单词/句型未验证，暂不生成听读题，等家长提供课本单词表或老师下发的单元词表后再补。",
+    "status_rule": "全部 auto_ok，待家长审核签字后进入孩子端。"
+  },
+  "letters": [
+    {
+      "id": "YY-AZ-01",
+      "upper": "A",
+      "lower": "a",
+      "example_word": "apple",
+      "example_cn": "苹果",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-02",
+      "upper": "B",
+      "lower": "b",
+      "example_word": "ball",
+      "example_cn": "球",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-03",
+      "upper": "C",
+      "lower": "c",
+      "example_word": "cat",
+      "example_cn": "猫",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-04",
+      "upper": "D",
+      "lower": "d",
+      "example_word": "dog",
+      "example_cn": "狗",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-05",
+      "upper": "E",
+      "lower": "e",
+      "example_word": "egg",
+      "example_cn": "鸡蛋",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-06",
+      "upper": "F",
+      "lower": "f",
+      "example_word": "fish",
+      "example_cn": "鱼",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-07",
+      "upper": "G",
+      "lower": "g",
+      "example_word": "grape",
+      "example_cn": "葡萄",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-08",
+      "upper": "H",
+      "lower": "h",
+      "example_word": "hat",
+      "example_cn": "帽子",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-09",
+      "upper": "I",
+      "lower": "i",
+      "example_word": "ice",
+      "example_cn": "冰",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-10",
+      "upper": "J",
+      "lower": "j",
+      "example_word": "juice",
+      "example_cn": "果汁",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-11",
+      "upper": "K",
+      "lower": "k",
+      "example_word": "kite",
+      "example_cn": "风筝",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-12",
+      "upper": "L",
+      "lower": "l",
+      "example_word": "lion",
+      "example_cn": "狮子",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-13",
+      "upper": "M",
+      "lower": "m",
+      "example_word": "moon",
+      "example_cn": "月亮",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-14",
+      "upper": "N",
+      "lower": "n",
+      "example_word": "nose",
+      "example_cn": "鼻子",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-15",
+      "upper": "O",
+      "lower": "o",
+      "example_word": "orange",
+      "example_cn": "橙子",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-16",
+      "upper": "P",
+      "lower": "p",
+      "example_word": "pen",
+      "example_cn": "钢笔",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-17",
+      "upper": "Q",
+      "lower": "q",
+      "example_word": "queen",
+      "example_cn": "女王",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-18",
+      "upper": "R",
+      "lower": "r",
+      "example_word": "rabbit",
+      "example_cn": "兔子",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-19",
+      "upper": "S",
+      "lower": "s",
+      "example_word": "sun",
+      "example_cn": "太阳",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-20",
+      "upper": "T",
+      "lower": "t",
+      "example_word": "tiger",
+      "example_cn": "老虎",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-21",
+      "upper": "U",
+      "lower": "u",
+      "example_word": "umbrella",
+      "example_cn": "雨伞",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-22",
+      "upper": "V",
+      "lower": "v",
+      "example_word": "van",
+      "example_cn": "小货车",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-23",
+      "upper": "W",
+      "lower": "w",
+      "example_word": "water",
+      "example_cn": "水",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-24",
+      "upper": "X",
+      "lower": "x",
+      "example_word": "box",
+      "example_cn": "盒子（含 x 音）",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-25",
+      "upper": "Y",
+      "lower": "y",
+      "example_word": "yellow",
+      "example_cn": "黄色",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    },
+    {
+      "id": "YY-AZ-26",
+      "upper": "Z",
+      "lower": "z",
+      "example_word": "zoo",
+      "example_cn": "动物园",
+      "status": "auto_ok",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+    }
+  ]
+}
