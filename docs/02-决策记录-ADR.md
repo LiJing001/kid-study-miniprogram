@@ -52,7 +52,8 @@
 - 日期：2026-12-26｜状态：已确认（家长回答 ⑳㉑）
 - 决策：GitHub 私有仓库 `kid-study-miniprogram`（账号 LiJing001）；文档放 `docs/`；内容放 `content/`；工程放 `miniprogram/`；提交前缀 `[docs]` `[content]` `[audit]` `[feat]` `[fix]`；每次专家意见/审核变更必须留 commit 与台账记录。
 - 现状：本机 `git` 因缺少 Xcode Command Line Tools 不可用；已触发安装（2026-12-26，安装弹窗等待家长点「安装」）。
-- 进展 2026-12-26 14:15：通过 GitHub 连接器调用 `create_repository` 返回 `403 Resource not accessible by integration`（连接器无权建仓）。**待家长在 github.com 手动新建私有空仓 `kid-study-miniprogram`（勾选 Add a README 生成 main 分支）后，再由连接器推送首批文档。** 本地 `docs/`、`content/` 已生成，等待首次提交。
+- 进展 2026-12-26 14:15：通过 GitHub 连接器调用 `create_repository` 返回 `403 Resource not accessible by integration`（连接器无权建仓）。**待家长在 github.com 手动新建私有空仓 `kid-study-miniprogram`（勾选 Add a README 生成 main 分支）后，再由连接器推送首批文档。**
+- 进展 2026-12-26 14:30：Xcode Command Line Tools 安装完成（`git version 2.37.1`）。工作区已 `git init -b main`，并完成本地首次提交 `f007ce9`（12 个文件，1215 行）；`.workbuddy/`、`node_modules/` 等已加入 `.gitignore`。远程尚未推送（等待 GitHub 仓库建好）。
 
 ## ADR-009 每日学习时长与节奏（暂定，待家长确认）
 - 日期：2026-12-26｜状态：暂定
