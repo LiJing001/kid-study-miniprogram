@@ -223,7 +223,9 @@ Page({
         const summaryNote = steps.length && d.summary ? d.summary.note : '';
         let gapNote = d.gapNote || '';
         if (!steps.length && !gapNote) {
-            if (d.choice === '听写' && review) {
+            if (reminders.length) {
+                gapNote = '这次只有日程提醒，不生成学习步骤；点「加入日程提醒」只把提醒加进去（只提醒、不打卡、不计星）。';
+            } else if (d.choice === '听写' && review) {
                 gapNote = '听写要先在词表里勾上词，勾至少 1 个就会生成听写步骤（数量不限）。点上面的「看 / 改听写词」来选。';
             } else if (review) {
                 gapNote = '抄写要先在词表里勾上词，勾至少 1 个就会生成抄写步骤（数量不限）。点上面的「看 / 换词」来选。';
@@ -233,7 +235,8 @@ Page({
                 gapNote = '还没有可加入的步骤。';
             }
         }
-        const canCommit = steps.length > 0;
+        // 有步骤，或只有日程提醒（事件类消息）时都可以加入计划
+        const canCommit = steps.length > 0 || reminders.length > 0;
 
         return {
             hasDraft: true,
@@ -544,6 +547,12 @@ Page({
         state.parseLogs = [out.parseLog].concat(state.parseLogs || []).slice(0, 50);
         store.save(state);
         store.clearDraft();
+        if (!out.planItems.length) {
+            // 只有日程提醒（没有学习步骤）：提醒已写入，回到计划页就能看到提醒卡
+            wx.showToast({ title: '已加入日程提醒', icon: 'none' });
+            wx.reLaunch({ url: '/pages/parent/plan/plan' });
+            return;
+        }
         wx.reLaunch({ url: '/pages/parent/board/board?added=1' });
     },
 

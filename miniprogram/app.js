@@ -19,13 +19,13 @@ App({
                 wx.setInnerAudioOption({ obeyMuteSwitch: false, mixWithOther: true, speakerOn: true });
             }
         } catch (e) {}
-        // 启动时做一次“未打卡步骤次日顺延”（不扣星、不批评）
+        // 启动时做一次「未打卡步骤统一排今天」+「老师原话超 7 天清除」（不扣星、不批评）
         try {
             const now = dateUtil.nowParts();
             const state = store.load();
             const moved = store.applyCarryOver(state, now.date);
-            store.cleanupTeacherTasks(state, now.date);
-            if (moved > 0) store.save(state);
+            const cleaned = store.cleanupTeacherTasks(state, now.date);
+            if (moved > 0 || cleaned > 0) store.save(state);
         } catch (e) {}
     },
 });

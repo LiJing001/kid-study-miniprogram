@@ -40,6 +40,8 @@ Page({
     onShow() {
         if (!this.ready) return;
         if (this.data.mode === 'run' && !this.data.paused && !this.running) {
+            // 「回来啦」还在等孩子选：不要偷偷开始计时（否则选「先停一下」时计时已经跑起来了）
+            if (this.data.confirmBox.show) return;
             if (this.hideAt && Date.now() - this.hideAt >= 60000) {
                 this.hideAt = 0;
                 ui.ask(this, {
@@ -52,6 +54,7 @@ Page({
                     this.startTimer();
                     voice.say('focus_resume');
                 }, () => {
+                    this.stopTimer();
                     this.setData({ paused: true });
                     voice.say('focus_pause');
                 });
@@ -182,6 +185,7 @@ Page({
     },
 
     finish() {
+        if (this.finished) return;   // 连点两次「这一段完成了」不重复发星 / 不重复记记录
         this.stopTimer();
         this.finished = true;
         const actualMin = Math.max(1, Math.round(this.runtime.sec / 60));

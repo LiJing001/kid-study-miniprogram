@@ -21,8 +21,8 @@ Page({
         const now = dateUtil.nowParts();
         const state = store.load();
         const moved = store.applyCarryOver(state, now.date);
-        store.cleanupTeacherTasks(state, now.date);
-        if (moved > 0) store.save(state);
+        const cleaned = store.cleanupTeacherTasks(state, now.date);
+        if (moved > 0 || cleaned > 0) store.save(state);
 
         const groups = [];
         (state.plans || []).forEach(function (item) {

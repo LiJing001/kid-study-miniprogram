@@ -48,7 +48,7 @@
             </view>
         </view>
 
-        <view class="hw-pause-card" wx:if="{{paused && !isDictation}}">
+        <view class="hw-pause-card" wx:if="{{paused && (!isDictation || dict.stage === 'done' || dict.stage === 'broken')}}">
             <text class="hw-pause-title">先停一下啦，进度给你留着。</text>
             <button class="btn btn-primary btn-lg" bindtap="resumeStep">继续做</button>
         </view>

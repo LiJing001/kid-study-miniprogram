@@ -82,7 +82,6 @@
                     <text>{{item.lowText}}：这是按常见情况先猜的，可点下面选项或改一下。</text>
                 </view>
             </view>
-            <text class="small" wx:if="{{studyItems.length === 0}}">没有识别出学习任务。</text>
         </view>
         <view class="card" wx:else>
             <view class="empty">
@@ -248,7 +247,7 @@
 <!-- 底部操作条 -->
 <view class="bottom-bar" wx:if="{{hasDraft}}">
     <button class="btn btn-ghost" bindtap="cancel">先不加入</button>
-    <button class="btn btn-primary {{canCommit ? '' : 'btn-disabled'}}" bindtap="commit">{{canCommit ? '加入计划（' + steps.length + ' 步）' : '还没有可加入的步骤'}}</button>
+    <button class="btn btn-primary {{canCommit ? '' : 'btn-disabled'}}" bindtap="commit">{{canCommit ? (steps.length ? '加入计划（' + steps.length + ' 步）' : '加入日程提醒（' + reminders.length + ' 条）') : '还没有可加入的步骤'}}</button>
 </view>
 
 <!-- 选词面板 -->

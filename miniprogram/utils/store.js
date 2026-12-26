@@ -138,18 +138,25 @@ function applyCarryOver(state, today) {
 }
 
 // 老师原话保留 7 天：超过 7 天的记录自动清除（任务完成后家长也可手动删）
+// 返回清掉的条数（调用方据此决定是否写盘——之前只按 applyCarryOver 的 moved 判断，稳态下过期原话清不掉）
 function cleanupTeacherTasks(state, today) {
     const keep = [];
+    let removed = 0;
     (state.teacherTasks || []).forEach(function (t) {
         const created = (t.created_at || '').slice(0, 10);
-        if (created && dateUtil.diffDays(created, today) > 7) return;
+        if (created && dateUtil.diffDays(created, today) > 7) {
+            removed += 1;
+            return;
+        }
         keep.push(t);
     });
     state.teacherTasks = keep;
+    return removed;
 }
 
 module.exports = {
     KEY: KEY,
+    DRAFT_KEY: DRAFT_KEY,
     defaultState: defaultState,
     load: load,
     save: save,

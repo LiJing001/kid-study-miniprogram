@@ -290,7 +290,8 @@ Page({
 
     resumeStep() {
         if (this.data.mode !== 'work' || !this.data.paused) return;
-        if (this.data.isDictation) {
+        // 听写正在进行中被暂停（stage=paused）→ 从当前词接着听；已读完（done）或播报失败（broken）→ 只恢复计时，不再重播
+        if (this.data.isDictation && this.data.dict.stage === 'paused') {
             this.startDictation();
             return;
         }

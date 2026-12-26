@@ -21,9 +21,9 @@ Page({
         const now = dateUtil.nowParts();
         const today = now.date;
         const state = store.load();
-        store.cleanupTeacherTasks(state, today);
         const moved = store.applyCarryOver(state, today);
-        if (moved > 0) store.save(state);
+        const cleaned = store.cleanupTeacherTasks(state, today);
+        if (moved > 0 || cleaned > 0) store.save(state);
 
         const ws = dateUtil.weekStart(today);
         const we = dateUtil.addDays(ws, 6);

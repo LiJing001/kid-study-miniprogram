@@ -419,9 +419,10 @@ function computeCapacity(now, state, draft) {
     const today = now.date;
     const limit = dateUtil.isWeekend(today) ? (profile.weekendLimit || 90) : (profile.dailyLimit || 60);
     let plannedToday = 0;
+    // 只算还没做完的步骤：已经做完的不再占今天的额度（否则全做完后仍显示「已排满」）
     (state.plans || []).forEach(function (item) {
         (item.steps || []).forEach(function (s) {
-            if (s.scheduled_date === today) plannedToday += s.est_min || 0;
+            if (s.scheduled_date === today && s.status !== 'done') plannedToday += s.est_min || 0;
         });
     });
     const draftHasEnglish = (draft.items || []).some(function (it) { return it.item_kind === 'study' && it.subject === '英语'; });

@@ -39,9 +39,9 @@ Page({
         const now = dateUtil.nowParts();
         const today = now.date;
         const state = store.load();
-        store.cleanupTeacherTasks(state, today);
         const moved = store.applyCarryOver(state, today);
-        if (moved > 0) store.save(state);
+        const cleaned = store.cleanupTeacherTasks(state, today);
+        if (moved > 0 || cleaned > 0) store.save(state);
 
         const limit = dateUtil.isWeekend(today) ? (state.profile.weekendLimit || 90) : (state.profile.dailyLimit || 60);
         let plannedMin = 0;
@@ -51,7 +51,8 @@ Page({
             if (!steps.length) return;
             let todayCount = 0;
             steps.forEach(function (s) {
-                if (s.scheduled_date === today) {
+                // 已完成的不再占今天额度（「今天已排 / 今天还能再用」只反映还要做的）
+                if (s.scheduled_date === today && s.status !== 'done') {
                     plannedMin += s.est_min || 0;
                     todayCount += 1;
                 }
@@ -124,7 +125,7 @@ Page({
         let existing = 0;
         (state.plans || []).forEach(function (item) {
             (item.steps || []).forEach(function (s) {
-                if (s.scheduled_date === today) existing += s.est_min || 0;
+                if (s.scheduled_date === today && s.status !== 'done') existing += s.est_min || 0;
             });
         });
         const addMin = newItems.reduce(function (a, p) {

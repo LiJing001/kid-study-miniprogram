@@ -314,3 +314,21 @@
 - 验证：`check-project.js` ALL PASS（14 页 / 20 JSON / 15 WXSS / 196 事件 / 693 class）；`test-planner.js` 22/22；`smoke-pages.js` 10/10；`test-dictation.js` 17/17；`test-voice.js` 19/19；`validate_content.py` ALL PASS；主包 2,080,393 B（1.984 MiB，余约 16 KB）。
 - 影响：`miniprogram/utils/{planner,store}.js`、`miniprogram/pages/parent/{confirm,board,plan,tools,overview}/*`、`miniprogram/pages/child/{today,homework,focus,stars,me}/*`、`miniprogram/scripts/{test-planner,smoke-pages,test-dictation}.js`、`README.md`、`miniprogram/README.md`。
 - 未覆盖 / 风险：无微信开发者工具与真机，确认页去掉选择器后的行距、任务板按任务卡片的观感、计划页去掉日期列后的排版均未实测；`test-voice.js` 仍用旧 fixture 标题「今日作业」（不影响）；语音音频里仍可能说「今天」（未重生成，属旧语音内容）；家长端「今日计划」页面名、`今日已排` 额度提示保留（未改，家长端页面名不在本次诉求内）。
+
+## ADR-030 测试轮：全面测试并修复 8 项缺陷 ＋ 新增 `test-regressions.js`
+- 日期：2026-12-26 晚｜状态：**已执行**
+- 触发：家长「现在，你是一名资深的测试工程师，把程序测试一遍」。做法：先跑基线（自检 + 4 套测试）→ 通读页面 / 工具 / 脚本做静态审查 → Node 模拟 `wx` 写探针复现边界与异常路径 → 修真缺陷 → 固化为正式回归脚本 → 全量回归。
+- 发现并修复的缺陷（8 项）：
+  1. **清空数据残留草稿**：`pages/parent/tools` 的 `doReset()` 调 `wx.removeStorageSync(store.DRAFT_KEY)`，但 `store.js` 未导出 `DRAFT_KEY` → 传 `undefined`，老师原话草稿（含未加入计划的消息）清不掉。修：`store.js` 导出 `DRAFT_KEY`。
+  2. **超 7 天老师原话在稳态下永不清理**：`store.cleanupTeacherTasks()` 不返回清除条数，`app.js` 与 `today / plan / board / overview` 四页 `onShow` 只在 `applyCarryOver` 有改动（`moved > 0`）时才 `store.save`；步骤都已排今天的稳态下 `moved=0`，被清掉的过期老师原话不写盘，回读又出现，`tools` 统计仍计数。修：`cleanupTeacherTasks` 返回 `removed` 条数，各页改为 `if (moved > 0 || cleaned > 0) store.save(state)`。
+  3. **仅日程提醒的消息无法加入**：老师消息只有日程提醒（如「周五彩排」）时手动移除学习步骤后 `canCommit=false`，按钮「还没有可加入的步骤」，点加入无反应，日程提醒卡也丢失。修：`confirm.js` 的 `buildView()` 增设「只有日程提醒」分支（`canCommit = steps.length > 0 || reminders.length > 0`），底部按钮文案按情况显示「加入日程提醒（M 条）」，`commit()` 当无学习步骤时 `showToast('已加入日程提醒')` 并 `reLaunch` 计划页（只写 `reminders`、不生成 plans、清草稿）。
+  4. **手动移除全部步骤后提示语跑偏**：`gapNote` 误报「抄写要先在词表里勾上词…」。修：同 3 的 `buildView()` 分支；学习项空态去掉重复行「没有识别出学习任务。」。
+  5. **听写读完后「暂停 → 继续做」卡死**：听写全部读完（`dict.stage='done'`）或播报失败（`broken`）后到点 → `restNow()` → 点「这一步先停一下」`pauseStep()` 把 `paused=true` 但不改 `dict.stage`；点「继续做」`resumeStep()` 因 `isDictation` 在 `done / broken` 分支直接返回，`paused` 永为 true 且页面不显示任何按钮（more / rest / 我做好了 / 暂停卡全无）。修：`homework.js` 的 `resumeStep()` 仅当 `dict.stage==='paused'` 才走 `startDictation()`，否则与普通步骤一致 `paused:false` + `startTimer()` + `speak('resume_rest')`；`homework.wxml` 暂停卡条件改为 `paused && (!isDictation || dict.stage==='done' || dict.stage==='broken')`。
+  6. **专注段回来确认框未选时会偷跑计时**：离开超 60 秒回来 `onShow()` 弹页内确认框，未选又切后台再回来，因 `confirmBox.show` 仍在但 `onShow` 照跑 `startTimer()`（`running=false` 分支）导致确认框还在计时已走；且选「先停一下」只 `setData({paused:true})` 未 `stopTimer()`，`running=true` 计时继续。修：`focus.js` `onShow()` 若 `confirmBox.show` 直接 `return`；取消回调改 `stopTimer()` + `paused:true` + `voice.say('focus_pause')`。
+  7. **专注段做完连点重复结算**：`finish()` 无幂等保护，连点两次发 2 星、记 2 条 `sessions`。修：`finish()` 开头 `if (this.finished) return;`。
+  8. **已完成步骤仍占今日额度**：`planner.computeCapacity` 的 `plannedToday` 与计划页 `reload()` / `tryAdd()` 把 `status==='done'` 的步骤也计入已排分钟；全做完仍显示排满，加模板时误弹「会排得有点满」。修：三处都加 `status !== 'done'` 条件。
+- 新增回归：`miniprogram/scripts/test-regressions.js`（Node 模拟 `wx`，12 条）覆盖以上 8 项（含 7 天边界、稳态 `moved=0` 写盘、仅日程消息可加入、正常消息流程不变、听写 `paused` 仍走「继续听写」、专注「再来一段」、未完成 75+60>90 才提示等）→ **12/12 通过**；`check-project.js` 同步为 196 事件 / 693 class（计数未因本次修复变化）。
+- 验证：`check-project.js` ALL PASS（14 页 / 20 JSON / 15 WXSS / 196 事件 / 693 class）；`test-planner.js` 22/22；`smoke-pages.js` 10/10；`test-dictation.js` 17/17；`test-voice.js` 19/19；`test-regressions.js` 12/12；`validate_content.py` ALL PASS；主包 2,090,913 字节（1.994 MiB，余量仅约 6 KB）。
+- 影响：`miniprogram/utils/{store,planner}.js`、`miniprogram/app.js`、`miniprogram/pages/child/{today,homework,focus}/*`、`miniprogram/pages/parent/{plan,board,overview,confirm}/*`、`miniprogram/scripts/test-regressions.js`（新增）、`README.md`、`miniprogram/README.md`。
+- 测试轮观察到但**未修改**（记录待定）：解析器边界——`数学：口算本第15页，30道；练习册第8页` 会拆出低置信「30道」并多 1 个澄清问题；`复习第1-2单元` / `第一至二单元` 只取到第 2 单元；`复习第1,2单元` 落 generic；`1.抄写…2.听写…` 无空格编号不拆分；群消息「各位家长，今天语文作业：」被识别成 1 条低置信学习项。语音音频未重新生成（部分可能仍念旧措辞「今天」）。
+- 未覆盖 / 风险：无微信开发者工具与真机，页面排版、语音听感、静音开关、`input.parseNow` 的 120ms 异步完整路径、`preview` 行为均未实测；主包余量约 6 KB，任何新增资源前须先腾空间；真机/预览需按规格 §10 人工走查。
