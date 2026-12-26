@@ -1,0 +1,2928 @@
+{
+  "meta": {
+    "title": "识字表（统编版语文二年级上册·2025修订）",
+    "book": "义务教育教科书·语文·二年级上册（统编版，2025年修订）",
+    "pages": "p108-112",
+    "source": "content/sources/语文-2025修订/识字表-p108.jpg ～ p112.jpg（家长拍照）",
+    "transcribed_at": "2026-12-26",
+    "book_stated_total": 460,
+    "printed_total": 482,
+    "polyphone_total": 22,
+    "count_total": 460,
+    "footnote": "识字表中蓝色的字此前已作为生字认读，此处作为多音字学习，不计入生字总数。",
+    "counts": {
+      "groups": 35,
+      "printed": 482,
+      "polyphones": 22,
+      "total": 460,
+      "groups_by_section": {
+        "阅读": 23,
+        "识字": 4,
+        "语文园地": 8
+      },
+      "chars_by_section": {
+        "阅读": 333,
+        "识字": 60,
+        "语文园地": 89
+      }
+    },
+    "status_rule": "全部 needs_parent（家长拍照转录，待家长核对拼音/字形后回复「识字表签字」→ 改 signed）；仅 signed 可进入孩子端。",
+    "notes": [
+      "逐页转录自家长拍摄的《识字表》p108-112；印刷 482 字 = 书页标注 460 生字 + 22 个蓝色多音字（不计入生字总数），与书页「共460个生字」完全一致。",
+      "蓝色多音字（22 个，标 polyphone=true）按课本注音：教jiāo、没mò、种zhǒng、为wéi、得dé、行háng、场cháng、转zhuàn、都dū、好hǎo、干gān、分fēn、更gèng、号háo、当dàng、斗dòu、觉jué、铺pū、盛chéng、似sì、朝cháo、冲chòng。",
+      "同字异音另列（课本刻意重复，共 5 字）：号（号hào/寒号鸟háo*）、铺（铺pù/铺pū*）、盛（盛shèng/盛chéng*）、似（似shì/似sì*）、冲（冲chōng/冲chòng*）。",
+      "跨页续行已归位：识字2「化、桂」在 p109 顶端；阅读8「抢、状、岩」在 p110 顶端；阅读15「疼、敬」在 p111 顶端；语文园地四「维、码」为 p110 第二行；语文园地七「蝗」为 p111 第二行。",
+      "字形易混已放大核对：语文园地四首字为「订」（dìng，不是钉）；阅读10「钉」读 dìng；阅读17「似」读 shì。",
+      "分组：35 个（阅读 23、识字 4、语文园地 8），与教材目录一一对应；第 7、18 课为《古诗二首》。"
+    ]
+  },
+  "groups": [
+    {
+      "id": "YW-SZ-1-1",
+      "section": "阅读",
+      "unit": 1,
+      "lesson_no": "1",
+      "title": "小蝌蚪找妈妈",
+      "page": 108,
+      "characters": [
+        {
+          "id": "YW-SZ-001",
+          "char": "蝌",
+          "pinyin": "kē"
+        },
+        {
+          "id": "YW-SZ-002",
+          "char": "蚪",
+          "pinyin": "dǒu"
+        },
+        {
+          "id": "YW-SZ-003",
+          "char": "脑",
+          "pinyin": "nǎo"
+        },
+        {
+          "id": "YW-SZ-004",
+          "char": "袋",
+          "pinyin": "dài"
+        },
+        {
+          "id": "YW-SZ-005",
+          "char": "灰",
+          "pinyin": "huī"
+        },
+        {
+          "id": "YW-SZ-006",
+          "char": "甩",
+          "pinyin": "shuǎi"
+        },
+        {
+          "id": "YW-SZ-007",
+          "char": "活",
+          "pinyin": "huó"
+        },
+        {
+          "id": "YW-SZ-008",
+          "char": "腿",
+          "pinyin": "tuǐ"
+        },
+        {
+          "id": "YW-SZ-009",
+          "char": "教",
+          "pinyin": "jiāo",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-010",
+          "char": "迎",
+          "pinyin": "yíng"
+        },
+        {
+          "id": "YW-SZ-011",
+          "char": "嘴",
+          "pinyin": "zuǐ"
+        },
+        {
+          "id": "YW-SZ-012",
+          "char": "龟",
+          "pinyin": "guī"
+        },
+        {
+          "id": "YW-SZ-013",
+          "char": "披",
+          "pinyin": "pī"
+        },
+        {
+          "id": "YW-SZ-014",
+          "char": "蹲",
+          "pinyin": "dūn"
+        },
+        {
+          "id": "YW-SZ-015",
+          "char": "肚",
+          "pinyin": "dù"
+        },
+        {
+          "id": "YW-SZ-016",
+          "char": "鼓",
+          "pinyin": "gǔ"
+        }
+      ],
+      "count": 16,
+      "polyphone_count": 1,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-1-2",
+      "section": "阅读",
+      "unit": 1,
+      "lesson_no": "2",
+      "title": "我是什么",
+      "page": 108,
+      "characters": [
+        {
+          "id": "YW-SZ-017",
+          "char": "汽",
+          "pinyin": "qì"
+        },
+        {
+          "id": "YW-SZ-018",
+          "char": "越",
+          "pinyin": "yuè"
+        },
+        {
+          "id": "YW-SZ-019",
+          "char": "温",
+          "pinyin": "wēn"
+        },
+        {
+          "id": "YW-SZ-020",
+          "char": "滴",
+          "pinyin": "dī"
+        },
+        {
+          "id": "YW-SZ-021",
+          "char": "奔",
+          "pinyin": "bēn"
+        },
+        {
+          "id": "YW-SZ-022",
+          "char": "海",
+          "pinyin": "hǎi"
+        },
+        {
+          "id": "YW-SZ-023",
+          "char": "洋",
+          "pinyin": "yáng"
+        },
+        {
+          "id": "YW-SZ-024",
+          "char": "发",
+          "pinyin": "fā"
+        },
+        {
+          "id": "YW-SZ-025",
+          "char": "坏",
+          "pinyin": "huài"
+        },
+        {
+          "id": "YW-SZ-026",
+          "char": "没",
+          "pinyin": "mò",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-027",
+          "char": "庄",
+          "pinyin": "zhuāng"
+        },
+        {
+          "id": "YW-SZ-028",
+          "char": "稼",
+          "pinyin": "jià"
+        },
+        {
+          "id": "YW-SZ-029",
+          "char": "屋",
+          "pinyin": "wū"
+        },
+        {
+          "id": "YW-SZ-030",
+          "char": "带",
+          "pinyin": "dài"
+        },
+        {
+          "id": "YW-SZ-031",
+          "char": "灾",
+          "pinyin": "zāi"
+        },
+        {
+          "id": "YW-SZ-032",
+          "char": "种",
+          "pinyin": "zhǒng",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-033",
+          "char": "管",
+          "pinyin": "guǎn"
+        }
+      ],
+      "count": 17,
+      "polyphone_count": 2,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-1-3",
+      "section": "阅读",
+      "unit": 1,
+      "lesson_no": "3",
+      "title": "植物妈妈有办法",
+      "page": 108,
+      "characters": [
+        {
+          "id": "YW-SZ-034",
+          "char": "植",
+          "pinyin": "zhí"
+        },
+        {
+          "id": "YW-SZ-035",
+          "char": "如",
+          "pinyin": "rú"
+        },
+        {
+          "id": "YW-SZ-036",
+          "char": "为",
+          "pinyin": "wéi",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-037",
+          "char": "脚",
+          "pinyin": "jiǎo"
+        },
+        {
+          "id": "YW-SZ-038",
+          "char": "旅",
+          "pinyin": "lǚ"
+        },
+        {
+          "id": "YW-SZ-039",
+          "char": "准",
+          "pinyin": "zhǔn"
+        },
+        {
+          "id": "YW-SZ-040",
+          "char": "备",
+          "pinyin": "bèi"
+        },
+        {
+          "id": "YW-SZ-041",
+          "char": "送",
+          "pinyin": "sòng"
+        },
+        {
+          "id": "YW-SZ-042",
+          "char": "纷",
+          "pinyin": "fēn"
+        },
+        {
+          "id": "YW-SZ-043",
+          "char": "挂",
+          "pinyin": "guà"
+        },
+        {
+          "id": "YW-SZ-044",
+          "char": "挺",
+          "pinyin": "tǐng"
+        },
+        {
+          "id": "YW-SZ-045",
+          "char": "钻",
+          "pinyin": "zuān"
+        },
+        {
+          "id": "YW-SZ-046",
+          "char": "底",
+          "pinyin": "dǐ"
+        },
+        {
+          "id": "YW-SZ-047",
+          "char": "炸",
+          "pinyin": "zhà"
+        },
+        {
+          "id": "YW-SZ-048",
+          "char": "离",
+          "pinyin": "lí"
+        },
+        {
+          "id": "YW-SZ-049",
+          "char": "粗",
+          "pinyin": "cū"
+        },
+        {
+          "id": "YW-SZ-050",
+          "char": "得",
+          "pinyin": "dé",
+          "polyphone": true
+        }
+      ],
+      "count": 17,
+      "polyphone_count": 2,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-1-YD",
+      "section": "语文园地",
+      "unit": 1,
+      "lesson_no": "",
+      "title": "语文园地一",
+      "page": 108,
+      "characters": [
+        {
+          "id": "YW-SZ-051",
+          "char": "朗",
+          "pinyin": "lǎng"
+        },
+        {
+          "id": "YW-SZ-052",
+          "char": "雾",
+          "pinyin": "wù"
+        },
+        {
+          "id": "YW-SZ-053",
+          "char": "暴",
+          "pinyin": "bào"
+        },
+        {
+          "id": "YW-SZ-054",
+          "char": "雷",
+          "pinyin": "léi"
+        },
+        {
+          "id": "YW-SZ-055",
+          "char": "阵",
+          "pinyin": "zhèn"
+        },
+        {
+          "id": "YW-SZ-056",
+          "char": "冻",
+          "pinyin": "dòng"
+        },
+        {
+          "id": "YW-SZ-057",
+          "char": "夹",
+          "pinyin": "jiā"
+        }
+      ],
+      "count": 7,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-2-S1",
+      "section": "识字",
+      "unit": 2,
+      "lesson_no": "识字1",
+      "title": "场景歌",
+      "page": 108,
+      "characters": [
+        {
+          "id": "YW-SZ-058",
+          "char": "帆",
+          "pinyin": "fān"
+        },
+        {
+          "id": "YW-SZ-059",
+          "char": "港",
+          "pinyin": "gǎng"
+        },
+        {
+          "id": "YW-SZ-060",
+          "char": "湾",
+          "pinyin": "wān"
+        },
+        {
+          "id": "YW-SZ-061",
+          "char": "塘",
+          "pinyin": "táng"
+        },
+        {
+          "id": "YW-SZ-062",
+          "char": "稻",
+          "pinyin": "dào"
+        },
+        {
+          "id": "YW-SZ-063",
+          "char": "行",
+          "pinyin": "háng",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-064",
+          "char": "垂",
+          "pinyin": "chuí"
+        },
+        {
+          "id": "YW-SZ-065",
+          "char": "园",
+          "pinyin": "yuán"
+        },
+        {
+          "id": "YW-SZ-066",
+          "char": "溪",
+          "pinyin": "xī"
+        },
+        {
+          "id": "YW-SZ-067",
+          "char": "丛",
+          "pinyin": "cóng"
+        },
+        {
+          "id": "YW-SZ-068",
+          "char": "翠",
+          "pinyin": "cuì"
+        },
+        {
+          "id": "YW-SZ-069",
+          "char": "群",
+          "pinyin": "qún"
+        },
+        {
+          "id": "YW-SZ-070",
+          "char": "队",
+          "pinyin": "duì"
+        },
+        {
+          "id": "YW-SZ-071",
+          "char": "铜",
+          "pinyin": "tóng"
+        },
+        {
+          "id": "YW-SZ-072",
+          "char": "号",
+          "pinyin": "hào"
+        }
+      ],
+      "count": 15,
+      "polyphone_count": 1,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-2-S2",
+      "section": "识字",
+      "unit": 2,
+      "lesson_no": "识字2",
+      "title": "树之歌",
+      "page": 108,
+      "characters": [
+        {
+          "id": "YW-SZ-073",
+          "char": "榕",
+          "pinyin": "róng"
+        },
+        {
+          "id": "YW-SZ-074",
+          "char": "壮",
+          "pinyin": "zhuàng"
+        },
+        {
+          "id": "YW-SZ-075",
+          "char": "梧",
+          "pinyin": "wú"
+        },
+        {
+          "id": "YW-SZ-076",
+          "char": "桐",
+          "pinyin": "tóng"
+        },
+        {
+          "id": "YW-SZ-077",
+          "char": "掌",
+          "pinyin": "zhǎng"
+        },
+        {
+          "id": "YW-SZ-078",
+          "char": "枫",
+          "pinyin": "fēng"
+        },
+        {
+          "id": "YW-SZ-079",
+          "char": "松",
+          "pinyin": "sōng"
+        },
+        {
+          "id": "YW-SZ-080",
+          "char": "柏",
+          "pinyin": "bǎi"
+        },
+        {
+          "id": "YW-SZ-081",
+          "char": "桦",
+          "pinyin": "huà"
+        },
+        {
+          "id": "YW-SZ-082",
+          "char": "守",
+          "pinyin": "shǒu"
+        },
+        {
+          "id": "YW-SZ-083",
+          "char": "银",
+          "pinyin": "yín"
+        },
+        {
+          "id": "YW-SZ-084",
+          "char": "杏",
+          "pinyin": "xìng"
+        },
+        {
+          "id": "YW-SZ-085",
+          "char": "杉",
+          "pinyin": "shān"
+        },
+        {
+          "id": "YW-SZ-086",
+          "char": "化",
+          "pinyin": "huà"
+        },
+        {
+          "id": "YW-SZ-087",
+          "char": "桂",
+          "pinyin": "guì"
+        }
+      ],
+      "count": 15,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-2-S3",
+      "section": "识字",
+      "unit": 2,
+      "lesson_no": "识字3",
+      "title": "拍手歌",
+      "page": 109,
+      "characters": [
+        {
+          "id": "YW-SZ-088",
+          "char": "世",
+          "pinyin": "shì"
+        },
+        {
+          "id": "YW-SZ-089",
+          "char": "界",
+          "pinyin": "jiè"
+        },
+        {
+          "id": "YW-SZ-090",
+          "char": "孔",
+          "pinyin": "kǒng"
+        },
+        {
+          "id": "YW-SZ-091",
+          "char": "雀",
+          "pinyin": "què"
+        },
+        {
+          "id": "YW-SZ-092",
+          "char": "锦",
+          "pinyin": "jǐn"
+        },
+        {
+          "id": "YW-SZ-093",
+          "char": "雄",
+          "pinyin": "xióng"
+        },
+        {
+          "id": "YW-SZ-094",
+          "char": "鹰",
+          "pinyin": "yīng"
+        },
+        {
+          "id": "YW-SZ-095",
+          "char": "翔",
+          "pinyin": "xiáng"
+        },
+        {
+          "id": "YW-SZ-096",
+          "char": "雁",
+          "pinyin": "yàn"
+        },
+        {
+          "id": "YW-SZ-097",
+          "char": "深",
+          "pinyin": "shēn"
+        },
+        {
+          "id": "YW-SZ-098",
+          "char": "猛",
+          "pinyin": "měng"
+        },
+        {
+          "id": "YW-SZ-099",
+          "char": "灵",
+          "pinyin": "líng"
+        },
+        {
+          "id": "YW-SZ-100",
+          "char": "休",
+          "pinyin": "xiū"
+        },
+        {
+          "id": "YW-SZ-101",
+          "char": "猫",
+          "pinyin": "māo"
+        }
+      ],
+      "count": 14,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-2-S4",
+      "section": "识字",
+      "unit": 2,
+      "lesson_no": "识字4",
+      "title": "田家四季歌",
+      "page": 109,
+      "characters": [
+        {
+          "id": "YW-SZ-102",
+          "char": "季",
+          "pinyin": "jì"
+        },
+        {
+          "id": "YW-SZ-103",
+          "char": "蝴",
+          "pinyin": "hú"
+        },
+        {
+          "id": "YW-SZ-104",
+          "char": "蝶",
+          "pinyin": "dié"
+        },
+        {
+          "id": "YW-SZ-105",
+          "char": "麦",
+          "pinyin": "mài"
+        },
+        {
+          "id": "YW-SZ-106",
+          "char": "嫩",
+          "pinyin": "nèn"
+        },
+        {
+          "id": "YW-SZ-107",
+          "char": "肥",
+          "pinyin": "féi"
+        },
+        {
+          "id": "YW-SZ-108",
+          "char": "农",
+          "pinyin": "nóng"
+        },
+        {
+          "id": "YW-SZ-109",
+          "char": "勤",
+          "pinyin": "qín"
+        },
+        {
+          "id": "YW-SZ-110",
+          "char": "归",
+          "pinyin": "guī"
+        },
+        {
+          "id": "YW-SZ-111",
+          "char": "戴",
+          "pinyin": "dài"
+        },
+        {
+          "id": "YW-SZ-112",
+          "char": "场",
+          "pinyin": "cháng",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-113",
+          "char": "谷",
+          "pinyin": "gǔ"
+        },
+        {
+          "id": "YW-SZ-114",
+          "char": "虽",
+          "pinyin": "suī"
+        },
+        {
+          "id": "YW-SZ-115",
+          "char": "辛",
+          "pinyin": "xīn"
+        },
+        {
+          "id": "YW-SZ-116",
+          "char": "苦",
+          "pinyin": "kǔ"
+        },
+        {
+          "id": "YW-SZ-117",
+          "char": "制",
+          "pinyin": "zhì"
+        }
+      ],
+      "count": 16,
+      "polyphone_count": 1,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-2-YD",
+      "section": "语文园地",
+      "unit": 2,
+      "lesson_no": "",
+      "title": "语文园地二",
+      "page": 109,
+      "characters": [
+        {
+          "id": "YW-SZ-118",
+          "char": "丑",
+          "pinyin": "chǒu"
+        },
+        {
+          "id": "YW-SZ-119",
+          "char": "恨",
+          "pinyin": "hèn"
+        },
+        {
+          "id": "YW-SZ-120",
+          "char": "诚",
+          "pinyin": "chéng"
+        },
+        {
+          "id": "YW-SZ-121",
+          "char": "虚",
+          "pinyin": "xū"
+        },
+        {
+          "id": "YW-SZ-122",
+          "char": "假",
+          "pinyin": "jiǎ"
+        },
+        {
+          "id": "YW-SZ-123",
+          "char": "漠",
+          "pinyin": "mò"
+        },
+        {
+          "id": "YW-SZ-124",
+          "char": "助",
+          "pinyin": "zhù"
+        },
+        {
+          "id": "YW-SZ-125",
+          "char": "贫",
+          "pinyin": "pín"
+        },
+        {
+          "id": "YW-SZ-126",
+          "char": "富",
+          "pinyin": "fù"
+        },
+        {
+          "id": "YW-SZ-127",
+          "char": "饥",
+          "pinyin": "jī"
+        },
+        {
+          "id": "YW-SZ-128",
+          "char": "永",
+          "pinyin": "yǒng"
+        }
+      ],
+      "count": 11,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-3-4",
+      "section": "阅读",
+      "unit": 3,
+      "lesson_no": "4",
+      "title": "彩虹",
+      "page": 109,
+      "characters": [
+        {
+          "id": "YW-SZ-129",
+          "char": "虹",
+          "pinyin": "hóng"
+        },
+        {
+          "id": "YW-SZ-130",
+          "char": "浇",
+          "pinyin": "jiāo"
+        },
+        {
+          "id": "YW-SZ-131",
+          "char": "壶",
+          "pinyin": "hú"
+        },
+        {
+          "id": "YW-SZ-132",
+          "char": "提",
+          "pinyin": "tí"
+        },
+        {
+          "id": "YW-SZ-133",
+          "char": "洒",
+          "pinyin": "sǎ"
+        },
+        {
+          "id": "YW-SZ-134",
+          "char": "挑",
+          "pinyin": "tiāo"
+        },
+        {
+          "id": "YW-SZ-135",
+          "char": "镜",
+          "pinyin": "jìng"
+        },
+        {
+          "id": "YW-SZ-136",
+          "char": "拿",
+          "pinyin": "ná"
+        },
+        {
+          "id": "YW-SZ-137",
+          "char": "系",
+          "pinyin": "jì"
+        },
+        {
+          "id": "YW-SZ-138",
+          "char": "荡",
+          "pinyin": "dàng"
+        },
+        {
+          "id": "YW-SZ-139",
+          "char": "裙",
+          "pinyin": "qún"
+        }
+      ],
+      "count": 11,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-3-5",
+      "section": "阅读",
+      "unit": 3,
+      "lesson_no": "5",
+      "title": "去外婆家",
+      "page": 109,
+      "characters": [
+        {
+          "id": "YW-SZ-140",
+          "char": "婆",
+          "pinyin": "pó"
+        },
+        {
+          "id": "YW-SZ-141",
+          "char": "候",
+          "pinyin": "hòu"
+        },
+        {
+          "id": "YW-SZ-142",
+          "char": "趣",
+          "pinyin": "qù"
+        },
+        {
+          "id": "YW-SZ-143",
+          "char": "舅",
+          "pinyin": "jiù"
+        },
+        {
+          "id": "YW-SZ-144",
+          "char": "或",
+          "pinyin": "huò"
+        },
+        {
+          "id": "YW-SZ-145",
+          "char": "留",
+          "pinyin": "liú"
+        },
+        {
+          "id": "YW-SZ-146",
+          "char": "份",
+          "pinyin": "fèn"
+        },
+        {
+          "id": "YW-SZ-147",
+          "char": "喂",
+          "pinyin": "wèi"
+        },
+        {
+          "id": "YW-SZ-148",
+          "char": "逃",
+          "pinyin": "táo"
+        },
+        {
+          "id": "YW-SZ-149",
+          "char": "曲",
+          "pinyin": "qū"
+        },
+        {
+          "id": "YW-SZ-150",
+          "char": "者",
+          "pinyin": "zhě"
+        },
+        {
+          "id": "YW-SZ-151",
+          "char": "服",
+          "pinyin": "fú"
+        },
+        {
+          "id": "YW-SZ-152",
+          "char": "扑",
+          "pinyin": "pū"
+        },
+        {
+          "id": "YW-SZ-153",
+          "char": "鼻",
+          "pinyin": "bí"
+        }
+      ],
+      "count": 14,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-3-6",
+      "section": "阅读",
+      "unit": 3,
+      "lesson_no": "6",
+      "title": "数星星的孩子",
+      "page": 109,
+      "characters": [
+        {
+          "id": "YW-SZ-154",
+          "char": "珍",
+          "pinyin": "zhēn"
+        },
+        {
+          "id": "YW-SZ-155",
+          "char": "碧",
+          "pinyin": "bì"
+        },
+        {
+          "id": "YW-SZ-156",
+          "char": "靠",
+          "pinyin": "kào"
+        },
+        {
+          "id": "YW-SZ-157",
+          "char": "仰",
+          "pinyin": "yǎng"
+        },
+        {
+          "id": "YW-SZ-158",
+          "char": "颗",
+          "pinyin": "kē"
+        },
+        {
+          "id": "YW-SZ-159",
+          "char": "距",
+          "pinyin": "jù"
+        },
+        {
+          "id": "YW-SZ-160",
+          "char": "变",
+          "pinyin": "biàn"
+        },
+        {
+          "id": "YW-SZ-161",
+          "char": "祖",
+          "pinyin": "zǔ"
+        },
+        {
+          "id": "YW-SZ-162",
+          "char": "勺",
+          "pinyin": "sháo"
+        },
+        {
+          "id": "YW-SZ-163",
+          "char": "绕",
+          "pinyin": "rào"
+        },
+        {
+          "id": "YW-SZ-164",
+          "char": "转",
+          "pinyin": "zhuàn",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-165",
+          "char": "楚",
+          "pinyin": "chǔ"
+        },
+        {
+          "id": "YW-SZ-166",
+          "char": "汉",
+          "pinyin": "hàn"
+        },
+        {
+          "id": "YW-SZ-167",
+          "char": "刻",
+          "pinyin": "kè"
+        },
+        {
+          "id": "YW-SZ-168",
+          "char": "研",
+          "pinyin": "yán"
+        }
+      ],
+      "count": 15,
+      "polyphone_count": 1,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-3-YD",
+      "section": "语文园地",
+      "unit": 3,
+      "lesson_no": "",
+      "title": "语文园地三",
+      "page": 109,
+      "characters": [
+        {
+          "id": "YW-SZ-169",
+          "char": "弹",
+          "pinyin": "tán"
+        },
+        {
+          "id": "YW-SZ-170",
+          "char": "钢",
+          "pinyin": "gāng"
+        },
+        {
+          "id": "YW-SZ-171",
+          "char": "琴",
+          "pinyin": "qín"
+        },
+        {
+          "id": "YW-SZ-172",
+          "char": "捏",
+          "pinyin": "niē"
+        },
+        {
+          "id": "YW-SZ-173",
+          "char": "泥",
+          "pinyin": "ní"
+        },
+        {
+          "id": "YW-SZ-174",
+          "char": "围",
+          "pinyin": "wéi"
+        },
+        {
+          "id": "YW-SZ-175",
+          "char": "滚",
+          "pinyin": "gǔn"
+        },
+        {
+          "id": "YW-SZ-176",
+          "char": "铁",
+          "pinyin": "tiě"
+        },
+        {
+          "id": "YW-SZ-177",
+          "char": "环",
+          "pinyin": "huán"
+        },
+        {
+          "id": "YW-SZ-178",
+          "char": "滑",
+          "pinyin": "huá"
+        },
+        {
+          "id": "YW-SZ-179",
+          "char": "梯",
+          "pinyin": "tī"
+        },
+        {
+          "id": "YW-SZ-180",
+          "char": "抢",
+          "pinyin": "qiāng"
+        },
+        {
+          "id": "YW-SZ-181",
+          "char": "状",
+          "pinyin": "zhuàng"
+        },
+        {
+          "id": "YW-SZ-182",
+          "char": "岩",
+          "pinyin": "yán"
+        }
+      ],
+      "count": 14,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-4-7",
+      "section": "阅读",
+      "unit": 4,
+      "lesson_no": "7",
+      "title": "古诗二首",
+      "page": 109,
+      "characters": [
+        {
+          "id": "YW-SZ-183",
+          "char": "登",
+          "pinyin": "dēng"
+        },
+        {
+          "id": "YW-SZ-184",
+          "char": "唐",
+          "pinyin": "táng"
+        },
+        {
+          "id": "YW-SZ-185",
+          "char": "依",
+          "pinyin": "yī"
+        },
+        {
+          "id": "YW-SZ-186",
+          "char": "尽",
+          "pinyin": "jìn"
+        },
+        {
+          "id": "YW-SZ-187",
+          "char": "欲",
+          "pinyin": "yù"
+        },
+        {
+          "id": "YW-SZ-188",
+          "char": "穷",
+          "pinyin": "qióng"
+        },
+        {
+          "id": "YW-SZ-189",
+          "char": "层",
+          "pinyin": "céng"
+        },
+        {
+          "id": "YW-SZ-190",
+          "char": "瀑",
+          "pinyin": "pù"
+        },
+        {
+          "id": "YW-SZ-191",
+          "char": "布",
+          "pinyin": "bù"
+        },
+        {
+          "id": "YW-SZ-192",
+          "char": "炉",
+          "pinyin": "lú"
+        },
+        {
+          "id": "YW-SZ-193",
+          "char": "紫",
+          "pinyin": "zǐ"
+        },
+        {
+          "id": "YW-SZ-194",
+          "char": "烟",
+          "pinyin": "yān"
+        },
+        {
+          "id": "YW-SZ-195",
+          "char": "遥",
+          "pinyin": "yáo"
+        }
+      ],
+      "count": 13,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-4-8",
+      "section": "阅读",
+      "unit": 4,
+      "lesson_no": "8",
+      "title": "黄山奇石",
+      "page": 109,
+      "characters": [
+        {
+          "id": "YW-SZ-196",
+          "char": "闻",
+          "pinyin": "wén"
+        },
+        {
+          "id": "YW-SZ-197",
+          "char": "景",
+          "pinyin": "jǐng"
+        },
+        {
+          "id": "YW-SZ-198",
+          "char": "区",
+          "pinyin": "qū"
+        },
+        {
+          "id": "YW-SZ-199",
+          "char": "省",
+          "pinyin": "shěng"
+        },
+        {
+          "id": "YW-SZ-200",
+          "char": "秀",
+          "pinyin": "xiù"
+        },
+        {
+          "id": "YW-SZ-201",
+          "char": "神",
+          "pinyin": "shén"
+        },
+        {
+          "id": "YW-SZ-202",
+          "char": "仙",
+          "pinyin": "xiān"
+        },
+        {
+          "id": "YW-SZ-203",
+          "char": "盘",
+          "pinyin": "pán"
+        },
+        {
+          "id": "YW-SZ-204",
+          "char": "指",
+          "pinyin": "zhǐ"
+        },
+        {
+          "id": "YW-SZ-205",
+          "char": "巨",
+          "pinyin": "jù"
+        },
+        {
+          "id": "YW-SZ-206",
+          "char": "伸",
+          "pinyin": "shēn"
+        },
+        {
+          "id": "YW-SZ-207",
+          "char": "都",
+          "pinyin": "dū",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-208",
+          "char": "著",
+          "pinyin": "zhù"
+        }
+      ],
+      "count": 13,
+      "polyphone_count": 1,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-4-9",
+      "section": "阅读",
+      "unit": 4,
+      "lesson_no": "9",
+      "title": "日月潭",
+      "page": 110,
+      "characters": [
+        {
+          "id": "YW-SZ-209",
+          "char": "潭",
+          "pinyin": "tán"
+        },
+        {
+          "id": "YW-SZ-210",
+          "char": "茂",
+          "pinyin": "mào"
+        },
+        {
+          "id": "YW-SZ-211",
+          "char": "盛",
+          "pinyin": "shèng"
+        },
+        {
+          "id": "YW-SZ-212",
+          "char": "胜",
+          "pinyin": "shèng"
+        },
+        {
+          "id": "YW-SZ-213",
+          "char": "央",
+          "pinyin": "yāng"
+        },
+        {
+          "id": "YW-SZ-214",
+          "char": "岛",
+          "pinyin": "dǎo"
+        },
+        {
+          "id": "YW-SZ-215",
+          "char": "隐",
+          "pinyin": "yǐn"
+        },
+        {
+          "id": "YW-SZ-216",
+          "char": "约",
+          "pinyin": "yuē"
+        },
+        {
+          "id": "YW-SZ-217",
+          "char": "倒",
+          "pinyin": "dào"
+        },
+        {
+          "id": "YW-SZ-218",
+          "char": "映",
+          "pinyin": "yìng"
+        },
+        {
+          "id": "YW-SZ-219",
+          "char": "整",
+          "pinyin": "zhěng"
+        },
+        {
+          "id": "YW-SZ-220",
+          "char": "童",
+          "pinyin": "tóng"
+        },
+        {
+          "id": "YW-SZ-221",
+          "char": "吸",
+          "pinyin": "xī"
+        },
+        {
+          "id": "YW-SZ-222",
+          "char": "引",
+          "pinyin": "yǐn"
+        },
+        {
+          "id": "YW-SZ-223",
+          "char": "客",
+          "pinyin": "kè"
+        }
+      ],
+      "count": 15,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-4-10",
+      "section": "阅读",
+      "unit": 4,
+      "lesson_no": "10",
+      "title": "葡萄沟",
+      "page": 110,
+      "characters": [
+        {
+          "id": "YW-SZ-224",
+          "char": "葡",
+          "pinyin": "pú"
+        },
+        {
+          "id": "YW-SZ-225",
+          "char": "萄",
+          "pinyin": "táo"
+        },
+        {
+          "id": "YW-SZ-226",
+          "char": "沟",
+          "pinyin": "gōu"
+        },
+        {
+          "id": "YW-SZ-227",
+          "char": "坡",
+          "pinyin": "pō"
+        },
+        {
+          "id": "YW-SZ-228",
+          "char": "密",
+          "pinyin": "mì"
+        },
+        {
+          "id": "YW-SZ-229",
+          "char": "枝",
+          "pinyin": "zhī"
+        },
+        {
+          "id": "YW-SZ-230",
+          "char": "淡",
+          "pinyin": "dàn"
+        },
+        {
+          "id": "YW-SZ-231",
+          "char": "好",
+          "pinyin": "hǎo",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-232",
+          "char": "族",
+          "pinyin": "zú"
+        },
+        {
+          "id": "YW-SZ-233",
+          "char": "够",
+          "pinyin": "gòu"
+        },
+        {
+          "id": "YW-SZ-234",
+          "char": "收",
+          "pinyin": "shōu"
+        },
+        {
+          "id": "YW-SZ-235",
+          "char": "市",
+          "pinyin": "shì"
+        },
+        {
+          "id": "YW-SZ-236",
+          "char": "干",
+          "pinyin": "gān",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-237",
+          "char": "钉",
+          "pinyin": "dìng"
+        },
+        {
+          "id": "YW-SZ-238",
+          "char": "分",
+          "pinyin": "fēn",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-239",
+          "char": "颜",
+          "pinyin": "yán"
+        },
+        {
+          "id": "YW-SZ-240",
+          "char": "味",
+          "pinyin": "wèi"
+        }
+      ],
+      "count": 17,
+      "polyphone_count": 3,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-4-YD",
+      "section": "语文园地",
+      "unit": 4,
+      "lesson_no": "",
+      "title": "语文园地四",
+      "page": 110,
+      "characters": [
+        {
+          "id": "YW-SZ-241",
+          "char": "订",
+          "pinyin": "dìng"
+        },
+        {
+          "id": "YW-SZ-242",
+          "char": "效",
+          "pinyin": "xiào"
+        },
+        {
+          "id": "YW-SZ-243",
+          "char": "丰",
+          "pinyin": "fēng"
+        },
+        {
+          "id": "YW-SZ-244",
+          "char": "昌",
+          "pinyin": "chāng"
+        },
+        {
+          "id": "YW-SZ-245",
+          "char": "付",
+          "pinyin": "fù"
+        },
+        {
+          "id": "YW-SZ-246",
+          "char": "卧",
+          "pinyin": "wò"
+        },
+        {
+          "id": "YW-SZ-247",
+          "char": "铺",
+          "pinyin": "pù"
+        },
+        {
+          "id": "YW-SZ-248",
+          "char": "改",
+          "pinyin": "gǎi"
+        },
+        {
+          "id": "YW-SZ-249",
+          "char": "签",
+          "pinyin": "qiān"
+        },
+        {
+          "id": "YW-SZ-250",
+          "char": "退",
+          "pinyin": "tuì"
+        },
+        {
+          "id": "YW-SZ-251",
+          "char": "更",
+          "pinyin": "gèng",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-252",
+          "char": "维",
+          "pinyin": "wéi"
+        },
+        {
+          "id": "YW-SZ-253",
+          "char": "码",
+          "pinyin": "mǎ"
+        }
+      ],
+      "count": 13,
+      "polyphone_count": 1,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-5-11",
+      "section": "阅读",
+      "unit": 5,
+      "lesson_no": "11",
+      "title": "坐井观天",
+      "page": 110,
+      "characters": [
+        {
+          "id": "YW-SZ-254",
+          "char": "观",
+          "pinyin": "guān"
+        },
+        {
+          "id": "YW-SZ-255",
+          "char": "沿",
+          "pinyin": "yán"
+        },
+        {
+          "id": "YW-SZ-256",
+          "char": "渴",
+          "pinyin": "kě"
+        },
+        {
+          "id": "YW-SZ-257",
+          "char": "话",
+          "pinyin": "huà"
+        },
+        {
+          "id": "YW-SZ-258",
+          "char": "弄",
+          "pinyin": "nòng"
+        },
+        {
+          "id": "YW-SZ-259",
+          "char": "错",
+          "pinyin": "cuò"
+        },
+        {
+          "id": "YW-SZ-260",
+          "char": "际",
+          "pinyin": "jì"
+        },
+        {
+          "id": "YW-SZ-261",
+          "char": "抬",
+          "pinyin": "tái"
+        },
+        {
+          "id": "YW-SZ-262",
+          "char": "信",
+          "pinyin": "xìn"
+        }
+      ],
+      "count": 9,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-5-12",
+      "section": "阅读",
+      "unit": 5,
+      "lesson_no": "12",
+      "title": "寒号鸟",
+      "page": 110,
+      "characters": [
+        {
+          "id": "YW-SZ-263",
+          "char": "号",
+          "pinyin": "háo",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-264",
+          "char": "当",
+          "pinyin": "dàng",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-265",
+          "char": "鹊",
+          "pinyin": "què"
+        },
+        {
+          "id": "YW-SZ-266",
+          "char": "寻",
+          "pinyin": "xún"
+        },
+        {
+          "id": "YW-SZ-267",
+          "char": "枯",
+          "pinyin": "kū"
+        },
+        {
+          "id": "YW-SZ-268",
+          "char": "却",
+          "pinyin": "què"
+        },
+        {
+          "id": "YW-SZ-269",
+          "char": "劝",
+          "pinyin": "quàn"
+        },
+        {
+          "id": "YW-SZ-270",
+          "char": "刮",
+          "pinyin": "guā"
+        },
+        {
+          "id": "YW-SZ-271",
+          "char": "死",
+          "pinyin": "sǐ"
+        },
+        {
+          "id": "YW-SZ-272",
+          "char": "将",
+          "pinyin": "jiāng"
+        },
+        {
+          "id": "YW-SZ-273",
+          "char": "且",
+          "pinyin": "qiě"
+        },
+        {
+          "id": "YW-SZ-274",
+          "char": "狂",
+          "pinyin": "kuáng"
+        },
+        {
+          "id": "YW-SZ-275",
+          "char": "冷",
+          "pinyin": "lěng"
+        },
+        {
+          "id": "YW-SZ-276",
+          "char": "重",
+          "pinyin": "chóng"
+        },
+        {
+          "id": "YW-SZ-277",
+          "char": "复",
+          "pinyin": "fù"
+        },
+        {
+          "id": "YW-SZ-278",
+          "char": "哀",
+          "pinyin": "āi"
+        },
+        {
+          "id": "YW-SZ-279",
+          "char": "唤",
+          "pinyin": "huàn"
+        }
+      ],
+      "count": 17,
+      "polyphone_count": 2,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-5-13",
+      "section": "阅读",
+      "unit": 5,
+      "lesson_no": "13",
+      "title": "我要的是葫芦",
+      "page": 110,
+      "characters": [
+        {
+          "id": "YW-SZ-280",
+          "char": "葫",
+          "pinyin": "hú"
+        },
+        {
+          "id": "YW-SZ-281",
+          "char": "芦",
+          "pinyin": "lú"
+        },
+        {
+          "id": "YW-SZ-282",
+          "char": "谢",
+          "pinyin": "xiè"
+        },
+        {
+          "id": "YW-SZ-283",
+          "char": "以",
+          "pinyin": "yǐ"
+        },
+        {
+          "id": "YW-SZ-284",
+          "char": "盯",
+          "pinyin": "dīng"
+        },
+        {
+          "id": "YW-SZ-285",
+          "char": "赛",
+          "pinyin": "sài"
+        },
+        {
+          "id": "YW-SZ-286",
+          "char": "怪",
+          "pinyin": "guài"
+        },
+        {
+          "id": "YW-SZ-287",
+          "char": "慢",
+          "pinyin": "màn"
+        }
+      ],
+      "count": 8,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-5-YD",
+      "section": "语文园地",
+      "unit": 5,
+      "lesson_no": "",
+      "title": "语文园地五",
+      "page": 110,
+      "characters": [
+        {
+          "id": "YW-SZ-288",
+          "char": "轿",
+          "pinyin": "jiào"
+        },
+        {
+          "id": "YW-SZ-289",
+          "char": "救",
+          "pinyin": "jiù"
+        },
+        {
+          "id": "YW-SZ-290",
+          "char": "摩",
+          "pinyin": "mó"
+        },
+        {
+          "id": "YW-SZ-291",
+          "char": "托",
+          "pinyin": "tuō"
+        },
+        {
+          "id": "YW-SZ-292",
+          "char": "防",
+          "pinyin": "fáng"
+        },
+        {
+          "id": "YW-SZ-293",
+          "char": "渔",
+          "pinyin": "yú"
+        },
+        {
+          "id": "YW-SZ-294",
+          "char": "货",
+          "pinyin": "huò"
+        },
+        {
+          "id": "YW-SZ-295",
+          "char": "科",
+          "pinyin": "kē"
+        },
+        {
+          "id": "YW-SZ-296",
+          "char": "考",
+          "pinyin": "kǎo"
+        },
+        {
+          "id": "YW-SZ-297",
+          "char": "察",
+          "pinyin": "chá"
+        }
+      ],
+      "count": 10,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-6-14",
+      "section": "阅读",
+      "unit": 6,
+      "lesson_no": "14",
+      "title": "八角楼上",
+      "page": 110,
+      "characters": [
+        {
+          "id": "YW-SZ-298",
+          "char": "楼",
+          "pinyin": "lóu"
+        },
+        {
+          "id": "YW-SZ-299",
+          "char": "艰",
+          "pinyin": "jiān"
+        },
+        {
+          "id": "YW-SZ-300",
+          "char": "斗",
+          "pinyin": "dòu",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-301",
+          "char": "代",
+          "pinyin": "dài"
+        },
+        {
+          "id": "YW-SZ-302",
+          "char": "临",
+          "pinyin": "lín"
+        },
+        {
+          "id": "YW-SZ-303",
+          "char": "腊",
+          "pinyin": "là"
+        },
+        {
+          "id": "YW-SZ-304",
+          "char": "军",
+          "pinyin": "jūn"
+        },
+        {
+          "id": "YW-SZ-305",
+          "char": "薄",
+          "pinyin": "báo"
+        },
+        {
+          "id": "YW-SZ-306",
+          "char": "章",
+          "pinyin": "zhāng"
+        },
+        {
+          "id": "YW-SZ-307",
+          "char": "握",
+          "pinyin": "wò"
+        },
+        {
+          "id": "YW-SZ-308",
+          "char": "凝",
+          "pinyin": "níng"
+        },
+        {
+          "id": "YW-SZ-309",
+          "char": "觉",
+          "pinyin": "jué",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-310",
+          "char": "油",
+          "pinyin": "yóu"
+        },
+        {
+          "id": "YW-SZ-311",
+          "char": "辉",
+          "pinyin": "huī"
+        },
+        {
+          "id": "YW-SZ-312",
+          "char": "革",
+          "pinyin": "gé"
+        },
+        {
+          "id": "YW-SZ-313",
+          "char": "命",
+          "pinyin": "mìng"
+        },
+        {
+          "id": "YW-SZ-314",
+          "char": "利",
+          "pinyin": "lì"
+        }
+      ],
+      "count": 17,
+      "polyphone_count": 2,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-6-15",
+      "section": "阅读",
+      "unit": 6,
+      "lesson_no": "15",
+      "title": "朱德的扁担",
+      "page": 110,
+      "characters": [
+        {
+          "id": "YW-SZ-315",
+          "char": "朱",
+          "pinyin": "zhū"
+        },
+        {
+          "id": "YW-SZ-316",
+          "char": "德",
+          "pinyin": "dé"
+        },
+        {
+          "id": "YW-SZ-317",
+          "char": "扁",
+          "pinyin": "biǎn"
+        },
+        {
+          "id": "YW-SZ-318",
+          "char": "担",
+          "pinyin": "dàn"
+        },
+        {
+          "id": "YW-SZ-319",
+          "char": "同",
+          "pinyin": "tóng"
+        },
+        {
+          "id": "YW-SZ-320",
+          "char": "志",
+          "pinyin": "zhì"
+        },
+        {
+          "id": "YW-SZ-321",
+          "char": "伍",
+          "pinyin": "wǔ"
+        },
+        {
+          "id": "YW-SZ-322",
+          "char": "敌",
+          "pinyin": "dí"
+        },
+        {
+          "id": "YW-SZ-323",
+          "char": "根",
+          "pinyin": "gēn"
+        },
+        {
+          "id": "YW-SZ-324",
+          "char": "据",
+          "pinyin": "jù"
+        },
+        {
+          "id": "YW-SZ-325",
+          "char": "抽",
+          "pinyin": "chōu"
+        },
+        {
+          "id": "YW-SZ-326",
+          "char": "陡",
+          "pinyin": "dǒu"
+        },
+        {
+          "id": "YW-SZ-327",
+          "char": "鞋",
+          "pinyin": "xié"
+        },
+        {
+          "id": "YW-SZ-328",
+          "char": "疼",
+          "pinyin": "téng"
+        },
+        {
+          "id": "YW-SZ-329",
+          "char": "敬",
+          "pinyin": "jìng"
+        }
+      ],
+      "count": 15,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-6-16",
+      "section": "阅读",
+      "unit": 6,
+      "lesson_no": "16",
+      "title": "难忘的泼水节",
+      "page": 111,
+      "characters": [
+        {
+          "id": "YW-SZ-330",
+          "char": "泼",
+          "pinyin": "pō"
+        },
+        {
+          "id": "YW-SZ-331",
+          "char": "民",
+          "pinyin": "mín"
+        },
+        {
+          "id": "YW-SZ-332",
+          "char": "度",
+          "pinyin": "dù"
+        },
+        {
+          "id": "YW-SZ-333",
+          "char": "特",
+          "pinyin": "tè"
+        },
+        {
+          "id": "YW-SZ-334",
+          "char": "周",
+          "pinyin": "zhōu"
+        },
+        {
+          "id": "YW-SZ-335",
+          "char": "恩",
+          "pinyin": "ēn"
+        },
+        {
+          "id": "YW-SZ-336",
+          "char": "敲",
+          "pinyin": "qiāo"
+        },
+        {
+          "id": "YW-SZ-337",
+          "char": "铺",
+          "pinyin": "pū",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-338",
+          "char": "龙",
+          "pinyin": "lóng"
+        },
+        {
+          "id": "YW-SZ-339",
+          "char": "串",
+          "pinyin": "chuàn"
+        },
+        {
+          "id": "YW-SZ-340",
+          "char": "容",
+          "pinyin": "róng"
+        },
+        {
+          "id": "YW-SZ-341",
+          "char": "踩",
+          "pinyin": "cǎi"
+        },
+        {
+          "id": "YW-SZ-342",
+          "char": "始",
+          "pinyin": "shǐ"
+        },
+        {
+          "id": "YW-SZ-343",
+          "char": "盛",
+          "pinyin": "chéng",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-344",
+          "char": "碗",
+          "pinyin": "wǎn"
+        },
+        {
+          "id": "YW-SZ-345",
+          "char": "祝",
+          "pinyin": "zhù"
+        },
+        {
+          "id": "YW-SZ-346",
+          "char": "寿",
+          "pinyin": "shòu"
+        }
+      ],
+      "count": 17,
+      "polyphone_count": 2,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-6-17",
+      "section": "阅读",
+      "unit": 6,
+      "lesson_no": "17",
+      "title": "刘胡兰",
+      "page": 111,
+      "characters": [
+        {
+          "id": "YW-SZ-347",
+          "char": "刘",
+          "pinyin": "liú"
+        },
+        {
+          "id": "YW-SZ-348",
+          "char": "兰",
+          "pinyin": "lán"
+        },
+        {
+          "id": "YW-SZ-349",
+          "char": "派",
+          "pinyin": "pài"
+        },
+        {
+          "id": "YW-SZ-350",
+          "char": "由",
+          "pinyin": "yóu"
+        },
+        {
+          "id": "YW-SZ-351",
+          "char": "于",
+          "pinyin": "yú"
+        },
+        {
+          "id": "YW-SZ-352",
+          "char": "卖",
+          "pinyin": "mài"
+        },
+        {
+          "id": "YW-SZ-353",
+          "char": "员",
+          "pinyin": "yuán"
+        },
+        {
+          "id": "YW-SZ-354",
+          "char": "捕",
+          "pinyin": "bǔ"
+        },
+        {
+          "id": "YW-SZ-355",
+          "char": "买",
+          "pinyin": "mǎi"
+        },
+        {
+          "id": "YW-SZ-356",
+          "char": "似",
+          "pinyin": "shì"
+        },
+        {
+          "id": "YW-SZ-357",
+          "char": "踏",
+          "pinyin": "tà"
+        },
+        {
+          "id": "YW-SZ-358",
+          "char": "烈",
+          "pinyin": "liè"
+        },
+        {
+          "id": "YW-SZ-359",
+          "char": "荣",
+          "pinyin": "róng"
+        },
+        {
+          "id": "YW-SZ-360",
+          "char": "岁",
+          "pinyin": "suì"
+        },
+        {
+          "id": "YW-SZ-361",
+          "char": "题",
+          "pinyin": "tí"
+        }
+      ],
+      "count": 15,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-6-YD",
+      "section": "语文园地",
+      "unit": 6,
+      "lesson_no": "",
+      "title": "语文园地六",
+      "page": 111,
+      "characters": [
+        {
+          "id": "YW-SZ-362",
+          "char": "锋",
+          "pinyin": "fēng"
+        },
+        {
+          "id": "YW-SZ-363",
+          "char": "蜜",
+          "pinyin": "mì"
+        },
+        {
+          "id": "YW-SZ-364",
+          "char": "峰",
+          "pinyin": "fēng"
+        },
+        {
+          "id": "YW-SZ-365",
+          "char": "蜂",
+          "pinyin": "fēng"
+        },
+        {
+          "id": "YW-SZ-366",
+          "char": "爆",
+          "pinyin": "bào"
+        },
+        {
+          "id": "YW-SZ-367",
+          "char": "争",
+          "pinyin": "zhēng"
+        },
+        {
+          "id": "YW-SZ-368",
+          "char": "抄",
+          "pinyin": "chāo"
+        },
+        {
+          "id": "YW-SZ-369",
+          "char": "炒",
+          "pinyin": "chǎo"
+        },
+        {
+          "id": "YW-SZ-370",
+          "char": "幕",
+          "pinyin": "mù"
+        },
+        {
+          "id": "YW-SZ-371",
+          "char": "墓",
+          "pinyin": "mù"
+        },
+        {
+          "id": "YW-SZ-372",
+          "char": "慕",
+          "pinyin": "mù"
+        }
+      ],
+      "count": 11,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-7-18",
+      "section": "阅读",
+      "unit": 7,
+      "lesson_no": "18",
+      "title": "古诗二首",
+      "page": 111,
+      "characters": [
+        {
+          "id": "YW-SZ-373",
+          "char": "绝",
+          "pinyin": "jué"
+        },
+        {
+          "id": "YW-SZ-374",
+          "char": "径",
+          "pinyin": "jìng"
+        },
+        {
+          "id": "YW-SZ-375",
+          "char": "踪",
+          "pinyin": "zōng"
+        },
+        {
+          "id": "YW-SZ-376",
+          "char": "灭",
+          "pinyin": "miè"
+        },
+        {
+          "id": "YW-SZ-377",
+          "char": "舟",
+          "pinyin": "zhōu"
+        },
+        {
+          "id": "YW-SZ-378",
+          "char": "钓",
+          "pinyin": "diào"
+        },
+        {
+          "id": "YW-SZ-379",
+          "char": "似",
+          "pinyin": "sì",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-380",
+          "char": "庐",
+          "pinyin": "lú"
+        },
+        {
+          "id": "YW-SZ-381",
+          "char": "笼",
+          "pinyin": "lǒng"
+        },
+        {
+          "id": "YW-SZ-382",
+          "char": "盖",
+          "pinyin": "gài"
+        },
+        {
+          "id": "YW-SZ-383",
+          "char": "苍",
+          "pinyin": "cāng"
+        },
+        {
+          "id": "YW-SZ-384",
+          "char": "茫",
+          "pinyin": "máng"
+        }
+      ],
+      "count": 12,
+      "polyphone_count": 1,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-7-19",
+      "section": "阅读",
+      "unit": 7,
+      "lesson_no": "19",
+      "title": "雾在哪里",
+      "page": 111,
+      "characters": [
+        {
+          "id": "YW-SZ-385",
+          "char": "论",
+          "pinyin": "lùn"
+        },
+        {
+          "id": "YW-SZ-386",
+          "char": "暗",
+          "pinyin": "àn"
+        },
+        {
+          "id": "YW-SZ-387",
+          "char": "岸",
+          "pinyin": "àn"
+        },
+        {
+          "id": "YW-SZ-388",
+          "char": "街",
+          "pinyin": "jiē"
+        },
+        {
+          "id": "YW-SZ-389",
+          "char": "梁",
+          "pinyin": "liáng"
+        },
+        {
+          "id": "YW-SZ-390",
+          "char": "甚",
+          "pinyin": "shèn"
+        },
+        {
+          "id": "YW-SZ-391",
+          "char": "至",
+          "pinyin": "zhì"
+        },
+        {
+          "id": "YW-SZ-392",
+          "char": "切",
+          "pinyin": "qiè"
+        },
+        {
+          "id": "YW-SZ-393",
+          "char": "躲",
+          "pinyin": "duǒ"
+        },
+        {
+          "id": "YW-SZ-394",
+          "char": "该",
+          "pinyin": "gāi"
+        },
+        {
+          "id": "YW-SZ-395",
+          "char": "悠",
+          "pinyin": "yōu"
+        },
+        {
+          "id": "YW-SZ-396",
+          "char": "闲",
+          "pinyin": "xián"
+        },
+        {
+          "id": "YW-SZ-397",
+          "char": "散",
+          "pinyin": "sàn"
+        },
+        {
+          "id": "YW-SZ-398",
+          "char": "失",
+          "pinyin": "shī"
+        }
+      ],
+      "count": 14,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-7-20",
+      "section": "阅读",
+      "unit": 7,
+      "lesson_no": "20",
+      "title": "雪孩子",
+      "page": 111,
+      "characters": [
+        {
+          "id": "YW-SZ-399",
+          "char": "堆",
+          "pinyin": "duī"
+        },
+        {
+          "id": "YW-SZ-400",
+          "char": "累",
+          "pinyin": "lèi"
+        },
+        {
+          "id": "YW-SZ-401",
+          "char": "添",
+          "pinyin": "tiān"
+        },
+        {
+          "id": "YW-SZ-402",
+          "char": "柴",
+          "pinyin": "chái"
+        },
+        {
+          "id": "YW-SZ-403",
+          "char": "烧",
+          "pinyin": "shāo"
+        },
+        {
+          "id": "YW-SZ-404",
+          "char": "旺",
+          "pinyin": "wàng"
+        },
+        {
+          "id": "YW-SZ-405",
+          "char": "闭",
+          "pinyin": "bì"
+        },
+        {
+          "id": "YW-SZ-406",
+          "char": "哎",
+          "pinyin": "āi"
+        },
+        {
+          "id": "YW-SZ-407",
+          "char": "旁",
+          "pinyin": "páng"
+        },
+        {
+          "id": "YW-SZ-408",
+          "char": "冲",
+          "pinyin": "chōng"
+        },
+        {
+          "id": "YW-SZ-409",
+          "char": "哇",
+          "pinyin": "wa"
+        },
+        {
+          "id": "YW-SZ-410",
+          "char": "终",
+          "pinyin": "zhōng"
+        },
+        {
+          "id": "YW-SZ-411",
+          "char": "浑",
+          "pinyin": "hún"
+        },
+        {
+          "id": "YW-SZ-412",
+          "char": "淋",
+          "pinyin": "lín"
+        },
+        {
+          "id": "YW-SZ-413",
+          "char": "晒",
+          "pinyin": "shài"
+        }
+      ],
+      "count": 15,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-7-YD",
+      "section": "语文园地",
+      "unit": 7,
+      "lesson_no": "",
+      "title": "语文园地七",
+      "page": 111,
+      "characters": [
+        {
+          "id": "YW-SZ-414",
+          "char": "漱",
+          "pinyin": "shù"
+        },
+        {
+          "id": "YW-SZ-415",
+          "char": "饿",
+          "pinyin": "è"
+        },
+        {
+          "id": "YW-SZ-416",
+          "char": "沼",
+          "pinyin": "zhǎo"
+        },
+        {
+          "id": "YW-SZ-417",
+          "char": "泽",
+          "pinyin": "zé"
+        },
+        {
+          "id": "YW-SZ-418",
+          "char": "宁",
+          "pinyin": "níng"
+        },
+        {
+          "id": "YW-SZ-419",
+          "char": "杠",
+          "pinyin": "gàng"
+        },
+        {
+          "id": "YW-SZ-420",
+          "char": "杆",
+          "pinyin": "gǎn"
+        },
+        {
+          "id": "YW-SZ-421",
+          "char": "栋",
+          "pinyin": "dòng"
+        },
+        {
+          "id": "YW-SZ-422",
+          "char": "库",
+          "pinyin": "kù"
+        },
+        {
+          "id": "YW-SZ-423",
+          "char": "闸",
+          "pinyin": "zhá"
+        },
+        {
+          "id": "YW-SZ-424",
+          "char": "羔",
+          "pinyin": "gāo"
+        },
+        {
+          "id": "YW-SZ-425",
+          "char": "蝗",
+          "pinyin": "huáng"
+        }
+      ],
+      "count": 12,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-8-21",
+      "section": "阅读",
+      "unit": 8,
+      "lesson_no": "21",
+      "title": "称赞",
+      "page": 111,
+      "characters": [
+        {
+          "id": "YW-SZ-426",
+          "char": "称",
+          "pinyin": "chēng"
+        },
+        {
+          "id": "YW-SZ-427",
+          "char": "赞",
+          "pinyin": "zàn"
+        },
+        {
+          "id": "YW-SZ-428",
+          "char": "刺",
+          "pinyin": "cì"
+        },
+        {
+          "id": "YW-SZ-429",
+          "char": "猬",
+          "pinyin": "wèi"
+        },
+        {
+          "id": "YW-SZ-430",
+          "char": "板",
+          "pinyin": "bǎn"
+        },
+        {
+          "id": "YW-SZ-431",
+          "char": "凳",
+          "pinyin": "dèng"
+        },
+        {
+          "id": "YW-SZ-432",
+          "char": "但",
+          "pinyin": "dàn"
+        },
+        {
+          "id": "YW-SZ-433",
+          "char": "极",
+          "pinyin": "jí"
+        },
+        {
+          "id": "YW-SZ-434",
+          "char": "傍",
+          "pinyin": "bàng"
+        },
+        {
+          "id": "YW-SZ-435",
+          "char": "苹",
+          "pinyin": "píng"
+        },
+        {
+          "id": "YW-SZ-436",
+          "char": "泄",
+          "pinyin": "xiè"
+        },
+        {
+          "id": "YW-SZ-437",
+          "char": "接",
+          "pinyin": "jiē"
+        },
+        {
+          "id": "YW-SZ-438",
+          "char": "除",
+          "pinyin": "chú"
+        },
+        {
+          "id": "YW-SZ-439",
+          "char": "疲",
+          "pinyin": "pí"
+        },
+        {
+          "id": "YW-SZ-440",
+          "char": "劳",
+          "pinyin": "láo"
+        }
+      ],
+      "count": 15,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-8-22",
+      "section": "阅读",
+      "unit": 8,
+      "lesson_no": "22",
+      "title": "纸船和风筝",
+      "page": 112,
+      "characters": [
+        {
+          "id": "YW-SZ-441",
+          "char": "筝",
+          "pinyin": "zhēng"
+        },
+        {
+          "id": "YW-SZ-442",
+          "char": "鼠",
+          "pinyin": "shǔ"
+        },
+        {
+          "id": "YW-SZ-443",
+          "char": "折",
+          "pinyin": "zhé"
+        },
+        {
+          "id": "YW-SZ-444",
+          "char": "漂",
+          "pinyin": "piāo"
+        },
+        {
+          "id": "YW-SZ-445",
+          "char": "扎",
+          "pinyin": "zā"
+        },
+        {
+          "id": "YW-SZ-446",
+          "char": "乘",
+          "pinyin": "chéng"
+        },
+        {
+          "id": "YW-SZ-447",
+          "char": "抓",
+          "pinyin": "zhuā"
+        },
+        {
+          "id": "YW-SZ-448",
+          "char": "线",
+          "pinyin": "xiàn"
+        },
+        {
+          "id": "YW-SZ-449",
+          "char": "莓",
+          "pinyin": "méi"
+        },
+        {
+          "id": "YW-SZ-450",
+          "char": "俩",
+          "pinyin": "liǎ"
+        },
+        {
+          "id": "YW-SZ-451",
+          "char": "架",
+          "pinyin": "jià"
+        },
+        {
+          "id": "YW-SZ-452",
+          "char": "受",
+          "pinyin": "shòu"
+        },
+        {
+          "id": "YW-SZ-453",
+          "char": "愿",
+          "pinyin": "yuàn"
+        },
+        {
+          "id": "YW-SZ-454",
+          "char": "朝",
+          "pinyin": "cháo",
+          "polyphone": true
+        },
+        {
+          "id": "YW-SZ-455",
+          "char": "取",
+          "pinyin": "qǔ"
+        }
+      ],
+      "count": 15,
+      "polyphone_count": 1,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-8-23",
+      "section": "阅读",
+      "unit": 8,
+      "lesson_no": "23",
+      "title": "快乐的小河",
+      "page": 112,
+      "characters": [
+        {
+          "id": "YW-SZ-456",
+          "char": "撞",
+          "pinyin": "zhuàng"
+        },
+        {
+          "id": "YW-SZ-457",
+          "char": "怨",
+          "pinyin": "yuàn"
+        },
+        {
+          "id": "YW-SZ-458",
+          "char": "软",
+          "pinyin": "ruǎn"
+        },
+        {
+          "id": "YW-SZ-459",
+          "char": "呜",
+          "pinyin": "wū"
+        },
+        {
+          "id": "YW-SZ-460",
+          "char": "慈",
+          "pinyin": "cí"
+        },
+        {
+          "id": "YW-SZ-461",
+          "char": "祥",
+          "pinyin": "xiáng"
+        },
+        {
+          "id": "YW-SZ-462",
+          "char": "量",
+          "pinyin": "liàng"
+        },
+        {
+          "id": "YW-SZ-463",
+          "char": "跌",
+          "pinyin": "diē"
+        },
+        {
+          "id": "YW-SZ-464",
+          "char": "摔",
+          "pinyin": "shuāi"
+        },
+        {
+          "id": "YW-SZ-465",
+          "char": "擦",
+          "pinyin": "cā"
+        },
+        {
+          "id": "YW-SZ-466",
+          "char": "咱",
+          "pinyin": "zán"
+        },
+        {
+          "id": "YW-SZ-467",
+          "char": "推",
+          "pinyin": "tuī"
+        },
+        {
+          "id": "YW-SZ-468",
+          "char": "驶",
+          "pinyin": "shǐ"
+        },
+        {
+          "id": "YW-SZ-469",
+          "char": "坚",
+          "pinyin": "jiān"
+        },
+        {
+          "id": "YW-SZ-470",
+          "char": "硬",
+          "pinyin": "yìng"
+        },
+        {
+          "id": "YW-SZ-471",
+          "char": "冲",
+          "pinyin": "chòng",
+          "polyphone": true
+        }
+      ],
+      "count": 16,
+      "polyphone_count": 1,
+      "status": "needs_parent"
+    },
+    {
+      "id": "YW-SZ-8-YD",
+      "section": "语文园地",
+      "unit": 8,
+      "lesson_no": "",
+      "title": "语文园地八",
+      "page": 112,
+      "characters": [
+        {
+          "id": "YW-SZ-472",
+          "char": "狼",
+          "pinyin": "láng"
+        },
+        {
+          "id": "YW-SZ-473",
+          "char": "猩",
+          "pinyin": "xīng"
+        },
+        {
+          "id": "YW-SZ-474",
+          "char": "鹤",
+          "pinyin": "hè"
+        },
+        {
+          "id": "YW-SZ-475",
+          "char": "蛇",
+          "pinyin": "shé"
+        },
+        {
+          "id": "YW-SZ-476",
+          "char": "鸽",
+          "pinyin": "gē"
+        },
+        {
+          "id": "YW-SZ-477",
+          "char": "蚕",
+          "pinyin": "cán"
+        },
+        {
+          "id": "YW-SZ-478",
+          "char": "虾",
+          "pinyin": "xiā"
+        },
+        {
+          "id": "YW-SZ-479",
+          "char": "蚓",
+          "pinyin": "yǐn"
+        },
+        {
+          "id": "YW-SZ-480",
+          "char": "骆",
+          "pinyin": "luò"
+        },
+        {
+          "id": "YW-SZ-481",
+          "char": "驼",
+          "pinyin": "tuó"
+        },
+        {
+          "id": "YW-SZ-482",
+          "char": "狮",
+          "pinyin": "shī"
+        }
+      ],
+      "count": 11,
+      "polyphone_count": 0,
+      "status": "needs_parent"
+    }
+  ]
+}
