@@ -26,7 +26,7 @@
   - 数学：`content/数学/数学题库-苏教二上-v0.2.json` —— **230 题**：口算 120 + 应用题 30（**signed**）+ 三位数 30 + 有余数除法 30 + 图文题 20（`auto_ok` 待签字）；`python3 content/scripts/gen_math.py` 可复现，全部自动校验。
   - 英语：`content/英语/自然拼读-从0起步-v0.1.json` —— 26 字母音 + 12 CVC 词族 59 词 + 40 高频词 + 8 周计划；`字母认读-A-Z-v0.1.json` 26 条；共 151 条 `auto_ok` 待签字；音频待生成。
   - 审核台账：`content/审核台账.csv` 共 **433 条**（needs_parent 52、signed 150、auto_ok 231）；`python3 content/scripts/validate_content.py` → **ALL PASS**。
-- **Git**：GitHub 私有仓 `LiJing001/kid-study-miniprogram` 已建并推送；提交规范 `[docs]` `[content]` `[audit]` `[feat]` `[fix]`；本机直连需绕开系统代理（`env -u http_proxy ... git push`）。
+- **Git**：GitHub 私有仓 `LiJing001/kid-study-miniprogram` 已建；全部文档/内容 JSON/脚本已提交本地并通过连接器推送；`content/sources/` 13 张课本原图与完整本地提交历史待 GitHub 主站网络恢复后补推。提交规范 `[docs]` `[content]` `[audit]` `[feat]` `[fix]`。
 - **内容审核**：只有家长签字（`signed`）的内容才能进入孩子端；当前 signed = 150（仅数学原 150 题）。
 - **个性化任务边界**：首版仅微信群文字录入；A 模式（拆解+打卡，线下完成）；只给建议不自动排期；超量默认顺延到明天。
 - **下一步**：等家长核对语文 8 个 `*` 词并签字、抽看数学新增 80 题签字、确认英语 4 问并签字；随后转录识字表/写字表（p108–115），再进入小程序 M1 工程。
