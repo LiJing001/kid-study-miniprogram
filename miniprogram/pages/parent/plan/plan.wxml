@@ -1,0 +1,100 @@
+<view class="page">
+    <view class="head">
+        <text class="eyebrow">家长模式 · 计划</text>
+        <view class="h1 head-title">今日计划</view>
+        <text class="small">{{dateLabel}}</text>
+    </view>
+
+    <view class="card">
+        <view class="row-between">
+            <text class="h3">今天已排 {{plannedMin}} / {{limitMin}} 分钟</text>
+            <text class="small">{{remainText}}</text>
+        </view>
+        <view class="cap-bar">
+            <view class="cap-fill" style="width: {{pct}}%"></view>
+        </view>
+        <text class="small block">老师任务优先占额度；超出的步骤默认顺延到明天，不硬塞。上限可在「工具」里改。</text>
+    </view>
+
+    <button class="btn btn-primary btn-lg btn-block" bindtap="goInput">录入老师任务（粘贴微信群文字）</button>
+    <view class="row mt16">
+        <button class="btn btn-ghost grow" bindtap="goBoard">本周任务板</button>
+        <button class="btn btn-ghost grow ml16" bindtap="goDraft" wx:if="{{hasDraft}}">继续上次没确认完的</button>
+    </view>
+
+    <text class="section-title">一键排今日模板</text>
+    <view class="card">
+        <view class="tpl-row" wx:for="{{templates}}" wx:key="key">
+            <view class="grow">
+                <text class="tpl-title">{{item.title}}</text>
+                <text class="small block">{{item.desc}}</text>
+            </view>
+            <button class="btn btn-soft btn-sm" data-key="{{item.key}}" bindtap="addTemplate">加入今天</button>
+        </view>
+        <view class="divider"></view>
+        <text class="small">自定义加一科（各 15 分钟）：</text>
+        <view class="row wrap mt16">
+            <button class="btn btn-ghost btn-xs custom-btn" wx:for="{{customSubjects}}" wx:key="key" data-subject="{{item.key}}" bindtap="addCustom">{{item.label}}</button>
+        </view>
+    </view>
+
+    <view class="row-between">
+        <text class="section-title">已排的任务</text>
+        <text class="small">{{items.length}} 个 · 老师消息 {{teacherTaskCount}} 条</text>
+    </view>
+    <view class="card" wx:if="{{hasItems}}">
+        <view class="plan-item" wx:for="{{items}}" wx:key="id">
+            <view class="row-between">
+                <view class="row">
+                    <text class="tag {{item.subjectClass}}">{{item.subject}}</text>
+                    <text class="source-label">{{item.sourceLabel}}</text>
+                </view>
+                <view class="row">
+                    <text class="small">{{item.doneText}}</text>
+                    <button class="link-btn danger-link" data-id="{{item.id}}" bindtap="removeItem">删除</button>
+                </view>
+            </view>
+            <text class="plan-title">{{item.title}}</text>
+            <view class="plan-step" wx:for="{{item.steps}}" wx:for-item="s" wx:key="id">
+                <text class="step-date">{{s.dateLabel}}</text>
+                <text class="plan-step-title {{s.done ? 'done' : ''}}">{{s.title}}</text>
+                <text class="small">{{s.est}}′</text>
+            </view>
+        </view>
+    </view>
+    <view class="card" wx:else>
+        <view class="empty">
+            <text class="p muted">今天还没有排任务。可以录入老师任务，或点上面的模板先排一份。</text>
+        </view>
+    </view>
+
+    <block wx:if="{{hasReminders}}">
+        <text class="section-title">日程提醒（不进孩子学习步骤）</text>
+        <view class="card">
+            <view class="row reminder-row" wx:for="{{reminders}}" wx:key="id">
+                <text class="tag tag-amber">提醒</text>
+                <text class="plan-title reminder-title">{{item.title}}</text>
+                <text class="small ml12">{{item.dateLabel}}</text>
+            </view>
+        </view>
+    </block>
+</view>
+
+<view class="nav">
+    <view class="nav-item" bindtap="goOverview">
+        <view class="nav-dot"></view>
+        <text>总览</text>
+    </view>
+    <view class="nav-item active" bindtap="goPlan">
+        <view class="nav-dot"></view>
+        <text>计划</text>
+    </view>
+    <view class="nav-item" bindtap="goContent">
+        <view class="nav-dot"></view>
+        <text>内容</text>
+    </view>
+    <view class="nav-item" bindtap="goTools">
+        <view class="nav-dot"></view>
+        <text>工具</text>
+    </view>
+</view>

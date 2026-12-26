@@ -1,0 +1,63 @@
+<view class="page">
+    <view class="star-hero">
+        <text class="eyebrow">我的星星</text>
+        <view class="star-big">
+            <text class="star-big-mark">★</text>
+            <text class="star-big-num">{{stars}}</text>
+        </view>
+        <text class="small">完成一小步就会得到星星，星星只增不减。</text>
+    </view>
+
+    <view class="card" wx:if="{{recent.length}}">
+        <text class="h3">最近我做好的 3 件事</text>
+        <view class="recent-row" wx:for="{{recent}}" wx:key="title">
+            <text class="recent-dot">·</text>
+            <view class="grow">
+                <text class="recent-title">{{item.title}}</text>
+                <text class="small"> · {{item.dayLabel}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="card">
+        <view class="row-between">
+            <text class="h3">想换一个奖励</text>
+            <text class="small">3 颗星起换</text>
+        </view>
+        <view class="reward-row" wx:for="{{rewards}}" wx:key="id">
+            <view class="grow">
+                <text class="reward-title">{{item.title}}</text>
+                <text class="reward-cost"> 需要 {{item.cost}} 颗星</text>
+            </view>
+            <button class="btn btn-xs {{item.can ? 'btn-soft' : 'btn-disabled btn-ghost'}}" data-id="{{item.id}}" bindtap="wantReward">{{item.pending ? '等家长确认' : '想换这个'}}</button>
+        </view>
+        <text class="small tip-line" wx:if="{{pendingTitles}}">已经在等爸爸妈妈确认：{{pendingTitles}}</text>
+        <text class="small tip-line">点了以后要请爸爸妈妈确认，说给就会给。</text>
+    </view>
+
+    <view class="card" wx:if="{{ledger.length}}">
+        <text class="h3">星星记录</text>
+        <view class="ledger-row" wx:for="{{ledger}}" wx:key="id">
+            <view class="grow">
+                <text class="ledger-label">{{item.label}}</text>
+                <text class="tiny"> · {{item.time}}</text>
+            </view>
+            <text class="ledger-delta {{item.positive ? '' : 'minus'}}">{{item.deltaText}}</text>
+        </view>
+    </view>
+</view>
+
+<view class="nav">
+    <view class="nav-item" bindtap="goToday">
+        <view class="nav-dot"></view>
+        <text>今日</text>
+    </view>
+    <view class="nav-item active" bindtap="goStars">
+        <view class="nav-dot"></view>
+        <text>我的星星</text>
+    </view>
+    <view class="nav-item" bindtap="goMe">
+        <view class="nav-dot"></view>
+        <text>我的</text>
+    </view>
+</view>

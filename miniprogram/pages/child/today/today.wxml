@@ -1,0 +1,81 @@
+<view class="page">
+    <view class="hero">
+        <view class="row-between">
+            <view class="grow">
+                <text class="eyebrow">小步星球 · 今天</text>
+                <view class="h1 hero-title">{{greeting}}，{{nickname}}</view>
+                <text class="small">{{dateLabel}}</text>
+            </view>
+            <view class="star-pill" bindtap="goStars">
+                <text class="star-mark">★</text>
+                <text>{{stars}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="card reminder-card" wx:if="{{hasReminders}}">
+        <text class="reminder-label">要记得的事</text>
+        <view class="reminder-row" wx:for="{{reminders}}" wx:key="id">
+            <text class="reminder-dot"></text>
+            <view class="grow">
+                <text class="reminder-title">{{item.title}}</text>
+                <text class="reminder-date"> · {{item.dateLabel}}{{item.timeText}}</text>
+            </view>
+        </view>
+    </view>
+
+    <block wx:if="{{hasGroups}}">
+        <view class="card task-card" wx:for="{{groups}}" wx:key="id" wx:for-item="g">
+            <view class="row-between">
+                <view class="row">
+                    <text class="tag {{g.subjectClass}}">{{g.subject}}</text>
+                    <text class="source-tag">{{g.sourceLabel}}</text>
+                </view>
+                <text class="small">{{g.progressText}}</text>
+            </view>
+            <text class="task-title">{{g.title}}</text>
+
+            <view class="step-list">
+                <view class="step-row {{s.done ? 'is-done' : ''}}" wx:for="{{g.steps}}" wx:for-item="s" wx:key="id" data-item="{{g.id}}" data-step="{{s.done ? '' : s.id}}" bindtap="goHomework">
+                    <view class="step-no {{s.done ? 'is-done' : ''}}">{{s.done ? '✓' : s.no}}</view>
+                    <view class="grow">
+                        <text class="step-title">{{s.title}}</text>
+                        <view class="step-meta">
+                            <text>{{s.est}} 分钟</text>
+                            <text wx:if="{{s.verifyLabel}}"> · {{s.verifyLabel}}</text>
+                            <text wx:if="{{s.needsPrint}}"> · 先请家长打印</text>
+                        </view>
+                    </view>
+                    <text class="step-badge {{s.done ? 'done' : ''}}">{{s.done ? '做好了' : '待做'}}</text>
+                </view>
+            </view>
+
+            <button class="btn {{g.allDone ? 'btn-soft' : 'btn-primary'}} btn-lg btn-block" bindtap="goHomework" data-item="{{g.id}}">{{g.btnText}}</button>
+        </view>
+    </block>
+
+    <view class="card empty-card" wx:else>
+        <view class="empty-mark">○</view>
+        <text class="h2">今天还没有安排</text>
+        <text class="p muted empty-text">可以先去问问爸爸妈妈，或者自己安静做一段专注练习。</text>
+        <button class="btn btn-soft btn-lg btn-block" bindtap="goFocus">做一段专注练习</button>
+    </view>
+
+    <button class="btn btn-ghost btn-lg btn-block calm-entry" bindtap="goCalm">我需要冷静一下</button>
+    <text class="hint-line">一次只做一小步，做完点「我做好了」。</text>
+</view>
+
+<view class="nav">
+    <view class="nav-item active" bindtap="goToday">
+        <view class="nav-dot"></view>
+        <text>今日</text>
+    </view>
+    <view class="nav-item" bindtap="goStars">
+        <view class="nav-dot"></view>
+        <text>我的星星</text>
+    </view>
+    <view class="nav-item" bindtap="goMe">
+        <view class="nav-dot"></view>
+        <text>我的</text>
+    </view>
+</view>

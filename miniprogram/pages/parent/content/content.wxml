@@ -1,0 +1,136 @@
+<view class="page">
+    <view class="head">
+        <text class="eyebrow">家长模式 · 内容</text>
+        <view class="h1 head-title">内容与审核</view>
+        <text class="small">三科内容清单与家长签字状态。数据只在本机，不联网。</text>
+    </view>
+
+    <!-- 审核进度总览 -->
+    <view class="card mt16">
+        <view class="row-between">
+            <text class="h3">审核台账 · 共 {{totals.total}} 条</text>
+            <text class="tag tag-green">已签 {{totals.signed}}</text>
+        </view>
+        <view class="bar mt16">
+            <view class="bar-fill" style="width: {{signedPct}}%"></view>
+        </view>
+        <view class="row-between mt8">
+            <text class="small">已签字 {{totals.signed}} 条（{{signedPct}}%）</text>
+            <text class="small">待家长签字 {{totals.needs_parent}} 条</text>
+        </view>
+        <text class="tiny block mt8">台账口径来自 content/审核台账.csv；词语表按课次行计。内容包版本：{{generatedAt}}。</text>
+    </view>
+
+    <!-- 需要家长签字的字表 -->
+    <text class="section-title">家长签字放行（字表）</text>
+    <block wx:for="{{cards}}" wx:key="key">
+        <view class="card" wx:if="{{item.key === 'chars' || item.key === 'writeChars'}}">
+            <view class="row-between">
+                <view class="grow">
+                    <view class="row">
+                        <text class="h3">{{item.title}}</text>
+                        <text class="tag {{item.statusClass}} ml12">{{item.statusLabel}}</text>
+                    </view>
+                    <text class="small block">{{item.countText}} · {{item.detail}}</text>
+                </view>
+            </view>
+            <view class="banner {{item.signed ? 'banner-green' : ''}} mt16">
+                <text>{{item.note}}</text>
+            </view>
+            <text class="small block" wx:if="{{item.atLabel}}">{{item.atLabel}}</text>
+            <view class="row mt16" wx:if="{{!item.signed}}">
+                <button class="btn btn-primary grow" data-kind="{{item.key}}" bindtap="signTable">{{item.actionLabel}}</button>
+            </view>
+            <view class="row mt16" wx:else>
+                <text class="small grow">已签字放行，可随时撤回。</text>
+                <button class="link-btn" data-kind="{{item.key}}" bindtap="revokeTable">撤回签字</button>
+            </view>
+        </view>
+    </block>
+
+    <!-- 词语表（已签字） -->
+    <view class="card" wx:if="{{wordsCard}}">
+        <view class="row-between">
+            <view class="row">
+                <text class="h3">{{wordsCard.title}}</text>
+                <text class="tag tag-green ml12">{{wordsCard.statusLabel}}</text>
+            </view>
+            <text class="small">{{wordsCard.countText}}</text>
+        </view>
+        <text class="small block mt8">{{wordsCard.detail}} · {{wordsCard.ledgerText}}</text>
+        <text class="small block mt8">{{wordsCard.note}}</text>
+    </view>
+
+    <!-- 数学 / 英语 -->
+    <text class="section-title">其他内容包</text>
+    <block wx:for="{{cards}}" wx:key="key">
+        <view class="card" wx:if="{{item.key === 'math' || item.key === 'english'}}">
+            <view class="row-between">
+                <text class="h3">{{item.title}}</text>
+                <text class="tag {{item.statusClass}}">{{item.statusLabel}}</text>
+            </view>
+            <view class="row-between mt8">
+                <text class="small">{{item.countText}}</text>
+            </view>
+            <text class="small block mt8">{{item.detail}}</text>
+            <text class="small block mt8">{{item.note}}</text>
+        </view>
+    </block>
+
+    <!-- 单元查表总览 -->
+    <text class="section-title">按单元查表总览（8 个单元）</text>
+    <view class="card unit-card">
+        <view class="unit-row unit-head">
+            <text class="unit-col col-unit">单元</text>
+            <text class="unit-col">识字表</text>
+            <text class="unit-col">写字表</text>
+            <text class="unit-col">词语表</text>
+        </view>
+        <view class="unit-row" wx:for="{{units}}" wx:key="unit">
+            <view class="unit-col col-unit">
+                <text class="unit-name">{{item.label}}</text>
+                <text class="tiny">{{item.lessons}} 课</text>
+            </view>
+            <text class="unit-col unit-val">{{item.charsText}}</text>
+            <text class="unit-col unit-val">{{item.writeText}}</text>
+            <text class="unit-col unit-val">{{item.wordsText}}</text>
+        </view>
+        <text class="tiny block mt8">「识字表」「写字表」未签字时，孩子端只显示范围描述；家长端始终可看数量与清单。</text>
+    </view>
+
+    <!-- 台账分类明细 -->
+    <block wx:if="{{hasLedger}}">
+        <view class="row-between">
+            <text class="section-title">审核台账分类明细</text>
+            <text class="small">{{needCount}} 类待签</text>
+        </view>
+        <view class="card">
+            <view class="ledger-row" wx:for="{{ledgerRows}}" wx:key="name">
+                <text class="ledger-name grow">{{item.name}}</text>
+                <text class="small ledger-count">{{item.countText}}</text>
+                <text class="tag {{item.statusClass}} ledger-tag">{{item.statusLabel}}</text>
+            </view>
+        </view>
+    </block>
+
+    <text class="tiny block">内容签字只是家长自用记录：只写本机存储，不上传。撤回后孩子端立即回到「只显示范围」。</text>
+</view>
+
+<view class="nav">
+    <view class="nav-item" bindtap="goOverview">
+        <view class="nav-dot"></view>
+        <text>总览</text>
+    </view>
+    <view class="nav-item" bindtap="goPlan">
+        <view class="nav-dot"></view>
+        <text>计划</text>
+    </view>
+    <view class="nav-item active" bindtap="goContent">
+        <view class="nav-dot"></view>
+        <text>内容</text>
+    </view>
+    <view class="nav-item" bindtap="goTools">
+        <view class="nav-dot"></view>
+        <text>工具</text>
+    </view>
+</view>

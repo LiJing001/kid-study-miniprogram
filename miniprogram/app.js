@@ -1,0 +1,25 @@
+// 小步星球 · 家长自用二年级学习小程序（本地存储版）
+const store = require('./utils/store.js');
+const dateUtil = require('./utils/date.js');
+
+// 基础访问统计（发布时由平台在上传副本里填入应用 ID；离线或未发布时静默跳过）
+try {
+    require('@tencent-ai/workbuddy-analytics').init({ applicationId: '__WORKBUDDY_APPLICATION_ID__' });
+} catch (_) {}
+
+App({
+    globalData: {
+        appName: '小步星球',
+    },
+
+    onLaunch() {
+        // 启动时做一次“未打卡步骤次日顺延”（不扣星、不批评）
+        try {
+            const now = dateUtil.nowParts();
+            const state = store.load();
+            const moved = store.applyCarryOver(state, now.date);
+            store.cleanupTeacherTasks(state, now.date);
+            if (moved > 0) store.save(state);
+        } catch (e) {}
+    },
+});

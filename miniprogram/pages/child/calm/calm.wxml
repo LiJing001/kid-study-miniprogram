@@ -1,0 +1,55 @@
+<view class="calm-page">
+    <!-- ① 命名情绪 -->
+    <block wx:if="{{step === 'emotion'}}">
+        <text class="eyebrow calm-eyebrow">冷静角</text>
+        <text class="h1 calm-title">先在这里待一会儿</text>
+        <text class="p muted">不着急，也不用说清楚。现在心里是什么感觉？点一个就好。</text>
+        <view class="emotion-grid mt24">
+            <view class="emotion-card" wx:for="{{emotions}}" wx:key="key" data-label="{{item.label}}" bindtap="chooseEmotion">
+                <text class="emotion-label">{{item.label}}</text>
+            </view>
+        </view>
+        <button class="btn btn-ghost btn-lg btn-block mt24" bindtap="skipBreath">我想直接做一件小事</button>
+        <text class="calm-note">在这里待着不扣星，也不记过。</text>
+    </block>
+
+    <!-- ② 呼吸 3 轮 -->
+    <block wx:if="{{step === 'breath'}}">
+        <text class="eyebrow calm-eyebrow">冷静角 · 呼吸</text>
+        <text class="h2 calm-title">跟着圆圈，轻轻来</text>
+        <view class="breath-wrap">
+            <view class="breath-circle {{breathPhase === '吸气' ? 'inhale' : 'exhale'}}">
+                <text class="breath-phase">{{breathPhase}}</text>
+                <text class="breath-sub">{{breathPhase === '吸气' ? '4 拍' : '6 拍'}}</text>
+            </view>
+        </view>
+        <text class="breath-hint">{{breathHint}}</text>
+        <text class="breath-round">第 {{breathRound}} / 3 轮</text>
+        <button class="btn btn-ghost btn-lg btn-block mt24" bindtap="skipBreath">直接做一件小事</button>
+    </block>
+
+    <!-- ③ 5 件可做的事 -->
+    <block wx:if="{{step === 'things'}}">
+        <text class="eyebrow calm-eyebrow">冷静角 · 做一件小事</text>
+        <text class="h2 calm-title">挑一件现在想做的</text>
+        <view class="thing-list mt16">
+            <view class="thing-item {{index === thingIndex ? 'active' : ''}}" wx:for="{{things}}" wx:key="key" data-index="{{index}}" bindtap="chooseThing">
+                <text class="thing-num">{{index + 1}}</text>
+                <text class="thing-label">{{item.label}}</text>
+            </view>
+        </view>
+        <text class="calm-note">再过 {{thingsLeft}} 秒，就可以选回去还是找爸爸妈妈。</text>
+        <button class="btn btn-ghost btn-lg btn-block" bindtap="goAskNow">我现在就想选</button>
+    </block>
+
+    <!-- ④ 返回 -->
+    <block wx:if="{{step === 'ask'}}">
+        <text class="eyebrow calm-eyebrow">冷静角</text>
+        <text class="h2 calm-title">现在想回去继续，还是先找爸爸妈妈？</text>
+        <view class="ask-actions">
+            <button class="btn btn-primary btn-xl" bindtap="finishBack">回去继续</button>
+            <button class="btn btn-ghost btn-xl mt24" bindtap="finishParent">找爸爸妈妈</button>
+        </view>
+        <text class="calm-note">选哪个都可以，不扣星。</text>
+    </block>
+</view>

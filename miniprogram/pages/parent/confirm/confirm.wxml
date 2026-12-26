@@ -1,0 +1,289 @@
+<view class="page-nobar confirm-page">
+    <view class="topbar">
+        <button class="back-btn" bindtap="cancel">‹ 返回</button>
+    </view>
+
+    <!-- 无草稿 -->
+    <view class="card" wx:if="{{!hasDraft}}">
+        <view class="empty">
+            <view class="empty-mark">?</view>
+            <text class="p muted">没有待确认的拆解。请回到「录入老师任务」重新粘贴，或从模板新建。</text>
+        </view>
+        <button class="btn btn-primary btn-block" bindtap="cancel">回到今日计划</button>
+    </view>
+
+    <block wx:else>
+        <text class="eyebrow">家长端 · 解析确认</text>
+        <view class="h1 head-title">核对一下，再点「加入计划」</view>
+        <text class="small">下面只是建议。你可以改选项、换词、改日期，或点「返回」先不加入。</text>
+
+        <!-- 预处理说明 -->
+        <view class="banner banner-blue mt16" wx:if="{{removalsText}}">{{removalsText}}</view>
+
+        <!-- 老师原话 -->
+        <view class="card mt16">
+            <view class="row-between">
+                <text class="h3">老师原话（已清理）</text>
+                <text class="tag tag-gray">{{manual ? '手动建卡' : '从聊天文字拆出'}}</text>
+            </view>
+            <text class="quote-text" wx:if="{{text}}">{{text}}</text>
+            <text class="small" wx:else>（手动模板建卡：没有老师原话）</text>
+        </view>
+
+        <!-- 低置信 / 1 个澄清问题 -->
+        <view class="card card-warm" wx:if="{{questions.length > 0}}">
+            <view class="row"><text class="tag tag-amber">想请你确认</text></view>
+            <view wx:for="{{questions}}" wx:key="index">
+                <text class="h3 q-title">{{item.question}}</text>
+                <view class="row wrap q-options">
+                    <button
+                        class="btn btn-sm q-option {{clarifyAnswer === opt ? 'q-option-on' : ''}}"
+                        wx:for="{{item.options}}"
+                        wx:for-item="opt"
+                        wx:for-index="oi"
+                        wx:key="*this"
+                        data-option="{{opt}}"
+                        bindtap="answerClarify"
+                    >{{opt}}</button>
+                </view>
+                <text class="small" wx:if="{{clarifyAnswer}}">已记下：{{clarifyAnswer}}（只是备注，可在后面直接改选项和日期）</text>
+            </view>
+        </view>
+
+        <!-- 需要家长先做 -->
+        <block wx:if="{{prepItems.length > 0}}">
+            <view class="section-title">需要家长先做（不进孩子步骤，不占时长）</view>
+            <view class="card">
+                <view class="prep-row" wx:for="{{prepItems}}" wx:key="uid">
+                    <text class="tag tag-amber">家长准备</text>
+                    <view class="grow ml12">
+                        <text class="prep-title">{{item.title}}</text>
+                        <text class="small block" wx:if="{{item.quote}}">老师原话：「{{item.quote}}」</text>
+                    </view>
+                </view>
+            </view>
+        </block>
+
+        <!-- 我理解的任务（学习项） -->
+        <view class="section-title">我理解的任务</view>
+        <view class="card" wx:if="{{studyItems.length > 0}}">
+            <view class="study-item" wx:for="{{studyItems}}" wx:key="uid">
+                <view class="row-between">
+                    <view class="row">
+                        <text class="tag {{item.subjectClass}}">{{item.subject}}</text>
+                        <text class="tag tag-gray ml12">{{item.kindLabel}}</text>
+                        <text class="tag tag-blue ml12" wx:if="{{item.suggested}}">建议方案</text>
+                    </view>
+                </view>
+                <text class="study-title">{{item.title}}</text>
+                <text class="small block" wx:if="{{item.detail}}">{{item.detail}}</text>
+                <text class="small quote-line">{{item.quote}}</text>
+                <view class="banner mt16 low-banner" wx:if="{{item.low}}">
+                    <text>{{item.lowText}}：这是按常见情况先猜的，可点下面选项或改一下。</text>
+                </view>
+            </view>
+            <text class="small" wx:if="{{studyItems.length === 0}}">没有识别出学习任务。</text>
+        </view>
+        <view class="card" wx:else>
+            <view class="empty">
+                <text class="p muted">这次文字里没有学习任务。如果老师只说了一件事或要准备的东西，会在上面显示。</text>
+            </view>
+        </view>
+
+        <!-- 范围查表 -->
+        <block wx:if="{{hasTables}}">
+            <view class="section-title">按范围查表（只作参考）</view>
+            <view class="card" wx:for="{{tables}}" wx:key="key">
+                <text class="h3">{{item.label}}</text>
+                <view class="table-row" wx:for="{{item.rows}}" wx:for-item="row" wx:key="key">
+                    <view class="row-between">
+                        <text class="table-name">{{row.name}}</text>
+                        <text class="tag {{row.statusClass}}">{{row.statusLabel}}</text>
+                    </view>
+                    <text class="table-value">{{row.value}}</text>
+                    <text class="tiny">{{row.note}}</text>
+                </view>
+            </view>
+        </block>
+
+        <!-- 选项：抄写 / 听写 -->
+        <block wx:if="{{hasChoice}}">
+            <view class="section-title">老师给了两种方式，选一个</view>
+            <view class="card">
+                <view class="row choice-row">
+                    <button
+                        class="btn choice-btn grow {{item.active ? 'choice-on' : 'btn-ghost'}}"
+                        wx:for="{{choices}}"
+                        wx:key="mode"
+                        data-mode="{{item.mode}}"
+                        bindtap="switchChoice"
+                    >{{item.label}}</button>
+                </view>
+
+                <!-- 抄写：已选词单元 -->
+                <block wx:if="{{hasCopyWords}}">
+                    <view class="divider"></view>
+                    <view class="row-between">
+                        <text class="small">抄写用的词（每单元 4 个一组）</text>
+                        <button class="link-btn" bindtap="openCopyPanel">看 / 换词</button>
+                    </view>
+                    <view class="copy-unit" wx:for="{{copyUnits}}" wx:key="unit">
+                        <text class="small unit-label">{{item.label}} · {{item.count}} 个词</text>
+                        <view class="word-chips">
+                            <text class="chip" wx:for="{{item.words}}" wx:for-item="w" wx:key="*this">{{w}}</text>
+                        </view>
+                    </view>
+                    <text class="tiny">词语表来自已签字内容；每个单元最多 12 个词。</text>
+                </block>
+
+                <!-- 听写：选词入口 -->
+                <block wx:if="{{dictInfo}}">
+                    <view class="divider"></view>
+                    <view class="row-between">
+                        <view>
+                            <text class="small">听写词：已勾 {{dictInfo.count}} / 最多 {{dictInfo.max}} 个</text>
+                            <text class="small block" wx:if="{{!dictInfo.enough}}">至少勾 5 个词才会生成听写步骤</text>
+                        </view>
+                        <button class="btn btn-soft btn-sm" data-uid="{{dictInfo.uid}}" bindtap="openDictPanel">{{dictInfo.enough ? '看 / 改听写词' : '去选听写词'}}</button>
+                    </view>
+                </block>
+            </view>
+        </block>
+
+        <!-- 打印练习张数 -->
+        <block wx:if="{{hasSheets}}">
+            <view class="section-title">打印练习</view>
+            <view class="card">
+                <view class="row-between">
+                    <view class="grow">
+                        <text class="h3">要打印几张？</text>
+                        <text class="small block">每张按 12 分钟排；没有纸质练习的部分先跳过。</text>
+                    </view>
+                    <view class="stepper">
+                        <view class="stepper-btn" data-delta="-1" bindtap="changeSheets">−</view>
+                        <text class="stepper-val">{{practiceSheets}}</text>
+                        <view class="stepper-btn" data-delta="1" bindtap="changeSheets">+</view>
+                    </view>
+                </view>
+            </view>
+        </block>
+
+        <!-- 可选准备 -->
+        <block wx:if="{{hasOptionalOption}}">
+            <view class="section-title">可选准备（默认不做）</view>
+            <view class="card">
+                <view class="switch-row">
+                    <view class="grow">
+                        <text class="prep-title">{{optionalPrep}}</text>
+                        <text class="small block">勾了会排在日程前一天，单独列成一步，不占今天的额度。</text>
+                    </view>
+                    <switch checked="{{includeOptional}}" color="#17A673" bindchange="toggleOptional"></switch>
+                </view>
+            </view>
+        </block>
+
+        <!-- 步骤列表 -->
+        <view class="row-between">
+            <text class="section-title">拆出来的步骤（{{steps.length}} 步）</text>
+            <text class="small">可改日期</text>
+        </view>
+        <view class="card" wx:if="{{!stepsEmpty}}">
+            <view class="step-row" wx:for="{{steps}}" wx:key="id">
+                <view class="row-between">
+                    <view class="row">
+                        <text class="step-seq">{{item.seq}}</text>
+                        <text class="step-title">{{item.title}}</text>
+                    </view>
+                    <text class="step-est">{{item.est}}′</text>
+                </view>
+                <view class="row wrap step-tags">
+                    <text class="tag tag-green" wx:if="{{item.isOptional}}">可选准备</text>
+                    <text class="tag tag-blue" wx:if="{{item.verifyLabel}}">{{item.verifyLabel}}</text>
+                    <text class="tag tag-amber" wx:if="{{item.needsPrint}}">要打印</text>
+                    <text class="tag tag-gray" wx:if="{{item.sourceOption}}">方式：{{item.sourceOption}}</text>
+                </view>
+                <text class="small block" wx:if="{{item.wordsText}}">{{item.wordsText}}</text>
+                <view class="row-between step-ctrl">
+                    <picker mode="date" value="{{item.dateValue}}" data-id="{{item.id}}" bindchange="onStepDate">
+                        <view class="date-pick">
+                            <text class="small">排期</text>
+                            <text class="date-pick-val">{{item.dateLabel}}</text>
+                        </view>
+                    </picker>
+                    <button class="link-btn" data-id="{{item.id}}" bindtap="removeStep">这一步先不做</button>
+                </view>
+            </view>
+            <view class="divider"></view>
+            <view class="row-between">
+                <button class="link-btn" bindtap="minimalOnly">只留最小必做</button>
+                <text class="small">时间不够时用</text>
+            </view>
+        </view>
+        <view class="card" wx:else>
+            <view class="empty">
+                <text class="p muted">{{gapNote || '还没有可加入的步骤。'}}</text>
+            </view>
+        </view>
+
+        <!-- 小结 -->
+        <view class="banner banner-green" wx:if="{{summaryNote}}">{{summaryNote}}</view>
+        <view class="banner banner-blue" wx:if="{{capacityNote}}">{{capacityNote}}</view>
+        <view class="banner" wx:if="{{gapNote}}">{{gapNote}}</view>
+
+        <!-- 日程提醒 -->
+        <block wx:if="{{hasReminders}}">
+            <view class="section-title">日程提醒（不进孩子学习步骤）</view>
+            <view class="card">
+                <view class="reminder-row" wx:for="{{reminders}}" wx:key="id">
+                    <view class="row-between">
+                        <view class="row">
+                            <text class="tag tag-blue">日程</text>
+                            <text class="prep-title ml12">{{item.title}}</text>
+                        </view>
+                        <text class="small">{{item.dateLabel}}</text>
+                    </view>
+                    <text class="small block" wx:if="{{item.timeText}}">时间：{{item.timeText}}</text>
+                    <text class="small block" wx:if="{{item.optionalPrep}}">可提前准备：{{item.optionalPrep}}</text>
+                    <text class="small block" wx:if="{{item.quote}}">老师原话：{{item.quote}}</text>
+                </view>
+            </view>
+        </block>
+    </block>
+</view>
+
+<!-- 底部操作条 -->
+<view class="bottom-bar" wx:if="{{hasDraft}}">
+    <button class="btn btn-ghost" bindtap="cancel">先不加入</button>
+    <button class="btn btn-primary {{canCommit ? '' : 'btn-disabled'}}" bindtap="commit">{{canCommit ? '加入计划（' + steps.length + ' 步）' : '还没有可加入的步骤'}}</button>
+</view>
+
+<!-- 选词面板 -->
+<view class="mask" wx:if="{{wordPanel.show}}" bindtap="closeWordPanel" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+        <view class="row-between">
+            <text class="sheet-title">{{wordPanel.title}}</text>
+            <text class="small">已选 {{wordPanel.selectedCount}} 个</text>
+        </view>
+        <text class="small block">{{wordPanel.hint}}</text>
+        <view class="panel-body">
+            <view class="panel-group" wx:for="{{wordPanel.groups}}" wx:for-item="g" wx:key="label">
+                <text class="panel-group-label">{{g.label}}</text>
+                <view class="word-chips">
+                    <view
+                        class="word-chip {{w.checked ? 'word-chip-on' : ''}}"
+                        wx:for="{{g.words}}"
+                        wx:for-item="w"
+                        wx:key="word"
+                        data-word="{{w.word}}"
+                        data-unit="{{g.unit}}"
+                        bindtap="toggleWord"
+                    >
+                        <text class="word-chip-text">{{w.word}}</text>
+                        <text class="word-chip-sub" wx:if="{{w.sub}}">{{w.sub}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <button class="btn btn-primary btn-block" bindtap="closeWordPanel">选好了</button>
+    </view>
+</view>

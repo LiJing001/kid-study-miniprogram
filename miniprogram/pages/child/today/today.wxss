@@ -1,0 +1,164 @@
+.hero {
+    margin-bottom: 12rpx;
+}
+
+.hero-title {
+    margin-top: 12rpx;
+    margin-bottom: 8rpx;
+}
+
+.reminder-card {
+    background: #FFF8EA;
+}
+
+.reminder-label {
+    display: block;
+    margin-bottom: 12rpx;
+    font-size: 24rpx;
+    font-weight: 600;
+    color: #855600;
+}
+
+.reminder-row {
+    display: flex;
+    align-items: center;
+    padding: 8rpx 0;
+}
+
+.reminder-dot {
+    width: 12rpx;
+    height: 12rpx;
+    margin-right: 16rpx;
+    border-radius: 50%;
+    background: #E6A117;
+}
+
+.reminder-title {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #3B2F14;
+}
+
+.reminder-date {
+    font-size: 26rpx;
+    color: #8A6B2A;
+}
+
+.task-card {
+    padding-bottom: 28rpx;
+}
+
+.source-tag {
+    margin-left: 14rpx;
+    font-size: 24rpx;
+    color: #6B7C85;
+}
+
+.task-title {
+    display: block;
+    margin-top: 18rpx;
+    font-size: 40rpx;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #163A33;
+}
+
+.step-list {
+    margin-top: 20rpx;
+}
+
+.step-row {
+    display: flex;
+    align-items: center;
+    padding: 22rpx 0;
+    border-top: 2rpx solid #EEF3F1;
+}
+
+.step-no {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52rpx;
+    height: 52rpx;
+    margin-right: 20rpx;
+    border-radius: 50%;
+    background: #EAF3FB;
+    color: #1F5E94;
+    font-size: 26rpx;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.step-no.is-done {
+    background: #E2F4EC;
+    color: #12684F;
+}
+
+.step-title {
+    display: block;
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #1D2B33;
+}
+
+.step-row.is-done .step-title {
+    color: #7A8A92;
+}
+
+.step-meta {
+    margin-top: 6rpx;
+    font-size: 24rpx;
+    color: #6B7C85;
+}
+
+.step-badge {
+    margin-left: 16rpx;
+    padding: 8rpx 18rpx;
+    border-radius: 999rpx;
+    background: #F1F6F4;
+    color: #5F7079;
+    font-size: 22rpx;
+    flex-shrink: 0;
+}
+
+.step-badge.done {
+    background: #E2F4EC;
+    color: #12684F;
+}
+
+.empty-card {
+    padding-top: 56rpx;
+    padding-bottom: 48rpx;
+    text-align: center;
+}
+
+.empty-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 108rpx;
+    height: 108rpx;
+    margin-bottom: 20rpx;
+    border-radius: 50%;
+    background: #E8F6EF;
+    color: #16805F;
+    font-size: 44rpx;
+}
+
+.empty-text {
+    display: block;
+    margin-top: 14rpx;
+}
+
+.calm-entry {
+    margin-top: 12rpx;
+}
+
+.hint-line {
+    display: block;
+    margin-top: 24rpx;
+    text-align: center;
+    font-size: 24rpx;
+    color: #7A8A92;
+}

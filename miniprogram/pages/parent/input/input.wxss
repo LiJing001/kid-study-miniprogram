@@ -1,0 +1,74 @@
+.head-title {
+    margin: 10rpx 0 14rpx;
+}
+
+.error-text {
+    display: block;
+    margin-top: 16rpx;
+    color: #B4532A;
+    font-size: 26rpx;
+    line-height: 1.6;
+}
+
+.tips-card {
+    margin-top: 8rpx;
+}
+
+.tip-row {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 14rpx;
+}
+
+.tip-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36rpx;
+    height: 36rpx;
+    margin-right: 14rpx;
+    border-radius: 50%;
+    background: #CFEBDF;
+    color: #12684F;
+    font-size: 22rpx;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.tip-text {
+    flex: 1;
+    font-size: 26rpx;
+    line-height: 1.65;
+    color: #33484F;
+}
+
+.tpl-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.tpl-card {
+    width: 48%;
+    margin-bottom: 18rpx;
+    padding: 24rpx 22rpx;
+    border: 2rpx solid #E3ECE8;
+    border-radius: 24rpx;
+    background: #FFFFFF;
+    box-shadow: 0 6rpx 18rpx rgba(29, 74, 62, 0.04);
+}
+
+.tpl-name {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #163A33;
+}
+
+.tpl-desc {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 22rpx;
+    line-height: 1.55;
+    color: #6B7C85;
+}

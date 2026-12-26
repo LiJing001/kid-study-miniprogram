@@ -1,0 +1,59 @@
+<view class="landing">
+    <view class="hero">
+        <view class="planet">
+            <view class="planet-ring"></view>
+            <view class="planet-core">
+                <view class="planet-spot spot-a"></view>
+                <view class="planet-spot spot-b"></view>
+            </view>
+        </view>
+        <text class="brand">小步星球</text>
+        <text class="tagline">一小步一小步，写完就歇一下</text>
+        <text class="date-line">{{todayLabel}}</text>
+    </view>
+
+    <view class="card" wx:if="{{mode === 'setpin'}}">
+        <text class="h2">请爸爸妈妈先设一个口令</text>
+        <text class="p muted mt8">4 位数字。孩子模式里想进入家长模式，需要输入这个口令。</text>
+        <input class="field mt24" type="number" password maxlength="4" placeholder="输入 4 位口令" value="{{pin1}}" bindinput="onPin1Input" />
+        <input class="field mt16" type="number" password maxlength="4" placeholder="再输一次" value="{{pin2}}" bindinput="onPin2Input" />
+        <text class="error-text" wx:if="{{settingError}}">{{settingError}}</text>
+        <button class="btn btn-primary btn-lg btn-block" bindtap="savePin">设好了，开始使用</button>
+    </view>
+
+    <block wx:if="{{mode === 'choose'}}">
+        <view class="role-card role-child" bindtap="goChild">
+            <view class="role-icon role-icon-child">小</view>
+            <view class="grow">
+                <text class="role-title">我是孩子</text>
+                <text class="role-desc">看看今天的任务，做完点「我做好了」</text>
+            </view>
+            <text class="role-arrow">›</text>
+        </view>
+
+        <view class="role-card role-parent" bindtap="openParent">
+            <view class="role-icon role-icon-parent">家</view>
+            <view class="grow">
+                <text class="role-title">我是家长</text>
+                <text class="role-desc">录入老师任务、看本周记录（要口令）</text>
+            </view>
+            <text class="role-arrow">›</text>
+        </view>
+
+        <view class="lock-note" wx:if="{{lockText}}">{{lockText}}</view>
+        <text class="foot-note">数据只存在这台设备上 · 不采集通讯录和位置</text>
+    </block>
+
+    <view class="mask" wx:if="{{mode === 'pin'}}">
+        <view class="sheet">
+            <text class="sheet-title">输入家长口令</text>
+            <text class="small">孩子模式不能直接进入家长模式，需要爸爸妈妈来输口令。</text>
+            <input class="field mt24" type="number" password maxlength="4" focus placeholder="4 位数字口令" value="{{pinInput}}" bindinput="onPinInput" bindconfirm="submitPin" />
+            <text class="error-text" wx:if="{{error}}">{{error}}</text>
+            <view class="row mt24">
+                <button class="btn btn-ghost grow" bindtap="closePin">先不进了</button>
+                <button class="btn btn-primary grow ml16" bindtap="submitPin">进入家长模式</button>
+            </view>
+        </view>
+    </view>
+</view>

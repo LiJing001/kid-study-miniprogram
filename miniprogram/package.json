@@ -1,0 +1,9 @@
+{
+  "name": "xiaobu-planet-miniprogram",
+  "version": "0.1.0",
+  "private": true,
+  "description": "小步星球 · 家长自用二年级学习小程序（原生 · 本地存储版）",
+  "dependencies": {
+    "@tencent-ai/workbuddy-analytics": "^0.1.4"
+  }
+}

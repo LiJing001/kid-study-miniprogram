@@ -1,0 +1,94 @@
+# 小步星球 · 小程序工程（原生 · 本地存储版 v0.1）
+
+家长自用二年级学习小程序，首版把 **M1 作业陪伴骨架** 与 **M1.5 个性化任务** 合在同一个原生微信小程序工程里，数据全部存在本机（`wx` 本地存储），不接云服务、不调用 `wx.login`、不发任何网络请求。
+
+## 怎么打开 / 运行
+
+- 用微信开发者工具导入目录 `miniprogram/`（`project.config.json` 里 `appid: touristappid`，测试号/游客模式即可）。
+- **本机环境说明**：搭建时未检测到微信开发者工具（`/Applications/wechatwebdevtools.app` 不存在），因此**没有在开发者工具里编译、模拟器或真机预览过**；已完成的校验见下方「已执行的校验」。
+- 首版入口为 `pages/index/index`（首次设 4 位家长口令 → 选「我是孩子 / 我是家长」）；进入家长模式或从孩子端「我的 → 给爸爸妈妈的入口」都需要口令，连续输错 5 次锁 60 秒。
+
+## 页面（`app.json` 共 14 页，未用系统 tabBar，每页底部自绘 `.nav`）
+
+| 端 | 页面 | 说明 |
+|---|---|---|
+| 入口 | `pages/index/index` | 首次设家长口令；选身份进入 |
+| 孩子端 | `pages/child/today/today` | 今日任务（按 plan 聚合），未完成的排前；日程提醒；底部 3 项导航（今日 / 星星 / 我的） |
+| 孩子端 | `pages/child/homework/homework` | 写作业模式整页（F-P24）：一次一步、大沙漏不响铃、到点问「再 2 分钟 / 休息一下」、「我做好了」→ 1 屏过程反馈 2.4 秒自动进下一步；家长读词/看过/签字小卡；「我需要冷静一下」「先停一下」 |
+| 孩子端 | `pages/child/focus/focus` | 专注段 10 / 15 分钟，进度条，到点问「还想再做一会儿吗」；回来晚了温和询问 |
+| 孩子端 | `pages/child/calm/calm` | 冷静角四步：命名情绪 → 呼吸（3 轮，吸 4 拍呼 6 拍）→ 5 件小事 → 回去继续 / 找爸爸妈妈；不扣星 |
+| 孩子端 | `pages/child/stars/stars` | 我的星星：最近 3 件做得好的事、奖励兑换（发起后等家长确认）、星星流水 |
+| 孩子端 | `pages/child/me/me` | 我的：头像、昵称、本周完成、给爸爸妈妈的入口（口令） |
+| 家长端 | `pages/parent/overview/overview` | 本周总览：6 项统计、一条建议、近 4 周专注柱、待家长看过/签字、兑换确认、写作业记录；底部 4 项导航（总览 / 计划 / 内容 / 工具） |
+| 家长端 | `pages/parent/plan/plan` | 今日计划：已排/上限进度、一键模板（期末复习版 / 英语加强版）、加一科 15′、已排任务与步骤、日程提醒；入口去录入 / 任务板 / 继续草稿 |
+| 家长端 | `pages/parent/input/input` | 第 1 步：粘贴老师微信群文字（≤600 字，仅文字入口，无截图入口）；拆不出来可展开 12 类模板手动建卡 |
+| 家长端 | `pages/parent/confirm/confirm` | 第 2 步解析确认：需要家长先做 / 老师原话 / 我理解的任务（三类标签 + 原话定位 + 低置信提示）/ 范围查表 / 抄写↔听写二选一 / 选词面板 / 打印张数 / 可选准备 / 步骤列表（改日期、移除、只留最小必做）/ 小结 / 日程提醒；点「加入计划」才生效 |
+| 家长端 | `pages/parent/board/board` | 本周任务板：今天起 7 天分组、顺延标记、改日期、移除单步、只清老师原话、删除整条老师任务（连原文一起清） |
+| 家长端 | `pages/parent/content/content` | 内容与审核：台账 1165 条进度、识字表 482 / 写字表 250 **本机签字与撤回**、词语表 / 数学 / 英语包、8 单元查表总览、台账分类明细 |
+| 家长端 | `pages/parent/tools/tools` | 改 4 位口令、孩子档案（昵称 / 写字慢 1.3 倍估时 / 英语零基础热身 / 每日与周末上限 / 英语预留）、8 场景策略话术库、隐私与数据（导出到剪贴板、二次确认清空） |
+
+## 目录
+
+```
+miniprogram/
+  app.js / app.json / app.wxss / project.config.json / sitemap.json / package.json
+  data/zh-tables.js      由 content/ 生成的三张字表（识字 482 / 写字 250 / 词语 345）
+  data/catalog.js        三科数量与审核台账口径（totals 1165 = 433 signed + 732 needs_parent）
+  utils/date.js          本地日期时间工具（ymd / shortLabel / weekStart / nowParts…）
+  utils/text.js          预处理：去署名、@提醒、emoji 序号；先证件号后手机号打码；禁用词表
+  utils/zlibrary.js      只读查表：tableStatus / wordsInUnits / lookupScope / unitOverview
+  utils/store.js         本地存储读写（wb_state_v1 / wb_draft_v1）、星星、顺延、7 天清原文
+  utils/feedback.js      孩子端反馈文案、12 类手动模板、8 场景家长话术
+  utils/parser.js        本地规则解析：一条老师消息 → 三类分拣 items（study / parent_prep / event）
+  utils/planner.js       规则拆步 + 排期 + 容量 + 出确认数据 + 模板 + commitDraft
+  pages/…                14 个页面
+  scripts/               自检与测试（packOptions 已忽略，不随小程序上传）
+```
+
+数据由 `content/scripts/build_mp_data.py` 从 `content/` 自动生成：
+
+```bash
+python3 content/scripts/build_mp_data.py
+# OK {'total': 1165, 'signed': 433, 'needs_parent': 732}
+```
+
+## 关键口径（与规格 v1.1 / PRD v0.8 对应）
+
+- **本地规则解析（替代云端大模型）**：同一输入 → 同一输出。先预处理（去打码顺序：18 位证件号 → 11 位手机号），再按条/分句，输出 `study` / `parent_prep` / `event` 三类；每项带 `raw_quote` 可在清理后原文中逐字定位；低置信最多 1 个澄清问题；拆不出给 12 类模板。
+- **规则拆步（语文 / 数学 / 英语）**：抄写每单元 2 组 × 4 词（8 分钟/步，写字慢 1.3 倍）；听写先勾 5～10 词、每组 5 词 × 6 分钟、`verify_mode=parent_read`，勾不够 5 个不生成；朗读材料每单元 1 步 10 分钟；打印练习每张 12 分钟且 `needs_print`；口算每 8 题一段 4 分钟（最多 5 段）；英语跟读在英语零基础时前置 1 分钟热身。
+- **容量与排期**：每日上限默认 60（周末 90）；今日额度 = 上限 − 今日已排 − 若今日尚无英语则预留英语 30；`now ≥ 20:30` 默认从明天起排；放不下的后续步骤全部顺延明天；可选准备（如「复习动作和稿子」10 分钟）默认不勾，勾了排在日程前一天并锁日期。
+- **家长改动在重算中保留**：手动改的日期（`dateLocks`）、移除的步骤（`removedKeys`）、「只留最小必做」（抄写每单元 1 组 4 词 / 听写 5 词 1 步 / 朗读只读第 1 单元 / 打印 1 张）在换词、切换抄写↔听写、增删步骤后都不丢。
+- **星星**：只增不减；每累计约 10 分钟得 1 星、整个任务至少 1 星；兑换需家长在总览确认后才扣星并记流水；未打卡不扣星。
+- **未打卡顺延**：启动与各页 `onShow` 时把 `pending` 且日期早于今天的步骤挪到今天并记 `carried_from`；`done` 不动。
+- **老师原话**：只存本机，最多保留 7 天（`cleanupTeacherTasks`），可在任务板「清掉原话」或「删除整条」。
+- **字表签字**：识字表 / 写字表默认 `needs_parent`，签字前孩子端只显示范围描述，家长端始终可看；在小程序「内容」页点「签字确认」写 `state.contentSign.chars / writeChars = true` 与时间戳后自动放行，可撤回。**也可继续用聊天回复「识字表签字 / 写字表签字」走内容台账**（两条路径尚未互相同步）。
+- **禁用词**：`错 笨 慢 棒 聪明 好厉害 快点 抓紧 磨蹭 又 总是 每次 别人家 倒数 罚 不许 没收 加油 要努力 真棒 厉害`；孩子端页面文案与生成的步骤 / 反馈由脚本与测试双重扫描，命中为 0。
+
+## 已执行的校验（2026-12-26，Node 22 / Python 3）
+
+| 命令 | 结果 |
+|---|---|
+| `node miniprogram/scripts/check-project.js` | **ALL PASS**：14 页四件套齐全；20 个 JSON 可解析；15 个 WXSS 引用有效；147 处事件绑定都有对应方法；629 个静态 class 都有定义；WXML 无 `?.` `??` `=>` 函数调用、无白名单外标签、`wx:for` 都有 `wx:key`；孩子端禁用词命中 0 |
+| `node miniprogram/scripts/test-planner.js` | **20/20 通过**：底数、预处理打码、三类分拣、raw_quote 定位、查表 128/65/77、16:20 与 21:00 排期、听写规则、换词、打印张数、可选准备、改期、commit、低置信 1 问 + 12 模板、模板占额度、示例 A、禁用词、顺延、改动保留、最小必做 |
+| `node miniprogram/scripts/smoke-pages.js` | **8/8 通过**（Node 模拟 `wx`）：确认页构建视图 / 切听写与不足 5 词提示 / 换词 / 改期+移除+最小必做 / 加入计划写入 / 任务板分组+改日期+清原话+删整条 / 内容签字与撤回 / 工具改档案+改口令+导出+清空 |
+| `node --check` 全部 `.js` | 通过 |
+| `python3 content/scripts/validate_content.py` | **ALL PASS**（内容台账未改动，回归） |
+
+## 统计接入
+
+- `miniprogram/package.json` 已安装 `@tencent-ai/workbuddy-analytics@^0.1.4`。
+- `app.js` 在 `App(...)` 之前：`try { require('@tencent-ai/workbuddy-analytics').init({ applicationId: '__WORKBUDDY_APPLICATION_ID__' }); } catch (_) {}`，占位符原样保留，由发布时上传副本填入。
+
+## 应用卡与发布
+
+- 已通过 WorkBuddy「发布为应用」为 `miniprogram/` 创建小程序应用（应用名 **小步星球**，`wbapp_h0hy6ZF9P1z9Tb5hzQRZ9Z`），返回一张 `.genie` 应用卡，**当前未发布**（`deployed: false`）。
+- 后续如需发布：在应用卡预览面板右上角点「分享 / Share」→ 试用小程序或绑定已有小程序 → 上传 / 提审 / 发布都在 WorkBuddy 内完成；也可以在开发者工具里导入本目录另行调试。
+
+## 未覆盖 / 待办（首版有意不做或环境所限）
+
+- 未在微信开发者工具 / 真机中编译与预览（本机未装工具）；页面视觉、键盘遮挡、真机性能尚未人工走查。
+- 未接云端、未接微信登录；换设备或删除小程序数据不跟随（可「导出数据」复制备份）。
+- 语音、拍照 OCR、英语示范音频、pypinyin 静态题、错题「再见面」盒均未做（按 1A / M1.5 首版范围）。
+- 内容页本机签字只写本机，与 `content/` 台账文件的「签字」是两条路径，需要家长另行告知以更新台账。
+- 奖励清单固定 4 项（各 3 星），暂不支持家长增删；专注段默认 10 / 15 分钟两档。
+- `catalog.js` 中数学 / 英语内容只展示数量与结构，尚未在小程序内做练习或英语音频播放。

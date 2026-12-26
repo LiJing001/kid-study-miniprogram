@@ -1,0 +1,104 @@
+<view class="page">
+    <view class="head">
+        <text class="eyebrow">家长模式 · 本周总览</text>
+        <view class="h1 head-title">本周总览</view>
+        <text class="small">{{weekLabel}}</text>
+    </view>
+
+    <view class="card advice-card">
+        <text class="advice-label">本周一条建议</text>
+        <text class="advice-text">{{advice}}</text>
+    </view>
+
+    <view class="stat-grid">
+        <view class="stat-box" wx:for="{{stats}}" wx:key="key">
+            <text class="stat-value">{{item.value}}</text>
+            <text class="stat-unit">{{item.unit}}</text>
+            <text class="stat-name">{{item.label}}</text>
+        </view>
+    </view>
+    <text class="small note-line">只记录过程，不排名、不比较；A 模式只记「自报完成 / 家长看过」，不统计正确率。</text>
+
+    <view class="card">
+        <text class="h3">最近 4 周专注分钟</text>
+        <view class="trend">
+            <view class="trend-col" wx:for="{{trend}}" wx:key="key">
+                <text class="trend-min">{{item.minutes}}</text>
+                <view class="trend-bar-wrap">
+                    <view class="trend-bar {{item.isThis ? 'this' : ''}}" style="height: {{item.heightPct}}%"></view>
+                </view>
+                <text class="trend-label {{item.isThis ? 'this' : ''}}">{{item.label}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="card" wx:if="{{hasPendingChecks}}">
+        <text class="h3">请家长事后看过的步骤</text>
+        <text class="small block">听写读词、家长看过、签字等步骤不阻塞孩子下一步，有空时再点「看过了」。</text>
+        <view class="check-row" wx:for="{{pendingChecks}}" wx:key="stepId">
+            <view class="grow">
+                <view class="row">
+                    <text class="tag tag-amber">{{item.verifyLabel}}</text>
+                    <text class="small ml12">{{item.doneLabel}} 自报完成</text>
+                </view>
+                <text class="check-title">{{item.title}}</text>
+                <text class="small">来自：{{item.itemTitle}}</text>
+            </view>
+            <button class="btn btn-soft btn-xs" data-item="{{item.itemId}}" data-step="{{item.stepId}}" bindtap="markChecked">看过了</button>
+        </view>
+    </view>
+
+    <view class="card" wx:if="{{hasRedeems}}">
+        <text class="h3">孩子想换的奖励</text>
+        <view class="check-row" wx:for="{{redeems}}" wx:key="id">
+            <view class="grow">
+                <text class="check-title">{{item.title}}</text>
+                <text class="small"> 需要 {{item.cost}} 颗星 · 说给就给</text>
+            </view>
+            <button class="btn btn-ghost btn-xs" data-id="{{item.id}}" bindtap="cancelRedeem">先不换</button>
+            <button class="btn btn-primary btn-xs ml12" data-id="{{item.id}}" bindtap="confirmRedeem">确认兑换</button>
+        </view>
+    </view>
+
+    <view class="row-between section-head">
+        <text class="h3">最近写作业 / 专注记录</text>
+        <button class="link-btn" bindtap="goBoard">本周任务板 ›</button>
+    </view>
+    <view class="card" wx:if="{{hasSessions}}">
+        <view class="session-row" wx:for="{{sessions}}" wx:key="id">
+            <view class="row-between">
+                <view class="row">
+                    <text class="tag {{item.typeLabel === '写作业' ? 'tag-green' : 'tag-blue'}}">{{item.typeLabel}}</text>
+                    <text class="session-title">{{item.title}}</text>
+                </view>
+                <text class="session-min">{{item.min}} 分钟</text>
+            </view>
+            <text class="small session-meta">{{item.dateLabel}} · {{item.timeRange}} · 暂停 {{item.pauses}} 次 · 叫家长 {{item.calledParent}} 次 · 冷静角 {{item.calmCount}} 次 · 完成 {{item.stepsDone}} 步{{item.partial ? ' · 先停一下（进度保留）' : ''}}</text>
+        </view>
+        <text class="small block">写作业记录只记开始/结束、用时、暂停、叫家长次数；没有实时盯屏画面。</text>
+    </view>
+    <view class="card" wx:else>
+        <view class="empty">
+            <text class="p muted">这周还没有写作业或专注记录。孩子做完一段后，这里会看到用时与步骤数。</text>
+        </view>
+    </view>
+</view>
+
+<view class="nav">
+    <view class="nav-item active" bindtap="goOverview">
+        <view class="nav-dot"></view>
+        <text>总览</text>
+    </view>
+    <view class="nav-item" bindtap="goPlan">
+        <view class="nav-dot"></view>
+        <text>计划</text>
+    </view>
+    <view class="nav-item" bindtap="goContent">
+        <view class="nav-dot"></view>
+        <text>内容</text>
+    </view>
+    <view class="nav-item" bindtap="goTools">
+        <view class="nav-dot"></view>
+        <text>工具</text>
+    </view>
+</view>

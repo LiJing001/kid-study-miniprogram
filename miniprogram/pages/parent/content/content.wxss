@@ -1,0 +1,99 @@
+/* 家长端 · 内容与审核 */
+.head-title {
+    margin: 8rpx 0 10rpx;
+}
+
+.bar {
+    height: 18rpx;
+    overflow: hidden;
+    border-radius: 999rpx;
+    background: #E8F0EC;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 999rpx;
+    background: linear-gradient(90deg, #17A673, #2E86C8);
+}
+
+.unit-card {
+    padding: 24rpx 20rpx;
+}
+
+.unit-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 16rpx 8rpx;
+    border-bottom: 2rpx solid #F0F4F2;
+}
+
+.unit-row:last-of-type {
+    border-bottom: none;
+}
+
+.unit-head {
+    padding: 4rpx 8rpx 12rpx;
+    border-bottom: 2rpx solid #E3ECE8;
+}
+
+.unit-head .unit-col {
+    font-size: 24rpx;
+    font-weight: 700;
+    color: #3F5C54;
+}
+
+.unit-col {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    padding-right: 8rpx;
+    font-size: 24rpx;
+    line-height: 1.5;
+    color: #3B4D57;
+}
+
+.col-unit {
+    flex: 0 0 120rpx;
+}
+
+.unit-name {
+    display: block;
+    font-size: 26rpx;
+    font-weight: 700;
+    color: #1D2B33;
+}
+
+.unit-val {
+    word-break: break-all;
+}
+
+.ledger-row {
+    display: flex;
+    align-items: center;
+    padding: 16rpx 0;
+    border-bottom: 2rpx solid #F0F4F2;
+}
+
+.ledger-row:first-child {
+    padding-top: 4rpx;
+}
+
+.ledger-row:last-child {
+    padding-bottom: 4rpx;
+    border-bottom: none;
+}
+
+.ledger-name {
+    font-size: 28rpx;
+    line-height: 1.45;
+    color: #1D2B33;
+}
+
+.ledger-count {
+    margin: 0 12rpx;
+    white-space: nowrap;
+}
+
+.ledger-tag {
+    flex-shrink: 0;
+}

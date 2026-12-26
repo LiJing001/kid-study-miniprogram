@@ -1,0 +1,71 @@
+<view class="focus-page">
+    <!-- 设置 -->
+    <block wx:if="{{mode === 'setup'}}">
+        <text class="eyebrow">专注段</text>
+        <text class="h1 focus-title">自己安静做一段</text>
+        <text class="p muted">不响铃、不催你。到点了会问你「还想再做一会儿吗」。</text>
+
+        <view class="card mt24">
+            <text class="section-title flush">想专注多久？</text>
+            <view class="row">
+                <view class="min-option {{o.active ? 'active' : ''}}" wx:for="{{options}}" wx:key="min" data-min="{{item.min}}" bindtap="selectMin">
+                    <text class="min-num">{{item.min}}</text>
+                    <text class="min-unit">分钟</text>
+                </view>
+            </view>
+            <button class="btn btn-primary btn-xl mt24" bindtap="start">开始了</button>
+            <button class="btn btn-ghost btn-block" bindtap="goCalm">我需要冷静一下</button>
+        </view>
+        <button class="link-btn" bindtap="backToday">‹ 先回今日</button>
+    </block>
+
+    <!-- 进行中 -->
+    <block wx:if="{{mode === 'run'}}">
+        <text class="eyebrow">专注段 · 安心计时</text>
+        <view class="ring-wrap">
+            <view class="ring">
+                <text class="ring-clock">{{clockText}}</text>
+                <text class="ring-label">{{paused ? '先歇一下' : '安心做手上的事'}}</text>
+            </view>
+        </view>
+        <view class="bar">
+            <view class="bar-fill" style="width: {{progressPct}}%"></view>
+        </view>
+        <text class="small center">不响铃，到点会轻声问你</text>
+
+        <view class="focus-actions">
+            <button class="btn btn-primary btn-lg" wx:if="{{paused}}" bindtap="resume">继续</button>
+            <button class="btn btn-ghost btn-lg" wx:if="{{!paused}}" bindtap="pause">暂停歇一下</button>
+            <view class="row center mt24">
+                <button class="btn btn-ghost btn-sm" bindtap="goCalm">我需要冷静一下</button>
+                <button class="btn btn-ghost btn-sm ml16" bindtap="leaveEarly">先停一下</button>
+            </view>
+        </view>
+    </block>
+
+    <!-- 到点询问 -->
+    <block wx:if="{{mode === 'timeup'}}">
+        <view class="card center-card">
+            <text class="result-eyebrow">时间到啦</text>
+            <text class="h2">还想再做一会儿吗？</text>
+            <text class="p muted mt8">想继续就再给你 2 分钟；想休息也一样好。</text>
+            <button class="btn btn-primary btn-xl mt24" bindtap="moreTwo">再 2 分钟</button>
+            <button class="btn btn-ghost btn-lg btn-block" bindtap="finish">休息一下，这一段完成了</button>
+        </view>
+    </block>
+
+    <!-- 完成 -->
+    <block wx:if="{{mode === 'done'}}">
+        <view class="card center-card">
+            <view class="result-badge">✓</view>
+            <text class="h2">{{feedback.heading}}</text>
+            <text class="result-body">{{feedback.body}}</text>
+            <view class="result-star">
+                <text class="star-mark">★</text>
+                <text>得到 1 颗星</text>
+            </view>
+            <button class="btn btn-primary btn-xl mt24" bindtap="backToday">回到今日</button>
+            <button class="btn btn-ghost btn-lg btn-block" bindtap="reset">再来一段</button>
+        </view>
+    </block>
+</view>

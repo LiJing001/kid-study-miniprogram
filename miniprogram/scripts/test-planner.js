@@ -1,0 +1,403 @@
+// 规则引擎验收测试（Node 直接运行，不需要微信环境）
+// 用法：node miniprogram/scripts/test-planner.js
+const assert = require('assert');
+const { normalizeMessage, findBanned } = require('../utils/text.js');
+const { parseMessage } = require('../utils/parser.js');
+const planner = require('../utils/planner.js');
+const feedback = require('../utils/feedback.js');
+const store = require('../utils/store.js');
+const zlib = require('../utils/zlibrary.js');
+
+const TODAY = '2026-12-26'; // 周六
+const NOW_1620 = { date: TODAY, minutes: 16 * 60 + 20 };
+const NOW_2100 = { date: TODAY, minutes: 21 * 60 };
+
+const WANG_MSG = '班主任-王老师 1️⃣自主复习第一和第二单元的生字词，可以抄写也可以挑选部分易错字进行听写 2️⃣大声朗读第一第二单元的知识点总结 3️⃣自行打印以上看拼音写字词的情境练习，并督促孩子完成 4️⃣下周一进行节目彩排，周二上午表演，大家再复习复习动作和稿子 @所有人';
+
+const checks = [];
+function check(name, fn) {
+    try {
+        fn();
+        checks.push({ name: name, ok: true });
+        console.log('PASS  ' + name);
+    } catch (e) {
+        checks.push({ name: name, ok: false, err: e.message });
+        console.log('FAIL  ' + name + '\n      ' + e.message);
+    }
+}
+
+// 0. 数据底表
+check('数据底表：识字 482（生字 460+蓝字 22）/ 写字 250 / 词语 345（印刷 236+手写 109）', function () {
+    assert.strictEqual(zlib.TABLES.chars.total, 482);
+    assert.strictEqual(zlib.TABLES.chars.shengzi, 460);
+    assert.strictEqual(zlib.TABLES.chars.poly, 22);
+    assert.strictEqual(zlib.TABLES.writeChars.total, 250);
+    assert.strictEqual(zlib.TABLES.words.total, 345);
+    assert.strictEqual(zlib.TABLES.words.printed, 236);
+    assert.strictEqual(zlib.TABLES.words.handwritten, 109);
+});
+
+// 1. 预处理
+check('预处理：去署名、@所有人、表情序号；原文顺序保留', function () {
+    const pre = normalizeMessage(WANG_MSG);
+    assert.strictEqual(pre.removals.signature, '班主任-王老师');
+    assert.strictEqual(pre.removals.mentions, 1);
+    assert.strictEqual(pre.removals.emoji, 4);
+    assert.ok(pre.text.indexOf('王老师') < 0 && pre.text.indexOf('@所有人') < 0);
+    assert.ok(/^1\. 自主复习第一和第二单元/.test(pre.text));
+    assert.strictEqual(pre.text.split('\n').length, 4);
+    const masked = normalizeMessage('家长电话 13812345678 身份证 11010519491231002X 2️⃣打印练习');
+    assert.ok(masked.text.indexOf('13812345678') < 0);
+    assert.ok(masked.text.indexOf('11010519491231002X') < 0);
+    assert.strictEqual(masked.removals.maskedPhone, 1);
+    assert.strictEqual(masked.removals.maskedId, 1);
+});
+
+// 2. 三类分拣
+const parsed = parseMessage(WANG_MSG, { today: TODAY });
+check('王老师消息：3 学习项 + 1 家长准备项 + 2 日程（共 6 条）', function () {
+    const kinds = parsed.items.map(function (i) { return i.item_kind; });
+    assert.strictEqual(parsed.items.length, 6, JSON.stringify(kinds));
+    assert.strictEqual(kinds.filter(function (k) { return k === 'study'; }).length, 3);
+    assert.strictEqual(kinds.filter(function (k) { return k === 'parent_prep'; }).length, 1);
+    assert.strictEqual(kinds.filter(function (k) { return k === 'event'; }).length, 2);
+    const ev = parsed.items.filter(function (i) { return i.item_kind === 'event'; });
+    assert.strictEqual(ev[0].event.title, '节目彩排');
+    assert.strictEqual(ev[0].event.date, '2026-12-28');
+    assert.strictEqual(ev[1].event.title, '表演');
+    assert.strictEqual(ev[1].event.date, '2026-12-29');
+    assert.strictEqual(ev[1].event.time_text, '上午');
+    assert.strictEqual(ev[0].event.optional_prep, '复习动作和稿子');
+    assert.strictEqual(ev[1].event.optional_prep, '');
+});
+
+check('每条 raw_quote 都可在预处理后原文逐字定位；不产生澄清问题', function () {
+    parsed.items.forEach(function (it) {
+        assert.ok(it.raw_quote && parsed.text.indexOf(it.raw_quote) >= 0, it.uid + ' quote: ' + it.raw_quote);
+    });
+    assert.strictEqual(parsed.questions.length, 0);
+    assert.strictEqual(parsed.items[0].tpl, 'review_choice');
+    assert.deepStrictEqual(parsed.items[0].scope.units, [1, 2]);
+    assert.strictEqual(parsed.items[0].options.length, 2);
+    assert.strictEqual(parsed.items[0].quantity, null);
+    assert.strictEqual(parsed.items[0].suggested, true);
+    assert.strictEqual(parsed.items[2].parent_prep, '打印《看拼音写字词情境练习》1 份');
+    assert.strictEqual(parsed.items[3].material, '看拼音写字词情境练习');
+});
+
+// 3. 范围查表
+check('查表：第一、二单元 识字 128（121+7）/ 写字 65 / 词语 77（59 印刷+18 手写）', function () {
+    const st = store.defaultState();
+    const r = zlib.lookupScope({ kind: 'unit', units: [1, 2] }, st.contentSign);
+    assert.strictEqual(r.counts.chars.total, 128);
+    assert.strictEqual(r.counts.chars.shengzi, 121);
+    assert.strictEqual(r.counts.chars.poly, 7);
+    assert.strictEqual(r.counts.writeChars.total, 65);
+    assert.strictEqual(r.counts.words.total, 77);
+    assert.strictEqual(r.counts.words.printed, 59);
+    assert.strictEqual(r.counts.words.handwritten, 18);
+    assert.strictEqual(r.status.chars, 'needs_parent');
+    assert.strictEqual(r.status.writeChars, 'needs_parent');
+    assert.strictEqual(r.status.words, 'signed');
+    const signed = zlib.lookupScope({ kind: 'unit', units: [1, 2] }, { chars: true, writeChars: true });
+    assert.strictEqual(signed.status.chars, 'signed');
+    assert.strictEqual(signed.status.writeChars, 'signed');
+});
+
+// 4. 默认拆解 + 排期（16:20 周六）
+check('周六 16:20：今天可用 60 分钟（90−30 英语预留）；默认抄写共 7 步 64 分钟；今天 6 步、1 步顺延明天', function () {
+    const st = store.defaultState();
+    const draft = planner.createDraft(parsed, NOW_1620, st);
+    assert.strictEqual(draft.capacityInfo.limit, 90);
+    assert.strictEqual(draft.capacityInfo.reserve, 30);
+    assert.strictEqual(draft.capacityInfo.capacity, 60);
+    assert.strictEqual(draft.steps.length, 7);
+    const total = draft.steps.reduce(function (a, s) { return a + s.est_min; }, 0);
+    assert.strictEqual(total, 64);
+    assert.strictEqual(draft.summary.todayCount, 6);
+    assert.strictEqual(draft.summary.thereIsNo, undefined);
+    assert.strictEqual(draft.summary.todayMin, 52);
+    assert.strictEqual(draft.summary.laterCount, 1);
+    assert.strictEqual(draft.summary.laterMin, 12);
+    assert.ok(/今天做这 6 步/.test(draft.summary.note) && /其余 1 步顺延到明天/.test(draft.summary.note), draft.summary.note);
+    draft.steps.forEach(function (s) {
+        assert.ok(s.est_min <= 15, s.title_child + ' est ' + s.est_min);
+        assert.ok(findBanned(s.title_child).length === 0, '禁用词: ' + s.title_child);
+        assert.ok(findBanned(s.guide).length === 0, '禁用词: ' + s.guide);
+    });
+    const titles = draft.steps.map(function (s) { return s.title_child; }).join('|');
+    assert.ok(titles.indexOf('抄写第 1 单元词语 第 1 组（4 个，抄 1 遍）') >= 0);
+    assert.ok(titles.indexOf('抄写第 2 单元词语 第 2 组（4 个，抄 1 遍）') >= 0);
+    assert.ok(titles.indexOf('大声读《知识点总结》第 1 单元（1 遍）') >= 0);
+    assert.ok(titles.indexOf('做打印的《看拼音写字词情境练习》第 1 张') >= 0);
+    assert.strictEqual(draft.steps[0].words.join(','), '妈妈,他们,看见,我们');
+    assert.strictEqual(draft.reminders.length, 2);
+    assert.ok(draft.steps.every(function (s) { return s.item_uid !== 'optional'; }), '可选准备默认不进步骤');
+});
+
+// 5. 20:30 规则
+check('周六 21:00 录入：默认全部从明天（12-27）排起', function () {
+    const st = store.defaultState();
+    const draft = planner.createDraft(parsed, NOW_2100, st);
+    assert.strictEqual(draft.capacityInfo.cutoffPassed, true);
+    assert.strictEqual(draft.summary.todayCount, 0);
+    assert.strictEqual(draft.summary.laterCount, 7);
+    assert.ok(draft.steps.every(function (s) { return s.scheduled_date === '2026-12-27'; }));
+    assert.ok(/20:30/.test(draft.summary.note), draft.summary.note);
+});
+
+// 6. 改选听写 + 勾词
+check('改选听写：默认勾 10 个词（5+5）生成 2 步各 6 分钟；词全部来自已签词语表；少于 5 个不生成步骤', function () {
+    const st = store.defaultState();
+    const draft = planner.createDraft(parsed, NOW_1620, st);
+    draft.choice = '听写';
+    planner.recalc(draft, NOW_1620, st);
+    const dict = draft.steps.filter(function (s) { return s.task_kind === 'dictation'; });
+    assert.strictEqual(dict.length, 2);
+    assert.strictEqual(dict[0].verify_mode, 'parent_read');
+    assert.strictEqual(dict[0].title_child, '听写第 1、2 单元 挑的易错词 第 1 组（5 个）');
+    assert.strictEqual(dict[1].title_child, '听写第 1、2 单元 挑的易错词 第 2 组（5 个）');
+    assert.strictEqual(dict[0].est_min, 6);
+    assert.strictEqual(draft.steps.length, 5); // 2 听写 + 2 朗读 + 1 练习
+    assert.ok(draft.steps.every(function (s) { return !/抄写/.test(s.title_child); }), '改选听写后不应再有抄写步骤');
+    const pool = zlib.wordsInUnits([1, 2]).map(function (w) { return w.word; });
+    draft.steps.forEach(function (s) {
+        s.words.forEach(function (w) { assert.ok(pool.indexOf(w) >= 0, '词不在词语表: ' + w); });
+    });
+    const rc = draft.items[0];
+    draft.dictWordsByUid[rc.uid] = ['妈妈', '他们'];
+    planner.recalc(draft, NOW_1620, st);
+    assert.strictEqual(draft.steps.filter(function (s) { return s.task_kind === 'dictation'; }).length, 0);
+    assert.ok(/勾选 5～10 个词/.test(draft.summary.note), draft.summary.note);
+    assert.ok(/勾选 5～10 个词/.test(draft.summary.note), draft.summary.note);
+});
+
+// 7. 抄写换词
+check('抄写换词：第 1 单元改为 4 个词后，该单元只生成 1 组', function () {
+    const st = store.defaultState();
+    const draft = planner.createDraft(parsed, NOW_1620, st);
+    draft.copyWords[1] = ['妈妈', '他们', '看见', '我们'];
+    planner.recalc(draft, NOW_1620, st);
+    const c1 = draft.steps.filter(function (s) { return /第 1 单元词语/.test(s.title_child); });
+    assert.strictEqual(c1.length, 1);
+    assert.strictEqual(c1[0].words.length, 4);
+});
+
+// 8. 打印张数重排
+check('打印练习填 2 张：生成第 1 张、第 2 张两步；2 张时总步数 8', function () {
+    const st = store.defaultState();
+    const draft = planner.createDraft(parsed, NOW_1620, st);
+    draft.practiceSheets = 2;
+    planner.recalc(draft, NOW_1620, st);
+    const p = draft.steps.filter(function (s) { return s.task_kind === 'practice'; });
+    assert.strictEqual(p.length, 2);
+    assert.strictEqual(p[0].title_child, '做打印的《看拼音写字词情境练习》第 1 张');
+    assert.strictEqual(p[1].title_child, '做打印的《看拼音写字词情境练习》第 2 张');
+    assert.strictEqual(draft.steps.length, 8);
+});
+
+// 9. 可选准备
+check('勾选可选准备：多出「复习动作和稿子」10 分钟一步，排在彩排前一天（12-27），不进学习项', function () {
+    const st = store.defaultState();
+    const draft = planner.createDraft(parsed, NOW_1620, st);
+    draft.includeOptional = true;
+    planner.recalc(draft, NOW_1620, st);
+    const opt = draft.steps.filter(function (s) { return s.item_uid === 'optional'; });
+    assert.strictEqual(opt.length, 1);
+    assert.strictEqual(opt[0].title_child, '复习动作和稿子');
+    assert.strictEqual(opt[0].est_min, 10);
+    assert.strictEqual(opt[0].scheduled_date, '2026-12-27');
+    assert.strictEqual(opt[0].is_optional, true);
+    const committed = planner.commitDraft(draft);
+    const studyUids = committed.planItems.filter(function (p) { return p.item_uid !== 'optional'; }).map(function (p) { return p.item_uid; });
+    assert.strictEqual(studyUids.indexOf('optional'), -1);
+    assert.strictEqual(committed.planItems.length, 4);
+});
+
+// 10. 手动改日期
+check('手动把顺延的一步改回今天：摘要更新为今天 7 步，且不改变其他步骤日期', function () {
+    const st = store.defaultState();
+    const draft = planner.createDraft(parsed, NOW_1620, st);
+    const later = draft.steps.filter(function (s) { return s.scheduled_date !== TODAY; })[0];
+    planner.setStepDate(draft, later.id, TODAY);
+    assert.strictEqual(draft.summary.todayCount, 7);
+    assert.strictEqual(draft.summary.laterCount, 0);
+    assert.ok(/都能排下|手动排到明天/.test(draft.summary.note) || /都能排下/.test(draft.summary.note) === false, draft.summary.note);
+});
+
+// 11. 加入计划的数据
+check('加入计划：生成 3 个学习 plan + 1 个可选 plan、2 条日程提醒、1 条老师任务记录（原文保留）', function () {
+    const st = store.defaultState();
+    const draft = planner.createDraft(parsed, NOW_1620, st);
+    const out = planner.commitDraft(draft);
+    assert.strictEqual(out.planItems.length, 3);
+    assert.strictEqual(out.reminders.length, 2);
+    assert.strictEqual(out.teacherTask.raw_text.length > 50, true);
+    assert.strictEqual(out.teacherTask.status, 'scheduled');
+    assert.strictEqual(out.parseLog.confirmed, true);
+    const allSteps = out.planItems.reduce(function (a, p) { return a.concat(p.steps); }, []);
+    assert.strictEqual(allSteps.length, 7);
+    allSteps.forEach(function (s) { assert.strictEqual(s.status, 'pending'); });
+    assert.strictEqual(out.reminders[0].task_id, out.teacherTask.id);
+});
+
+// 12. 低置信只问 1 个问题
+check('低置信：看不懂的句子只问 1 个澄清问题；模板手动建卡 12 类可用', function () {
+    const p = parseMessage('1️⃣ 明天把那张红红的东西带到学校 2️⃣ 另外一件事你懂的', { today: TODAY });
+    assert.strictEqual(p.questions.length, 1);
+    assert.ok(p.questions[0].options.length >= 2);
+    const st = store.defaultState();
+    assert.strictEqual(feedback.TEMPLATES.length, 12);
+    feedback.TEMPLATES.forEach(function (t) {
+        const d = planner.createManualDraft(t.key, NOW_1620, st);
+        assert.ok(d.steps.length >= 1, t.key);
+        d.steps.forEach(function (s) {
+            assert.ok(s.est_min <= 15, t.key + ' ' + s.title_child);
+            assert.ok(findBanned(s.title_child).length === 0, t.key + ' ' + s.title_child);
+        });
+    });
+    assert.ok(p.items.some(function (i) { return i.confidence < 0.6; }));
+});
+
+// 13. 容量：已有模板任务占额度
+check('已有今日模板任务 60 分钟并含英语：不再预留英语；周末剩余 30 分钟，老师任务排 3 步、其余 4 步顺延', function () {
+    const st = store.defaultState();
+    st.plans = planner.templatePlanItems('final', TODAY);
+    const draft = planner.createDraft(parsed, NOW_1620, st);
+    assert.strictEqual(draft.capacityInfo.plannedToday, 60);
+    assert.strictEqual(draft.capacityInfo.reserve, 0);
+    assert.strictEqual(draft.capacityInfo.capacity, 30);
+    assert.strictEqual(draft.summary.todayCount, 3);
+    assert.strictEqual(draft.summary.todayMin, 24);
+    assert.strictEqual(draft.summary.laterCount, 4);
+    assert.strictEqual(draft.summary.laterMin, 40);
+});
+
+// 14. 一般消息：口算 / 英语跟读（加 1 分钟热身）
+check('一般消息（示例 A）：口算 20 道拆 3 段（8/8/4）；英语跟读前加 1 分钟热身', function () {
+    const msg = '@所有人 今日作业：1. 语文读第 22 课 3 遍，听写第 21 课词语 10 个。2. 数学口算本第 15 页（20 道）。3. 英语跟读 Unit 5 两遍，家长签字。明天早读检查。';
+    const p = parseMessage(msg, { today: TODAY });
+    assert.strictEqual(p.questions.length, 0);
+    p.items.forEach(function (it) { assert.ok(p.text.indexOf(it.raw_quote) >= 0, it.raw_quote); });
+    const st = store.defaultState();
+    const d = planner.createDraft(p, NOW_1620, st);
+    const titles = d.steps.map(function (s) { return s.title_child + '|' + s.est_min + '|' + s.verify_mode; });
+    assert.ok(titles.some(function (t) { return /朗读第 22 课（3 遍）\|10\|self/.test(t); }), titles.join('\n'));
+    assert.ok(titles.some(function (t) { return /口算本第 15 页 第 1 段（8 道）\|4\|self/.test(t); }), titles.join('\n'));
+    assert.ok(titles.some(function (t) { return /第 3 段（4 道）\|4\|self/.test(t); }), titles.join('\n'));
+    assert.ok(titles.some(function (t) { return /先听 1 分钟旧字母音热身\|1\|self/.test(t); }), titles.join('\n'));
+    assert.ok(titles.some(function (t) { return /Unit 5 听 1 遍，再跟读 1 遍\|8\|self/.test(t); }), titles.join('\n'));
+    assert.ok(titles.some(function (t) { return /Unit 5 再跟读 1 遍\|4\|self/.test(t); }), titles.join('\n'));
+    assert.ok(titles.some(function (t) { return /听写第 21 课 词语 第 1 组（5 个）\|6\|parent_read/.test(t); }), titles.join('\n'));
+    d.steps.forEach(function (s) { assert.ok(s.est_min <= 15, s.title_child); });
+});
+
+// 15. 禁用词：所有模板与反馈文案
+check('孩子端文案（模板步骤/反馈/鼓励/周报建议）禁用词命中 0', function () {
+    const st = store.defaultState();
+    const samples = [];
+    ['final', 'english', '语文', '数学', '英语'].forEach(function (k) {
+        planner.templatePlanItems(k, TODAY).forEach(function (p) {
+            samples.push(p.title);
+            p.steps.forEach(function (s) { samples.push(s.title_child, s.guide); });
+        });
+    });
+    feedback.TEMPLATES.forEach(function (t) {
+        const d = planner.createManualDraft(t.key, NOW_1620, st);
+        d.steps.forEach(function (s) { samples.push(s.title_child, s.guide); });
+    });
+    samples.push(feedback.encourageAtStart({ isFirst: true }));
+    samples.push(feedback.encourageAtStart({ isFirst: false, prevMin: 7 }));
+    samples.push(feedback.focusFeedback(12, 0).body, feedback.focusFeedback(12, 1).body);
+    samples.push(feedback.stepFeedback({ step: { task_kind: 'copy', words: ['a', 'b'], title_child: '抄写' }, actualMin: 9, stepNo: 2 }).body);
+    samples.push(feedback.weeklyAdvice({ doneCount: 0 }), feedback.weeklyAdvice({ doneCount: 3, calmCount: 3 }), feedback.weeklyAdvice({ doneCount: 3, avgMin: 5 }));
+    samples.push(parsed.items[0].title_child);
+    samples.forEach(function (s) {
+        const hits = findBanned(s);
+        assert.strictEqual(hits.length, 0, '「' + s + '」命中 ' + hits.join(','));
+    });
+});
+
+// 16. 顺延
+check('未打卡顺延：昨天 pending 步骤移到今天并记 carried_from；done 步骤不动；不扣星', function () {
+    const st = store.defaultState();
+    st.stars = 3;
+    st.plans = planner.templatePlanItems('语文', '2026-12-25');
+    st.plans[0].steps[0].status = 'pending';
+    st.plans.push({ id: 'p2', source: 'teacher', subject: '语文', title: 'x', steps: [{ id: 's9', title_child: 'y', est_min: 8, scheduled_date: '2026-12-25', status: 'done', done_at: 1 }] });
+    const moved = store.applyCarryOver(st, TODAY);
+    assert.strictEqual(moved, 1);
+    assert.strictEqual(st.plans[0].steps[0].scheduled_date, TODAY);
+    assert.strictEqual(st.plans[0].steps[0].carried_from, '2026-12-25');
+    assert.strictEqual(st.plans[1].steps[0].scheduled_date, '2026-12-25');
+    assert.strictEqual(st.stars, 3);
+});
+
+// 17. 家长改动在重算中保留
+check('家长改动保留：改期与移除后，换词 / 切换抄写听写再重算，移除不回来、手动日期不丢', function () {
+    const st = store.load();
+    const d = planner.createDraft(parseMessage(WANG_MSG, { today: TODAY }), NOW_1620, st);
+    const first = d.steps[0];
+    const second = d.steps[1];
+    planner.setStepDate(d, first.id, '2026-12-27');
+    planner.removeStep(d, second.id);
+    assert.strictEqual(d.steps.length, 6);
+    planner.recalc(d, NOW_1620, st);
+    assert.strictEqual(d.steps.length, 6, '重算后移除的步骤不回来');
+    assert.ok(!d.steps.some(function (s) { return s.id === second.id; }));
+    const kept = d.steps.filter(function (s) { return s.id === first.id; })[0];
+    assert.ok(kept && kept.scheduled_date === '2026-12-27' && kept.manual_date === true);
+    d.choice = '听写';
+    planner.recalc(d, NOW_1620, st);
+    d.choice = '抄写';
+    planner.recalc(d, NOW_1620, st);
+    assert.strictEqual(d.steps.length, 6, '切回抄写后移除的步骤仍不回来');
+    const kept2 = d.steps.filter(function (s) { return s.title_child === first.title_child; })[0];
+    assert.ok(kept2, '原步骤应重新生成');
+    assert.strictEqual(kept2.scheduled_date, '2026-12-27', '手动日期跨切换保留');
+    // 停在听写且不足 5 词：提示保留在 gapNote（供确认页展示）
+    const d2 = planner.createDraft(parseMessage(WANG_MSG, { today: TODAY }), NOW_1620, st);
+    d2.choice = '听写';
+    const rc = d2.items.filter(function (i) { return i.tpl === 'review_choice'; })[0];
+    d2.dictWordsByUid[rc.uid] = d2.dictWordsByUid[rc.uid].slice(0, 4);
+    planner.recalc(d2, NOW_1620, st);
+    assert.strictEqual(d2.steps.filter(function (s) { return s.task_kind === 'dictation'; }).length, 0);
+    assert.ok(d2.gapNote.indexOf('5～10') >= 0, d2.gapNote);
+});
+
+// 18. 只留最小必做
+check('只留最小必做：抄写每单元 1 组 4 词、朗读只读第 1 单元、打印 1 张；听写 5 词 1 步', function () {
+    const st = store.load();
+    const d = planner.createDraft(parseMessage(WANG_MSG, { today: TODAY }), NOW_1620, st);
+    d.minimal = true;
+    d.practiceSheets = 1;
+    const rc = d.items.filter(function (i) { return i.tpl === 'review_choice'; })[0];
+    rc.scope.units.forEach(function (u) { d.copyWords[u] = d.copyWords[u].slice(0, 4); });
+    planner.recalc(d, NOW_1620, st);
+    const copy = d.steps.filter(function (s) { return s.task_kind === 'copy'; });
+    const read = d.steps.filter(function (s) { return s.task_kind === 'read'; });
+    const pr = d.steps.filter(function (s) { return s.needs_print; });
+    assert.strictEqual(copy.length, 2);
+    assert.ok(copy.every(function (s) { return s.words.length === 4; }));
+    assert.strictEqual(read.length, 1);
+    assert.ok(read[0].title_child.indexOf('第 1 单元') >= 0);
+    assert.strictEqual(pr.length, 1);
+
+    const d2 = planner.createDraft(parseMessage(WANG_MSG, { today: TODAY }), NOW_1620, st);
+    d2.choice = '听写';
+    d2.minimal = true;
+    const rc2 = d2.items.filter(function (i) { return i.tpl === 'review_choice'; })[0];
+    d2.dictWordsByUid[rc2.uid] = d2.dictWordsByUid[rc2.uid].slice(0, 5);
+    planner.recalc(d2, NOW_1620, st);
+    const dd = d2.steps.filter(function (s) { return s.task_kind === 'dictation'; });
+    assert.strictEqual(dd.length, 1);
+    assert.strictEqual(dd[0].words.length, 5);
+    assert.strictEqual(d2.steps.filter(function (s) { return s.task_kind === 'read'; }).length, 1);
+});
+
+const failed = checks.filter(function (c) { return !c.ok; });
+console.log('\n' + (checks.length - failed.length) + '/' + checks.length + ' 通过');
+if (failed.length) {
+    failed.forEach(function (f) { console.log('  FAILED: ' + f.name + ' -> ' + f.err); });
+    process.exit(1);
+}

@@ -1,0 +1,96 @@
+.star-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 12rpx 0 32rpx;
+    padding: 40rpx 24rpx;
+    border-radius: 32rpx;
+    background: linear-gradient(150deg, #FFF7E4 0%, #F3FBF7 100%);
+    text-align: center;
+}
+
+.star-big {
+    display: flex;
+    align-items: baseline;
+    margin: 10rpx 0 6rpx;
+}
+
+.star-big-mark {
+    margin-right: 10rpx;
+    font-size: 56rpx;
+    color: #E6A117;
+}
+
+.star-big-num {
+    font-size: 110rpx;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #6B4A00;
+}
+
+.recent-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 14rpx 0 4rpx;
+}
+
+.recent-dot {
+    margin-right: 10rpx;
+    color: #17A673;
+    font-weight: 700;
+}
+
+.recent-title {
+    font-size: 28rpx;
+    line-height: 1.6;
+    color: #2B3B40;
+}
+
+.reward-row {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 0;
+    border-bottom: 2rpx solid #F0F4F2;
+}
+
+.reward-row:last-of-type {
+    border-bottom: none;
+}
+
+.reward-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #1D2B33;
+}
+
+.reward-cost {
+    font-size: 24rpx;
+    color: #7A6A4A;
+}
+
+.ledger-row {
+    display: flex;
+    align-items: center;
+    padding: 14rpx 0;
+}
+
+.ledger-label {
+    font-size: 28rpx;
+    color: #2B3B40;
+}
+
+.ledger-delta {
+    margin-left: 16rpx;
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #16805F;
+}
+
+.ledger-delta.minus {
+    color: #9A6A16;
+}
+
+.tip-line {
+    display: block;
+    margin-top: 12rpx;
+}

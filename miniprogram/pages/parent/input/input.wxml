@@ -1,0 +1,40 @@
+<view class="page-nobar">
+    <view class="topbar">
+        <button class="back-btn" bindtap="goBack">‹ 返回计划</button>
+    </view>
+    <text class="eyebrow">老师任务 · 第 1 步</text>
+    <view class="h1 head-title">粘贴老师发的文字</view>
+    <text class="p muted">首版只用微信群文字录入；截图 / 拍照入口等拍照识别（M4）就绪后再开放。</text>
+
+    <view class="card mt24">
+        <view class="row-between">
+            <text class="h3">老师原话</text>
+            <text class="small">{{charCount}} / 600 字</text>
+        </view>
+        <textarea class="field-area mt16" maxlength="600" placeholder="{{example}}" placeholder-class="field-placeholder" value="{{text}}" bindinput="onInput" auto-height="{{false}}"></textarea>
+        <view class="row-between mt16">
+            <button class="link-btn" bindtap="clearText" wx:if="{{charCount > 0}}">清空重来</button>
+            <text class="small grow" wx:if="{{charCount === 0}}">长按粘贴微信群里的文字即可</text>
+        </view>
+        <text class="error-text" wx:if="{{errorMsg}}">{{errorMsg}}</text>
+        <button class="btn btn-primary btn-lg btn-block" bindtap="parseNow" disabled="{{loading}}">{{loading ? '正在拆…' : '帮我拆一拆'}}</button>
+        <button class="btn btn-ghost btn-block" bindtap="goDraft" wx:if="{{hasDraft}}">继续上次没确认完的拆解</button>
+    </view>
+
+    <view class="card-soft tips-card">
+        <text class="h3">发给之前看一眼</text>
+        <view class="tip-row"><text class="tip-dot">1</text><text class="tip-text">请检查是否含其他孩子姓名，可先删去或替换。</text></view>
+        <view class="tip-row"><text class="tip-dot">2</text><text class="tip-text">会自动去掉老师署名、@所有人、表情序号；手机号 / 证件号样式会自动隐藏。</text></view>
+        <view class="tip-row"><text class="tip-dot">3</text><text class="tip-text">原文只存在本机，保留到任务完成后 7 天，可在任务板手动删。</text></view>
+        <view class="tip-row"><text class="tip-dot">4</text><text class="tip-text">拆完只给建议——你点「加入计划」才会生效。</text></view>
+    </view>
+
+    <button class="link-btn mt16" bindtap="toggleTemplates">{{showTemplates ? '收起模板' : '拆不出来？用模板手动建卡（12 类）'}}</button>
+
+    <view class="tpl-grid" wx:if="{{showTemplates}}">
+        <view class="tpl-card" wx:for="{{templates}}" wx:key="key" data-key="{{item.key}}" bindtap="useTemplate">
+            <text class="tpl-name">{{item.name}}</text>
+            <text class="tpl-desc">{{item.desc}}</text>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,168 @@
+<view class="page">
+    <view class="head">
+        <text class="eyebrow">家长模式 · 工具</text>
+        <view class="h1 head-title">工具与设置</view>
+        <text class="small">口令、孩子档案、策略话术、隐私与数据。改动即时保存到本机。</text>
+    </view>
+
+    <!-- 家长口令 -->
+    <text class="section-title">家长口令</text>
+    <view class="card">
+        <view class="row-between">
+            <view class="grow">
+                <text class="h3">{{pinSet ? '已设置 4 位口令' : '还没有设置口令'}}</text>
+                <text class="small block">{{pinStatusLabel}}</text>
+            </view>
+            <button class="btn btn-soft btn-sm" bindtap="openPinPanel">{{pinSet ? '改口令' : '设口令'}}</button>
+        </view>
+        <view class="banner mt16">
+            <text>口令只存在这台手机。进入「家长模式」需要输口令，连续输错 5 次会等 1 分钟。忘记口令只能清空全部数据重来，请记牢。</text>
+        </view>
+    </view>
+
+    <!-- 孩子档案 -->
+    <text class="section-title">孩子档案（影响拆解与排期）</text>
+    <view class="card">
+        <view class="switch-row">
+            <view class="grow">
+                <text class="profile-label">昵称（孩子端问候用）</text>
+                <input class="field mt8" maxlength="8" value="{{nickname}}" placeholder="宝贝" placeholder-class="field-placeholder" bindinput="onNickInput" bindblur="onNickBlur" bindconfirm="saveNickname" confirm-type="done"></input>
+            </view>
+        </view>
+        <view class="switch-row">
+            <view class="grow">
+                <text class="profile-label">写字慢，先多留时间</text>
+                <text class="small block">写字类步骤按 1.3 倍估时，不做倒计时催促。</text>
+            </view>
+            <switch checked="{{slowWriting}}" color="#17A673" bindchange="toggleSlow"></switch>
+        </view>
+        <view class="switch-row">
+            <view class="grow">
+                <text class="profile-label">英语零基础</text>
+                <text class="small block">英语任务前自动加 1 分钟「先听一听」热身。</text>
+            </view>
+            <switch checked="{{englishZero}}" color="#17A673" bindchange="toggleEnglishZero"></switch>
+        </view>
+
+        <view class="switch-row">
+            <view class="grow">
+                <text class="profile-label">每日时长上限</text>
+                <text class="small block">放不下的步骤顺延到明天，不硬塞。</text>
+            </view>
+            <view class="stepper">
+                <view class="stepper-btn" data-key="dailyLimit" data-delta="-1" bindtap="changeProfile">−</view>
+                <text class="stepper-val">{{dailyLimit}}′</text>
+                <view class="stepper-btn" data-key="dailyLimit" data-delta="1" bindtap="changeProfile">+</view>
+            </view>
+        </view>
+        <view class="switch-row">
+            <view class="grow">
+                <text class="profile-label">周末时长上限</text>
+                <text class="small block">周六、周日单独用这个上限。</text>
+            </view>
+            <view class="stepper">
+                <view class="stepper-btn" data-key="weekendLimit" data-delta="-1" bindtap="changeProfile">−</view>
+                <text class="stepper-val">{{weekendLimit}}′</text>
+                <view class="stepper-btn" data-key="weekendLimit" data-delta="1" bindtap="changeProfile">+</view>
+            </view>
+        </view>
+        <view class="switch-row">
+            <view class="grow">
+                <text class="profile-label">每天给英语预留</text>
+                <text class="small block">当天还没排英语时，先留出这些分钟，免得语文数学占满。</text>
+            </view>
+            <view class="stepper">
+                <view class="stepper-btn" data-key="englishMin" data-delta="-1" bindtap="changeProfile">−</view>
+                <text class="stepper-val">{{englishMin}}′</text>
+                <view class="stepper-btn" data-key="englishMin" data-delta="1" bindtap="changeProfile">+</view>
+            </view>
+        </view>
+        <text class="tiny block mt8">提示：昵称改完点一下空白处或键盘「完成」即保存。</text>
+    </view>
+
+    <!-- 策略话术库 -->
+    <view class="row-between">
+        <text class="section-title">策略话术库（8 个场景）</text>
+        <text class="small">点开看</text>
+    </view>
+    <view class="card">
+        <view class="scene" wx:for="{{scenes}}" wx:key="key">
+            <view class="row-between scene-head" data-key="{{item.key}}" bindtap="toggleScene">
+                <text class="scene-title">{{index + 1}}. {{item.title}}</text>
+                <text class="scene-arrow">{{openScene === item.key ? '收起' : '展开'}}</text>
+            </view>
+            <view class="scene-body" wx:if="{{openScene === item.key}}">
+                <view class="say-block say-dont">
+                    <text class="say-tag">先别这么说</text>
+                    <text class="say-text">{{item.dont}}</text>
+                </view>
+                <view class="say-block say-do">
+                    <text class="say-tag">可以这样说</text>
+                    <text class="say-text">{{item.say}}</text>
+                </view>
+                <view class="say-block say-act">
+                    <text class="say-tag">可以这样做</text>
+                    <text class="say-text">{{item.do}}</text>
+                </view>
+            </view>
+        </view>
+        <text class="tiny block mt8">孩子端所有文案已避开禁用词（如「错 / 笨 / 慢 / 聪明 / 棒 / 又 / 总是 / 每次 / 快点」）。</text>
+    </view>
+
+    <!-- 隐私与数据 -->
+    <text class="section-title">隐私与数据</text>
+    <view class="card">
+        <view class="tip-row"><text class="tip-dot">1</text><text class="tip-text">全部数据（计划、星星、记录、老师原话）只保存在本机微信小程序的本地存储里，不上传服务器，也不调用微信登录。</text></view>
+        <view class="tip-row"><text class="tip-dot">2</text><text class="tip-text">老师原话最多保留 7 天，超期自动清除；也可在「本周任务板」里手动清掉原话或删除整条任务。</text></view>
+        <view class="tip-row"><text class="tip-dot">3</text><text class="tip-text">粘贴的文字里，手机号、证件号样式会自动隐藏；署名、@提醒、表情序号会自动去掉。</text></view>
+        <view class="tip-row"><text class="tip-dot">4</text><text class="tip-text">换手机或删掉小程序，本机数据不会跟过去。可以在下面导出备份。</text></view>
+    </view>
+
+    <view class="card">
+        <view class="row-between">
+            <text class="h3">本机现在存了什么</text>
+            <text class="small">{{versionLabel}}</text>
+        </view>
+        <view class="storage-row" wx:for="{{storageSummary}}" wx:key="key">
+            <text class="small grow">{{item.label}}</text>
+            <text class="storage-val">{{item.value}}</text>
+        </view>
+        <button class="btn btn-ghost btn-block" bindtap="exportData">导出数据（复制到剪贴板）</button>
+        <button class="btn btn-ghost btn-block danger-btn" bindtap="resetAll">清空全部数据</button>
+        <button class="link-btn mt8" bindtap="goBoard">去「本周任务板」管理老师任务</button>
+    </view>
+</view>
+
+<!-- 改口令面板 -->
+<view class="mask" wx:if="{{pinPanel.show}}" bindtap="closePinPanel" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+        <text class="sheet-title">{{pinSet ? '改家长口令' : '设家长口令'}}</text>
+        <text class="small block">口令是 4 位数字，只存在本机。建议用只有家长知道的数字。</text>
+        <text class="profile-label mt24">新口令</text>
+        <input class="field pin-input mt8" type="number" password maxlength="4" value="{{pinPanel.newPin}}" placeholder="4 位数字" placeholder-class="field-placeholder" bindinput="onNewPin"></input>
+        <text class="profile-label mt16">再输一遍</text>
+        <input class="field pin-input mt8" type="number" password maxlength="4" value="{{pinPanel.confirmPin}}" placeholder="再输一次" placeholder-class="field-placeholder" bindinput="onConfirmPin"></input>
+        <text class="error-text" wx:if="{{pinPanel.err}}">{{pinPanel.err}}</text>
+        <button class="btn btn-primary btn-block" bindtap="submitPin">保存新口令</button>
+        <button class="btn btn-ghost btn-block" bindtap="closePinPanel">取消</button>
+    </view>
+</view>
+
+<view class="nav">
+    <view class="nav-item" bindtap="goOverview">
+        <view class="nav-dot"></view>
+        <text>总览</text>
+    </view>
+    <view class="nav-item" bindtap="goPlan">
+        <view class="nav-dot"></view>
+        <text>计划</text>
+    </view>
+    <view class="nav-item" bindtap="goContent">
+        <view class="nav-dot"></view>
+        <text>内容</text>
+    </view>
+    <view class="nav-item active" bindtap="goTools">
+        <view class="nav-dot"></view>
+        <text>工具</text>
+    </view>
+</view>

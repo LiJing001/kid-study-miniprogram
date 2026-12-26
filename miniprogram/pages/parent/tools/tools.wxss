@@ -1,0 +1,150 @@
+/* 家长端 · 工具与设置 */
+.head-title {
+    margin: 8rpx 0 10rpx;
+}
+
+.profile-label {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #1D2B33;
+}
+
+.pin-input {
+    letter-spacing: 8rpx;
+    font-size: 36rpx;
+    font-weight: 700;
+}
+
+.error-text {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 26rpx;
+    color: #B4574B;
+}
+
+/* 策略话术库 */
+.scene {
+    border-bottom: 2rpx solid #F0F4F2;
+}
+
+.scene:last-of-type {
+    border-bottom: none;
+}
+
+.scene-head {
+    padding: 22rpx 0;
+}
+
+.scene-title {
+    flex: 1;
+    font-size: 30rpx;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #1D2B33;
+}
+
+.scene-arrow {
+    margin-left: 16rpx;
+    font-size: 24rpx;
+    color: #2E7FB8;
+    flex-shrink: 0;
+}
+
+.scene-body {
+    padding: 0 0 22rpx;
+}
+
+.say-block {
+    margin-bottom: 14rpx;
+    padding: 18rpx 22rpx;
+    border-radius: 18rpx;
+}
+
+.say-dont {
+    background: #FDEFEC;
+}
+
+.say-do {
+    background: #E8F6EF;
+}
+
+.say-act {
+    background: #EAF3FB;
+}
+
+.say-tag {
+    display: block;
+    margin-bottom: 6rpx;
+    font-size: 22rpx;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.say-dont .say-tag {
+    color: #A2432F;
+}
+
+.say-do .say-tag {
+    color: #14624D;
+}
+
+.say-act .say-tag {
+    color: #22598A;
+}
+
+.say-text {
+    display: block;
+    font-size: 28rpx;
+    line-height: 1.65;
+    color: #2B3F47;
+}
+
+/* 隐私提示行 */
+.tip-row {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 16rpx;
+}
+
+.tip-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36rpx;
+    height: 36rpx;
+    margin-right: 14rpx;
+    border-radius: 50%;
+    background: #E4F3EC;
+    color: #12684F;
+    font-size: 22rpx;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.tip-text {
+    flex: 1;
+    font-size: 26rpx;
+    line-height: 1.65;
+    color: #3B4D57;
+}
+
+/* 本机数据 */
+.storage-row {
+    display: flex;
+    align-items: center;
+    padding: 16rpx 0;
+    border-bottom: 2rpx solid #F0F4F2;
+}
+
+.storage-val {
+    margin-left: 16rpx;
+    font-size: 24rpx;
+    color: #3F5C54;
+    text-align: right;
+}
+
+.danger-btn {
+    border-color: #EBC9C2;
+    color: #A2432F;
+}

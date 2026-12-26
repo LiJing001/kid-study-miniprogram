@@ -1,0 +1,62 @@
+<view class="page">
+    <view class="card profile-card">
+        <view class="avatar">{{avatar}}</view>
+        <text class="h2 nick">{{nickname}}</text>
+        <text class="small">二年级 · 一小步一小步来</text>
+    </view>
+
+    <view class="stat-grid">
+        <view class="stat-cell">
+            <text class="stat-num">{{stars}}</text>
+            <text class="stat-label">星星</text>
+        </view>
+        <view class="stat-cell">
+            <text class="stat-num">{{weekDone}}</text>
+            <text class="stat-label">近 7 天做好的小步</text>
+        </view>
+        <view class="stat-cell">
+            <text class="stat-num">{{weekCalm}}</text>
+            <text class="stat-label">近 7 天去冷静角</text>
+        </view>
+    </view>
+
+    <view class="card">
+        <view class="row-between">
+            <view class="grow">
+                <text class="h3">给爸爸妈妈的入口</text>
+                <text class="small block">要爸爸妈妈来输口令，才能进入家长模式。</text>
+            </view>
+            <button class="btn btn-ghost btn-sm" bindtap="openParent">家长入口</button>
+        </view>
+    </view>
+
+    <text class="small foot">累计做好了 {{doneCount}} 个小步</text>
+</view>
+
+<view class="nav">
+    <view class="nav-item" bindtap="goToday">
+        <view class="nav-dot"></view>
+        <text>今日</text>
+    </view>
+    <view class="nav-item" bindtap="goStars">
+        <view class="nav-dot"></view>
+        <text>我的星星</text>
+    </view>
+    <view class="nav-item active" bindtap="goMe">
+        <view class="nav-dot"></view>
+        <text>我的</text>
+    </view>
+</view>
+
+<view class="mask" wx:if="{{parentModal}}">
+    <view class="sheet">
+        <text class="sheet-title">家长入口</text>
+        <text class="small">请输入爸爸妈妈设的 4 位口令。</text>
+        <input class="field mt24" type="number" password maxlength="4" focus placeholder="4 位数字口令" value="{{pinInput}}" bindinput="onPinInput" bindconfirm="submitPin" />
+        <text class="pin-error" wx:if="{{pinError}}">{{pinError}}</text>
+        <view class="row mt24">
+            <button class="btn btn-ghost grow" bindtap="closeParent">先不进了</button>
+            <button class="btn btn-primary grow ml16" bindtap="submitPin">进入家长模式</button>
+        </view>
+    </view>
+</view>

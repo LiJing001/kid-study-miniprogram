@@ -1,0 +1,159 @@
+// 本地存储（本地存储版：全部数据只在这台设备上，不上传云端）
+// 结构见 defaultState()；读写失败时返回安全默认值，不抛异常。
+const dateUtil = require('./date.js');
+
+const KEY = 'wb_state_v1';
+const DRAFT_KEY = 'wb_draft_v1';
+
+function defaultState() {
+    return {
+        version: 1,
+        pin: '',
+        pinFailCount: 0,
+        pinLockUntil: 0,
+        profile: {
+            nickname: '宝贝',
+            slowWriting: true,
+            englishZero: true,
+            focusMin: 12,
+            dailyLimit: 60,
+            weekendLimit: 90,
+            englishMin: 30,
+        },
+        stars: 0,
+        starLedger: [],
+        rewards: [
+            { id: 'r1', title: '选周末活动', cost: 3 },
+            { id: 'r2', title: '亲子游戏 1 局', cost: 3 },
+            { id: 'r3', title: '多听 1 个故事', cost: 3 },
+            { id: 'r4', title: '决定晚饭一道菜', cost: 3 },
+        ],
+        redeemRequests: [],
+        plans: [],
+        reminders: [],
+        teacherTasks: [],
+        sessions: [],
+        calmLogs: [],
+        contentSign: { chars: false, writeChars: false, charsAt: '', writeCharsAt: '' },
+        parseLogs: [],
+    };
+}
+
+function mergeState(base, saved) {
+    if (!saved || typeof saved !== 'object' || saved.version !== base.version) return base;
+    const out = Object.assign({}, base);
+    Object.keys(saved).forEach(function (k) {
+        if (k === 'profile' && saved.profile && typeof saved.profile === 'object') {
+            out.profile = Object.assign({}, base.profile, saved.profile);
+        } else if (k === 'contentSign' && saved.contentSign && typeof saved.contentSign === 'object') {
+            out.contentSign = Object.assign({}, base.contentSign, saved.contentSign);
+        } else {
+            out[k] = saved[k];
+        }
+    });
+    return out;
+}
+
+function load() {
+    try {
+        const saved = wx.getStorageSync(KEY);
+        return mergeState(defaultState(), saved);
+    } catch (e) {
+        return defaultState();
+    }
+}
+
+function save(state) {
+    try {
+        wx.setStorageSync(KEY, state);
+        return { ok: true };
+    } catch (e) {
+        return { ok: false, error: '存储空间不足，请清理后重试' };
+    }
+}
+
+// 读取 → 修改 → 写回；回调可直接改 state 对象
+function update(mutator) {
+    const state = load();
+    const ret = mutator(state);
+    save(state);
+    return { state: state, ret: ret };
+}
+
+function saveDraft(draft) {
+    try {
+        wx.setStorageSync(DRAFT_KEY, draft);
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+function loadDraft() {
+    try {
+        return wx.getStorageSync(DRAFT_KEY) || null;
+    } catch (e) {
+        return null;
+    }
+}
+
+function clearDraft() {
+    try {
+        wx.removeStorageSync(DRAFT_KEY);
+    } catch (e) {}
+}
+
+function newId(prefix) {
+    return prefix + '_' + Date.now().toString(36) + Math.floor(Math.random() * 1000);
+}
+
+// 星星只增不减（兑换时由家长确认扣除，见 redeem）
+function addStars(state, count, reason) {
+    if (count <= 0) return;
+    state.stars = (state.stars || 0) + count;
+    state.starLedger = state.starLedger || [];
+    state.starLedger.unshift({ at: Date.now(), delta: count, reason: reason || '' });
+    if (state.starLedger.length > 200) state.starLedger.length = 200;
+}
+
+// 未打卡步骤次日顺延到下一个可用日（=今天）；不扣星、不批评
+function applyCarryOver(state, today) {
+    let moved = 0;
+    (state.plans || []).forEach(function (item) {
+        (item.steps || []).forEach(function (step) {
+            if (step.status === 'pending' && step.scheduled_date && step.scheduled_date < today) {
+                step.carried_from = step.scheduled_date;
+                step.carried = true;
+                step.scheduled_date = today;
+                moved += 1;
+            }
+        });
+    });
+    return moved;
+}
+
+// 老师原话保留 7 天：超过 7 天的记录自动清除（任务完成后家长也可手动删）
+function cleanupTeacherTasks(state, today) {
+    const keep = [];
+    (state.teacherTasks || []).forEach(function (t) {
+        const created = (t.created_at || '').slice(0, 10);
+        if (created && dateUtil.diffDays(created, today) > 7) return;
+        keep.push(t);
+    });
+    state.teacherTasks = keep;
+}
+
+module.exports = {
+    KEY: KEY,
+    defaultState: defaultState,
+    load: load,
+    save: save,
+    update: update,
+    saveDraft: saveDraft,
+    loadDraft: loadDraft,
+    clearDraft: clearDraft,
+    newId: newId,
+    addStars: addStars,
+    applyCarryOver: applyCarryOver,
+    cleanupTeacherTasks: cleanupTeacherTasks,
+};

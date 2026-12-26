@@ -1,0 +1,100 @@
+<!-- 写作业模式：全屏整页，一次只显示当前一步 -->
+<view class="hw-page" wx:if="{{mode === 'work'}}">
+    <view class="hw-top">
+        <text class="hw-item-title">{{itemTitle}}</text>
+        <view class="hw-progress-row">
+            <text class="hw-step-count">第 {{stepNo}} 步 / 共 {{stepTotal}} 步</text>
+            <view class="dots">
+                <view class="dot-item {{d.cls}}" wx:for="{{dots}}" wx:key="i"></view>
+            </view>
+        </view>
+    </view>
+
+    <view class="hw-main">
+        <text class="hw-step-title">{{stepTitle}}</text>
+
+        <view class="hw-clock">
+            <view class="hw-clock-ring"></view>
+            <text class="hw-clock-num">{{clockText}}</text>
+            <text class="hw-clock-label">已经做了</text>
+        </view>
+        <text class="hw-est">这一步大约 {{stepEst}} 分钟 · 不响铃，到点会轻声问你</text>
+
+        <view class="hw-hint">
+            <text>{{hint}}</text>
+        </view>
+        <text class="hw-guide" wx:if="{{guide}}">{{guide}}</text>
+
+        <view class="hw-parent-card" wx:if="{{needsParent}}">
+            <text class="hw-parent-tip">{{parentTip}}</text>
+            <view class="row hw-parent-actions">
+                <button class="btn btn-soft btn-sm" bindtap="callParent" disabled="{{calledParent}}">{{calledParent ? '已经叫过家长啦' : '叫家长'}}</button>
+                <button class="btn btn-ghost btn-sm ml16" wx:if="{{parentWords.length}}" bindtap="toggleWords">{{revealWords ? '收起词表' : '把词给家长看'}}</button>
+            </view>
+            <view class="word-chips" wx:if="{{revealWords}}">
+                <text class="chip chip-amber" wx:for="{{parentWords}}" wx:key="*this">{{item}}</text>
+            </view>
+            <button class="link-btn" bindtap="skipStep">这一步先放一放，先做别的</button>
+        </view>
+
+        <view class="hw-more" wx:if="{{askedMore}}">
+            <text class="hw-more-title">时间到啦，还想再做一会儿吗？</text>
+            <view class="row hw-more-actions">
+                <button class="btn btn-soft btn-sm" bindtap="moreTwo">再 2 分钟</button>
+                <button class="btn btn-ghost btn-sm ml16" bindtap="restNow">休息一下</button>
+            </view>
+        </view>
+
+        <view class="hw-rest" wx:if="{{resting}}">
+            <text class="hw-more-title">休息一下，起身喝口水、看看窗外。</text>
+            <view class="row hw-more-actions">
+                <button class="btn btn-primary btn-sm" bindtap="resumeFromRest">回来了，接着做</button>
+                <button class="btn btn-ghost btn-sm ml16" bindtap="pauseAndLeave">这一步先停一下</button>
+            </view>
+        </view>
+    </view>
+
+    <view class="hw-bottom">
+        <button class="btn btn-primary btn-xl" bindtap="doneStep" wx:if="{{!resting}}">我做好了</button>
+        <view class="hw-sub-actions">
+            <button class="btn btn-ghost btn-sm" bindtap="goCalm">我需要冷静一下</button>
+            <button class="btn btn-ghost btn-sm ml16" bindtap="pauseAndLeave">先停一下</button>
+        </view>
+    </view>
+</view>
+
+<!-- 点“我做好了”之后：1 屏具体过程反馈 -->
+<view class="hw-result" wx:elif="{{mode === 'feedback'}}">
+    <view class="result-badge">✓</view>
+    <text class="result-heading">{{feedback.heading}}</text>
+    <text class="result-body">{{feedback.body}}</text>
+    <view class="result-star" wx:if="{{feedback.stars > 0}}">
+        <text class="star-mark">★</text>
+        <text>得到 {{feedback.stars}} 颗星</text>
+    </view>
+    <view class="result-gap"></view>
+    <button class="btn btn-primary btn-xl" bindtap="nextStep">{{feedback.nextLabel}}</button>
+    <text class="result-auto">稍等一下，会自动进入下一步</text>
+</view>
+
+<!-- 今日小结 -->
+<view class="hw-result" wx:elif="{{mode === 'summary'}}">
+    <text class="result-eyebrow">今天这段完成啦</text>
+    <text class="result-heading">你用了约 {{summary.totalMin}} 分钟</text>
+    <view class="summary-card">
+        <text class="summary-line" wx:for="{{summary.doneLines}}" wx:key="*this">· {{item}}</text>
+    </view>
+    <text class="result-body">{{summary.starsText}}</text>
+    <button class="btn btn-primary btn-xl" bindtap="backToday">回到今日</button>
+    <button class="btn btn-ghost btn-lg btn-block" bindtap="goStarsPage">去看看我的星星</button>
+</view>
+
+<view class="hw-result" wx:elif="{{mode === 'loading'}}">
+    <text class="result-body">正在准备这一步…</text>
+</view>
+
+<view class="hw-result" wx:else>
+    <text class="result-heading">找不到这一步任务</text>
+    <text class="result-body">先回今日看看今天的安排吧。</text>
+    <button class="btn btn-primary btn-xl" bindtap="backToday">回到今日</button>
+</view>

@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/child/today/today",
+    "pages/child/homework/homework",
+    "pages/child/focus/focus",
+    "pages/child/calm/calm",
+    "pages/child/stars/stars",
+    "pages/child/me/me",
+    "pages/parent/overview/overview",
+    "pages/parent/plan/plan",
+    "pages/parent/input/input",
+    "pages/parent/confirm/confirm",
+    "pages/parent/board/board",
+    "pages/parent/content/content",
+    "pages/parent/tools/tools"
+  ],
+  "window": {
+    "navigationBarTitleText": "小步星球",
+    "navigationBarBackgroundColor": "#F3F7F5",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F3F7F5",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
