@@ -1,32 +1,21 @@
 // 页面逻辑冒烟测试（Node 模拟 wx 环境，不依赖微信开发者工具）
-// 覆盖：解析确认页 → 加入计划 → 任务板改日期/清原文/删整条 → 内容签字/撤回 → 工具改档案/改口令/导出/清空
+// 覆盖：解析确认页 → 加入计划 → 任务板改日期/清原文/删整条 → 计划页删除任务 → 内容签字/撤回 → 工具改档案/改口令/导出/清空
+// 确认类交互统一走页内确认框（utils/ui.js）：action 后应看到 confirmBox.show，再调 page.confirmOk() / page.confirmCancel()
 // 用法：node miniprogram/scripts/smoke-pages.js
 const assert = require('assert');
 const path = require('path');
 
 // ---------- wx 模拟 ----------
 const storage = {};
-const calls = { toast: [], modal: [], nav: [], clipboard: [], modalFails: [] };
-let modalConfirm = true;
+const calls = { toast: [], modal: [], nav: [], clipboard: [] };
 
 global.wx = {
     getStorageSync: function (k) { return storage[k] === undefined ? '' : storage[k]; },
     setStorageSync: function (k, v) { storage[k] = JSON.parse(JSON.stringify(v)); },
     removeStorageSync: function (k) { delete storage[k]; },
     showToast: function (o) { calls.toast.push(o.title || ''); },
-    showModal: function (o) {
-        // 模拟微信限制：confirmText / cancelText 最多 4 个汉字，超了 showModal 直接失败（按钮像没反应）
-        const bad = [];
-        if (o.confirmText && Array.from(String(o.confirmText)).length > 4) bad.push('confirmText=' + o.confirmText);
-        if (o.cancelText && Array.from(String(o.cancelText)).length > 4) bad.push('cancelText=' + o.cancelText);
-        if (bad.length) {
-            calls.modalFails.push((o.title || '') + ' → ' + bad.join('、'));
-            if (typeof o.fail === 'function') o.fail({ errMsg: 'showModal:fail ' + bad.join('、') });
-            return;
-        }
-        calls.modal.push({ title: o.title, content: o.content });
-        if (typeof o.success === 'function') o.success({ confirm: modalConfirm, cancel: !modalConfirm });
-    },
+    // 页面不应再调用 wx.showModal（改走页内确认框）；这里只记录，结束后断言为 0 次
+    showModal: function (o) { calls.modal.push(o.title || ''); },
     reLaunch: function (o) { calls.nav.push('reLaunch ' + o.url); },
     navigateTo: function (o) { calls.nav.push('navigateTo ' + o.url); },
     navigateBack: function () { calls.nav.push('navigateBack'); },
@@ -230,6 +219,11 @@ step('确认页：改一步日期到明天 + 移除一步（重算后仍保留�
     // 只留最小必做：抄写每单元 1 组（4 词）+ 朗读只读第 1 单元 + 打印 1 张
     const fullSteps = page2.data.steps.length;
     page2.minimalOnly();
+    assert.strictEqual(page2.data.confirmBox.show, true, '「只留最小必做」应先弹页内确认框');
+    assert.strictEqual(page2.data.confirmBox.confirmText, '只留必做');
+    assert.strictEqual(page2.data.steps.length, fullSteps, '确认前不改动步骤');
+    page2.confirmOk();
+    assert.strictEqual(page2.data.confirmBox.show, false, '确认后弹层关闭');
     assert.ok(page2.data.steps.length < fullSteps, '最小必做后步骤应减少：' + fullSteps + ' → ' + page2.data.steps.length);
     const readSteps = page2.data.steps.filter(function (x) { return x.title.indexOf('大声读') === 0; });
     assert.strictEqual(readSteps.length, 1, '朗读只留第 1 单元');
@@ -282,25 +276,85 @@ step('任务板：分组展示、added 提示、改日期、只清原话、删�
 
     // 只清原话：步骤保留
     page.clearRaw(tap({ id: page.data.teacherTasks[0].id }));
+    assert.strictEqual(page.data.confirmBox.show, true, '清原话应先弹页内确认框');
+    assert.strictEqual(store.load().teacherTasks[0].raw_text.length > 0, true, '确认前不改动原文');
+    page.confirmOk();
+    assert.strictEqual(page.data.confirmBox.show, false);
     const state1 = store.load();
     assert.strictEqual(state1.teacherTasks[0].raw_text, '');
     assert.strictEqual(state1.plans.length, 4);
 
-    // 移除这一步
+    // 移除这一步：先取消一次（应保持不变），再确认
     const stepId = page.data.days[0].steps[0].id;
     const planId = page.data.days[0].steps[0].planId;
     const beforeSteps = state1.plans.reduce(function (a, p) { return a + p.steps.length; }, 0);
     page.removeStep(tap({ id: stepId, plan: planId }));
+    assert.strictEqual(page.data.confirmBox.show, true, '移除步骤应先弹页内确认框');
+    page.confirmCancel();
+    assert.strictEqual(page.data.confirmBox.show, false);
+    assert.strictEqual(store.load().plans.reduce(function (a, p) { return a + p.steps.length; }, 0), beforeSteps, '取消后步骤不变');
+    page.removeStep(tap({ id: stepId, plan: planId }));
+    page.confirmOk();
     const state2 = store.load();
     const afterSteps = state2.plans.reduce(function (a, p) { return a + p.steps.length; }, 0);
     assert.strictEqual(afterSteps, beforeSteps - 1);
 
     // 删除整条老师任务：计划、提醒、记录一起清
     page.deleteTeacherTask(tap({ id: state2.teacherTasks[0].id }));
+    assert.strictEqual(page.data.confirmBox.show, true);
+    page.confirmOk();
     const state3 = store.load();
     assert.strictEqual(state3.plans.length, 0);
     assert.strictEqual(state3.reminders.length, 0);
     assert.strictEqual(state3.teacherTasks.length, 0);
+});
+
+step('计划页：点「删除」→ 弹页内确认框 → 确认后任务消失（修复「按下没反应」）', function () {
+    delete storage.wb_state_v1;
+    delete storage.wb_draft_v1;
+    const page = loadPage('pages/parent/plan/plan.js');
+    page.onShow();
+    page.addCustom(tap({ subject: '数学' }));
+    page.addCustom(tap({ subject: '数学' }));
+    assert.strictEqual(page.data.items.length, 2);
+    assert.strictEqual(page.data.hasItems, true);
+    const targetId = page.data.items[1].id;
+    const keepId = page.data.items[0].id;
+
+    // 点删除：应弹出页内确认框，任务暂时还在
+    page.removeItem(tap({ id: targetId }));
+    assert.strictEqual(page.data.confirmBox.show, true, '点删除应按出页内确认框（之前 wx.showModal 在预览里不出现，像没反应）');
+    assert.strictEqual(page.data.confirmBox.confirmText, '删掉');
+    assert.strictEqual(page.data.confirmBox.tone, 'danger');
+    assert.strictEqual(store.load().plans.length, 2, '确认前不删');
+    assert.strictEqual(page.data.items.length, 2, '确认前列表不变');
+
+    // 点「先留着」：弹层关闭，任务保留
+    page.confirmCancel();
+    assert.strictEqual(page.data.confirmBox.show, false);
+    assert.strictEqual(store.load().plans.length, 2, '取消后不删');
+
+    // 再点删除 → 点「删掉」：任务从存储和当前列表里一起消失
+    page.removeItem(tap({ id: targetId }));
+    assert.strictEqual(page.data.confirmBox.show, true);
+    page.confirmOk();
+    assert.strictEqual(page.data.confirmBox.show, false, '确认后弹层关闭');
+    const st = store.load();
+    assert.strictEqual(st.plans.length, 1, '确认后删掉 1 条');
+    assert.strictEqual(st.plans[0].id, keepId);
+    assert.strictEqual(page.data.items.length, 1, '列表同步刷新');
+    assert.strictEqual(page.data.items[0].id, keepId);
+    assert.ok(calls.toast.indexOf('已删掉这个任务') >= 0, '删除后应有提示');
+
+    // 删到没有任务时回到空态
+    page.removeItem(tap({ id: keepId }));
+    page.confirmOk();
+    assert.strictEqual(page.data.items.length, 0);
+    assert.strictEqual(page.data.hasItems, false);
+
+    // 清掉，避免影响后面的用例
+    delete storage.wb_state_v1;
+    delete storage.wb_draft_v1;
 });
 
 step('内容页：数量展示 + 识字表签字 / 撤回 + 写字表签字', function () {
@@ -315,19 +369,29 @@ step('内容页：数量展示 + 识字表签字 / 撤回 + 写字表签字', fu
     assert.strictEqual(page.data.needCount, 3, '识字表 2 类 + 写字表 1 类待签');
 
     page.signTable(tap({ kind: 'chars' }));
+    assert.strictEqual(page.data.confirmBox.show, true, '签字应先弹页内确认框');
+    assert.strictEqual(page.data.confirmBox.confirmText, '确认签字');
+    assert.strictEqual(store.load().contentSign.chars, false, '确认前不签字');
+    page.confirmOk();
+    assert.strictEqual(page.data.confirmBox.show, false);
     let st = store.load();
     assert.strictEqual(st.contentSign.chars, true);
     assert.ok(st.contentSign.charsAt > 0);
     assert.strictEqual(page.data.cards[0].signed, true);
 
     page.signTable(tap({ kind: 'writeChars' }));
+    page.confirmOk();
     st = store.load();
     assert.strictEqual(st.contentSign.writeChars, true);
 
     page.revokeTable(tap({ kind: 'chars' }));
+    assert.strictEqual(page.data.confirmBox.show, true);
+    assert.strictEqual(page.data.confirmBox.confirmText, '撤回');
+    page.confirmOk();
     st = store.load();
     assert.strictEqual(st.contentSign.chars, false);
     assert.strictEqual(st.contentSign.charsAt, null);
+    assert.strictEqual(page.data.cards[0].signed, false);
 });
 
 step('工具页：改档案、改口令、导出、清空', function () {
@@ -372,17 +436,51 @@ step('工具页：改档案、改口令、导出、清空', function () {
     assert.strictEqual(payload.app, 'xiaobu-planet');
     assert.ok(payload.state && payload.state.pin === '1234');
 
-    // 清空（两步确认）
-    modalConfirm = true;
+    // 清空（两步页内确认）
     page.resetAll();
+    assert.strictEqual(page.data.confirmBox.show, true, '清空应弹第一次确认');
+    assert.strictEqual(page.data.confirmBox.confirmText, '继续');
+    page.confirmOk();
+    assert.strictEqual(page.data.confirmBox.show, true, '清空应弹第二次确认');
+    assert.strictEqual(page.data.confirmBox.confirmText, '清空');
+    assert.ok(storage.wb_state_v1, '二次确认前数据还在');
+    page.confirmOk();
     assert.ok(!storage.wb_state_v1 && !storage.wb_draft_v1);
     assert.strictEqual(calls.nav[calls.nav.length - 1], 'reLaunch /pages/index/index');
 });
 
+step('页内确认框 ui.ask / ok / cancel 基础行为', function () {
+    const ui = require('../utils/ui.js');
+    const page = {
+        data: {},
+        setData: function (patch) {
+            Object.keys(patch).forEach(function (k) { page.data[k] = patch[k]; });
+        },
+    };
+    let okCount = 0;
+    let cancelCount = 0;
+    ui.ask(page, { title: 'T', content: 'C', confirmText: '确定', cancelText: '先不' }, function () { okCount += 1; }, function () { cancelCount += 1; });
+    assert.strictEqual(page.data.confirmBox.show, true);
+    assert.strictEqual(page.data.confirmBox.tone, 'danger');
+    ui.cancel(page);
+    assert.strictEqual(page.data.confirmBox.show, false);
+    assert.strictEqual(okCount, 0);
+    assert.strictEqual(cancelCount, 1);
+    // 取消后再点确认不应再触发之前的回调
+    ui.ok(page);
+    assert.strictEqual(okCount, 0);
+    // 连点两次确认只执行一次回调
+    ui.ask(page, { title: 'T2', content: 'C2', tone: 'primary' }, function () { okCount += 1; });
+    assert.strictEqual(page.data.confirmBox.tone, 'primary');
+    ui.ok(page);
+    ui.ok(page);
+    assert.strictEqual(okCount, 1);
+});
+
 const passed = results.filter(function (r) { return r.ok; }).length;
 console.log('\n' + passed + '/' + results.length + ' 通过');
-if (calls.modalFails.length) {
-    console.log('FAIL  showModal 按钮文案超过 4 个字（真机上弹窗会失败）：' + calls.modalFails.join(' | '));
+if (calls.modal.length) {
+    console.log('FAIL  页面仍在调用 wx.showModal（应改用 ui.ask 页内确认框）：' + calls.modal.join(' | '));
     process.exit(1);
 }
 if (passed !== results.length) process.exit(1);

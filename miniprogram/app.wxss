@@ -596,3 +596,46 @@ button::after {
 .bottom-bar .btn + .btn {
     margin-left: 20rpx;
 }
+
+/* ---------- 页内确认框（各页 wxml 内联弹层 + utils/ui.js，替代 wx.showModal） ---------- */
+.confirm-mask {
+    align-items: center;
+    justify-content: center;
+    padding: 0 56rpx;
+}
+
+.confirm-box {
+    width: 100%;
+    padding: 40rpx 36rpx 32rpx;
+    border-radius: 32rpx;
+    background: #FFFFFF;
+    box-shadow: 0 18rpx 48rpx rgba(18, 38, 32, 0.22);
+}
+
+.confirm-title {
+    display: block;
+    font-size: 36rpx;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #1D2B33;
+}
+
+.confirm-text {
+    display: block;
+    margin-top: 16rpx;
+    font-size: 28rpx;
+    line-height: 1.7;
+    color: #4C636E;
+}
+
+.confirm-actions {
+    display: flex;
+    align-items: center;
+    margin-top: 36rpx;
+}
+
+.btn-danger {
+    background: #C2542F;
+    color: #FFFFFF;
+    box-shadow: 0 8rpx 20rpx rgba(194, 84, 47, 0.22);
+}

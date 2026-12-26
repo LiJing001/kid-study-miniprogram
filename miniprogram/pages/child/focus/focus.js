@@ -2,6 +2,7 @@
 const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
 const fb = require('../../../utils/feedback.js');
+const ui = require('../../../utils/ui.js');
 
 Page({
     data: {
@@ -16,6 +17,7 @@ Page({
         paused: false,
         pauseUsed: false,
         feedback: { heading: '', body: '' },
+        confirmBox: ui.box(),
     },
 
     onLoad() {
@@ -34,18 +36,16 @@ Page({
         if (this.data.mode === 'run' && !this.data.paused && !this.running) {
             if (this.hideAt && Date.now() - this.hideAt >= 60000) {
                 this.hideAt = 0;
-                wx.showModal({
+                ui.ask(this, {
                     title: '回来啦',
                     content: '回来啦，我们继续？',
                     confirmText: '继续',
                     cancelText: '先停一下',
-                    success: (res) => {
-                        if (res.confirm) {
-                            this.startTimer();
-                        } else {
-                            this.setData({ paused: true });
-                        }
-                    },
+                    tone: 'primary',
+                }, () => {
+                    this.startTimer();
+                }, () => {
+                    this.setData({ paused: true });
                 });
             } else {
                 this.startTimer();
@@ -243,4 +243,14 @@ Page({
             wx.reLaunch({ url: '/pages/child/today/today' });
         }
     },
+
+    confirmOk() {
+        ui.ok(this);
+    },
+
+    confirmCancel() {
+        ui.cancel(this);
+    },
+
+    noop() {},
 });

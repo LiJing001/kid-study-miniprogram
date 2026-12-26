@@ -2,6 +2,7 @@
 const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
 const feedback = require('../../../utils/feedback.js');
+const ui = require('../../../utils/ui.js');
 
 function cleanDigits(v) {
     return String(v || '').replace(/[^0-9]/g, '').slice(0, 4);
@@ -33,6 +34,7 @@ Page({
 
         storageSummary: [],
         versionLabel: 'v0.1 本地存储版（M1 首版）',
+        confirmBox: ui.box(),
     },
 
     onShow() {
@@ -198,26 +200,34 @@ Page({
     },
 
     resetAll() {
-        wx.showModal({
+        ui.ask(this, {
             title: '清空全部数据？',
             content: '计划、星星、写作业记录、冷静角记录、老师原话和口令都会删掉，且找不回来。建议先「导出数据」留一份。',
             confirmText: '继续',
             cancelText: '先不清',
-            success: (res) => {
-                if (!res.confirm) return;
-                wx.showModal({
-                    title: '再确认一次',
-                    content: '真的要清空吗？清空后会回到第一次打开的样子，需要重新设口令。',
-                    confirmText: '清空',
-                    cancelText: '算了',
-                    success: (res2) => {
-                        if (!res2.confirm) return;
-                        this.doReset();
-                    },
-                });
-            },
+            tone: 'danger',
+        }, () => {
+            ui.ask(this, {
+                title: '再确认一次',
+                content: '真的要清空吗？清空后会回到第一次打开的样子，需要重新设口令。',
+                confirmText: '清空',
+                cancelText: '算了',
+                tone: 'danger',
+            }, () => {
+                this.doReset();
+            });
         });
     },
+
+    confirmOk() {
+        ui.ok(this);
+    },
+
+    confirmCancel() {
+        ui.cancel(this);
+    },
+
+    noop() {},
 
     doReset() {
         try {
@@ -246,6 +256,4 @@ Page({
     goTools() {
         wx.reLaunch({ url: '/pages/parent/tools/tools' });
     },
-
-    noop() {},
 });

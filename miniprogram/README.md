@@ -43,6 +43,7 @@ miniprogram/
   utils/feedback.js      孩子端反馈文案、12 类手动模板、8 场景家长话术
   utils/parser.js        本地规则解析：一条老师消息 → 三类分拣 items（study / parent_prep / event）
   utils/planner.js       规则拆步 + 排期 + 容量 + 出确认数据 + 模板 + commitDraft
+  utils/ui.js            页内确认框控制（ask / ok / cancel / close），替代 wx.showModal
   pages/…                14 个页面
   scripts/               自检与测试（packOptions 已忽略，不随小程序上传）
 ```
@@ -69,6 +70,7 @@ python3 content/scripts/build_dict_audio.py
 - **星星**：只增不减；每累计约 10 分钟得 1 星、整个任务至少 1 星；兑换需家长在总览确认后才扣星并记流水；未打卡不扣星。
 - **未打卡顺延**：启动与各页 `onShow` 时把 `pending` 且日期早于今天的步骤挪到今天并记 `carried_from`；`done` 不动。
 - **老师原话**：只存本机，最多保留 7 天（`cleanupTeacherTasks`），可在任务板「清掉原话」或「删除整条」。
+- **确认弹层（2026-12-26 晚，ADR-021）**：删除 / 移除 / 清原话 / 签字撤回 / 只留最小必做 / 清空数据 / 专注页「回来啦」等确认，**全部改用页内 WXML 弹层**（`utils/ui.js` 的 `ui.ask` + 各页 wxml 末尾内联的 `.confirm-mask` 弹层，样式在 `app.wxss` 的 `.confirm-*`），不再调用 `wx.showModal`。原因：系统弹窗在部分预览环境里不出现或回调不触发（表现就是点了「删除」没反应），且有 4 字按钮文案限制。弹层点「确认」直接执行回调（`ui.ok` 先关层再执行，连点只生效一次），点「取消 / 遮罩」只关层（专注页额外把计时暂停）。
 - **字表签字**：识字表 / 写字表默认 `needs_parent`，签字前孩子端只显示范围描述，家长端始终可看；在小程序「内容」页点「签字确认」写 `state.contentSign.chars / writeChars = true` 与时间戳后自动放行，可撤回。**也可继续用聊天回复「识字表签字 / 写字表签字」走内容台账**（两条路径尚未互相同步）。
 - **禁用词**：`错 笨 慢 棒 聪明 好厉害 快点 抓紧 磨蹭 又 总是 每次 别人家 倒数 罚 不许 没收 加油 要努力 真棒 厉害`；孩子端页面文案与生成的步骤 / 反馈由脚本与测试双重扫描，命中为 0。
 
@@ -76,9 +78,9 @@ python3 content/scripts/build_dict_audio.py
 
 | 命令 | 结果 |
 |---|---|
-| `node miniprogram/scripts/check-project.js` | **ALL PASS**：14 页四件套齐全；20 个 JSON 可解析；15 个 WXSS 引用有效；151 处事件绑定都有对应方法；640 个静态 class 都有定义；WXML 无 `?.` `??` `=>` 函数调用、无白名单外标签、`wx:for` 都有 `wx:key`；`confirmText / cancelText` 全部 ≤ 4 字；孩子端禁用词命中 0 |
+| `node miniprogram/scripts/check-project.js` | **ALL PASS**：14 页四件套齐全；20 个 JSON 可解析；15 个 WXSS 引用有效；181 处事件绑定都有对应方法；680 个静态 class 都有定义；WXML 无 `?.` `??` `=>` 函数调用、无白名单外标签、`wx:for` 都有 `wx:key`；**页面禁止 `wx.showModal`，用了 `ui.ask` 的页面必须接好弹层（弹层 class、`confirmBox`、`confirmOk` / `confirmCancel` / `noop`）**；孩子端禁用词命中 0 |
 | `node miniprogram/scripts/test-planner.js` | **22/22 通过**：底数、预处理打码、三类分拣、raw_quote 定位、查表 128/65/77、16:20 与 21:00 排期、听写（至少 1 词即可）、换词、打印张数、可选准备、改期、commit、低置信 1 问 + 12 模板、模板占额度、示例 A、禁用词、顺延、改动保留、最小必做、词表不限数量（抄写 20 词 5 组 / 听写 20 词 4 组 / 1 词 1 步 / 清空才不出步）、**听写播报（带词表 `program_read` + 341 词离线音频文件齐全）** |
-| `node miniprogram/scripts/smoke-pages.js` | **8/8 通过**（Node 模拟 `wx`，并模拟 `showModal` 按钮文案 ≤ 4 字限制）：确认页构建视图 / 切听写（4 词 1 步、清空才消失并提示）/ 换词 + 全选超 12 词 + 全不选 / 改期+移除+最小必做（弹窗文案 ≤ 4 字）/ 加入计划写入 / 任务板分组+改日期+清原话+删整条（弹窗文案 ≤ 4 字）/ 内容签字与撤回 / 工具改档案+改口令+导出+清空 |
+| `node miniprogram/scripts/smoke-pages.js` | **10/10 通过**（Node 模拟 `wx`；`showModal` 只记录不回调，结束时断言页面调用 0 次）：确认页构建视图 / 切听写（4 词 1 步、清空才消失并提示）/ 换词 + 全选超 12 词 + 全不选 / 改期+移除+最小必做（走页内确认框：确认前不改、确认后生效）/ 加入计划写入 / 任务板分组+改日期+清原话+删整条（取消不改、确认才删）/ **计划页删除任务（弹层 → 取消保留 → 确认后从存储与列表消失 → 删空回空态）** / 内容签字与撤回 / 工具改档案+改口令+导出+清空（两次确认）/ `ui.ask / ok / cancel` 基础行为（取消后再确认不触发、连点只执行一次） |
 | `node miniprogram/scripts/test-dictation.js` | **8/8 通过**（Node 模拟 `wx.createInnerAudioContext`）：听写进入写作业模式不显示家长读词卡 / 读第一遍 → 10 秒 → 提示音 + 第二遍 → 8 秒 → 下一词 / 5 词读完进「全部读完啦」+ 结尾提示音（收尾提示音失败不退回）/ 「重播这个词」按轮次重计时 / 离开暂停 + 继续 / 休息自动暂停、回来接着播 / 音频出错或环境不支持退回家长读词卡并显示词表 / 非听写步骤不显示播报卡且切换步骤清音频 |
 | `node --check` 全部 `.js` | 通过 |
 | 音频文件可解码检查 | 343 个 `.m4a` 全部 `afinfo` 通过、`afconvert` 解码回 PCM 通过 |

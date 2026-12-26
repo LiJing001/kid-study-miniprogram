@@ -2,6 +2,7 @@
 const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
 const planner = require('../../../utils/planner.js');
+const ui = require('../../../utils/ui.js');
 
 const SUBJECT_CLASS = { 语文: 'tag-green', 数学: 'tag-blue', 英语: 'tag-amber', 其他: 'tag-gray' };
 
@@ -18,6 +19,7 @@ Page({
         hasReminders: false,
         teacherTaskCount: 0,
         hasDraft: false,
+        confirmBox: ui.box(),
         templates: [
             { key: 'final', title: '期末复习版', desc: '语文 15′ + 数学 15′ + 英语 30′ ≈ 60 分钟' },
             { key: 'english', title: '英语加强版', desc: '英语 30′ + 英语跟读 10′ + 语文 15′ ≈ 55 分钟' },
@@ -132,17 +134,15 @@ Page({
             return a + (p.steps || []).reduce(function (b, s) { return b + (s.est_min || 0); }, 0);
         }, 0);
         if (existing + addMin > limit) {
-            wx.showModal({
+            ui.ask(this, {
                 title: '今天会排得有点满',
                 content: '加上「' + label + '」后，今天约 ' + (existing + addMin) + ' 分钟，超过今天上限 ' + limit + ' 分钟。仍然要加吗？',
                 confirmText: '仍然添加',
                 cancelText: '先不加',
-                success: (res) => {
-                    if (res.confirm) {
-                        this.appendPlan(newItems);
-                        wx.showToast({ title: '已加入今天', icon: 'none' });
-                    }
-                },
+                tone: 'primary',
+            }, () => {
+                this.appendPlan(newItems);
+                wx.showToast({ title: '已加入今天', icon: 'none' });
             });
             return;
         }
@@ -165,20 +165,31 @@ Page({
 
     removeItem(e) {
         const id = e.currentTarget.dataset.id;
-        wx.showModal({
+        if (!id) return;
+        ui.ask(this, {
             title: '删掉这个任务？',
-            content: '删掉后它不会出现在孩子的今日任务里。已经得到的星星不会扣。',
+            content: '删掉后它不会出现在孩子的今日任务里，已经得到的星星不会扣。',
             confirmText: '删掉',
             cancelText: '先留着',
-            success: (res) => {
-                if (!res.confirm) return;
-                const state = store.load();
-                state.plans = (state.plans || []).filter(function (p) { return p.id !== id; });
-                store.save(state);
-                this.reload();
-            },
+            tone: 'danger',
+        }, () => {
+            const state = store.load();
+            state.plans = (state.plans || []).filter(function (p) { return p.id !== id; });
+            store.save(state);
+            this.reload();
+            wx.showToast({ title: '已删掉这个任务', icon: 'none' });
         });
     },
+
+    confirmOk() {
+        ui.ok(this);
+    },
+
+    confirmCancel() {
+        ui.cancel(this);
+    },
+
+    noop() {},
 
     goInput() {
         wx.navigateTo({ url: '/pages/parent/input/input' });

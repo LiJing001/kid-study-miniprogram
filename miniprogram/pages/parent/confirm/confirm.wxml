@@ -292,3 +292,15 @@
         <button class="btn btn-primary btn-block" bindtap="closeWordPanel">选好了</button>
     </view>
 </view>
+
+<!-- 页内确认框（替代 wx.showModal）：点确认直接执行，不依赖系统弹窗 -->
+<view class="mask confirm-mask" wx:if="{{confirmBox.show}}" bindtap="confirmCancel" catchtouchmove="noop">
+    <view class="confirm-box" catchtap="noop">
+        <text class="confirm-title">{{confirmBox.title}}</text>
+        <text class="confirm-text">{{confirmBox.content}}</text>
+        <view class="confirm-actions">
+            <button class="btn btn-ghost btn-sm grow" bindtap="confirmCancel">{{confirmBox.cancelText}}</button>
+            <button class="btn btn-sm grow ml16 {{confirmBox.tone === 'primary' ? 'btn-primary' : 'btn-danger'}}" bindtap="confirmOk">{{confirmBox.confirmText}}</button>
+        </view>
+    </view>
+</view>

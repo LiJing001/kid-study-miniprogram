@@ -1,6 +1,6 @@
 // 小程序工程静态自检（不依赖微信开发者工具）
 // 用法：node miniprogram/scripts/check-project.js
-// 检查：页面四件套、JSON 严格性、WXML 表达式/标签/事件/class、WXSS 引用、孩子端禁用词
+// 检查：页面四件套、JSON 严格性、WXML 表达式/标签/事件/class、WXSS 引用、孩子端禁用词、页内确认框接线
 const fs = require('fs');
 const path = require('path');
 const { findBanned } = require('../utils/text.js');
@@ -190,19 +190,30 @@ walk(childDir, []).forEach(function (f) {
     });
 });
 
-// ---------- 5b. showModal 按钮文案长度 ----------
-// 微信限制 confirmText / cancelText 最多 4 个汉字；超过 4 个字 showModal 会直接失败，用户会觉得按钮没反应
+// ---------- 5b. 确认类弹层：禁止 wx.showModal，统一用页内确认框 ----------
+// 背景：wx.showModal 依赖运行环境（按钮文案还有 4 字上限）；在部分预览环境里弹窗不出现或回调不触发，
+// 表现就是「点了删除按钮没反应」。统一改成页面内 WXML 弹层（内联在各页 wxml + utils/ui.js 控制显隐）。
+// 确认框需要的样式（按钮两种色调是三元表达式，class 扫描扫不到，这里单独校验）
+['btn-primary', 'btn-danger', 'confirm-mask', 'confirm-box', 'confirm-title', 'confirm-text', 'confirm-actions'].forEach(function (tok) {
+    if (!hasClass(appWxss, tok)) err('确认框样式未在 app.wxss 定义：.' + tok);
+});
+
 walk(path.join(ROOT, 'pages'), []).forEach(function (f) {
     if (!f.endsWith('.js')) return;
     const rel = path.relative(ROOT, f);
-    const js = stripJsComments(read(f));
-    const re = /\b(confirmText|cancelText)\s*:\s*(['"])([^'"]*)\2/g;
-    let m;
-    while ((m = re.exec(js))) {
-        const text = m[3].trim();
-        const len = Array.from(text).length;
-        if (len > 4) err('showModal 按钮文案超过 4 个字（弹窗会失败）：' + rel + ' → ' + m[1] + " '" + text + "'（" + len + ' 字）');
-    }
+    const rawJs = read(f);
+    const js = stripJsComments(rawJs);
+    if (/\bwx\s*\.\s*showModal\b/.test(js)) err('页面仍在使用 wx.showModal（请改用 ui.ask 页内确认框）：' + rel);
+    if (!/\bui\s*\.\s*ask\s*\(/.test(js)) return;
+    const base = f.replace(/\.js$/, '');
+    const wxml = fs.existsSync(base + '.wxml') ? read(base + '.wxml') : '';
+    if (!/utils\/ui\.js/.test(rawJs)) err('用了 ui.ask 但没引入 utils/ui.js：' + rel);
+    if (!/confirmBox\s*:/.test(js)) err('用了 ui.ask 但 data 里缺 confirmBox：' + rel);
+    if (wxml.indexOf('class="mask confirm-mask"') < 0) err('用了 ui.ask 但 wxml 里没有页内确认框弹层：' + rel);
+    if (wxml.indexOf('wx:if="{{confirmBox.show}}"') < 0) err('页内确认框弹层缺 wx:if="{{confirmBox.show}}"：' + rel);
+    ['confirmOk', 'confirmCancel', 'noop'].forEach(function (name) {
+        if (!defsHandlers(js, name)) err('用了 ui.ask 但缺少方法 ' + name + '()：' + rel);
+    });
 });
 
 // ---------- 6. 汇总 ----------

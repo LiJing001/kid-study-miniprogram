@@ -187,3 +187,14 @@
   6. **验证**：新增 `miniprogram/scripts/test-dictation.js`（8/8，Node 模拟 `wx.createInnerAudioContext` 走完播报/重播/暂停/休息/失败降级/步骤切换）；`test-planner.js` 增补第 22 条（`program_read`、无词表仍 `parent_read`、341 词音频文件齐全）；`check-project.js` ALL PASS；343 个 `.m4a` 全部 `afinfo` 与 `afconvert` 解码回 PCM 通过。
 - 影响：`miniprogram/audio/dict/`（新增）、`miniprogram/data/dict-audio.js`（新增）、`content/scripts/build_dict_audio.py`（新增）、`utils/planner.js`、`utils/feedback.js`、`pages/child/homework/*`、`pages/child/today/today.js`、`pages/parent/{confirm,board,overview}`、三个测试脚本与文档。主包体积由约 0.6 MB 增至约 1.3 MB（不含 node_modules）。
 - 未覆盖 / 风险：语音为离线合成、非真人录音、也非在线自然语音；**多音字未逐词人工核对**，个别词可能读错（需家长给孩子试听后反馈，或后续换真人录音 / 在线 TTS）；本机未装微信开发者工具，`InnerAudioContext` 真机出声、静音键、切后台行为未实测；音频文件体积接近主包上限，后续再加音频（如英语示范）需改分包或压缩。
+
+## ADR-021 确认类弹层改用页面内实现（不再使用 wx.showModal）
+- 日期：2026-12-26 晚｜状态：**已执行**
+- 触发：家长在应用卡预览里试用「计划」页，反馈「删除按钮不管用」（截图：数学口算 15 分钟卡片右上角「删除」）。ADR-019 只把过长的按钮文案改短，但计划页当时用的是合规的 `删掉 / 先留着`，仍然没反应 → 说明问题不只在文案长度，而是 `wx.showModal` 本身在该预览环境里不出现 / 回调不触发。
+- 决策：
+  1. **全部确认类交互改用页内 WXML 弹层**：新增 `miniprogram/utils/ui.js`（`box / ask / ok / cancel / close`），`ui.ask(page, { title, content, confirmText, cancelText, tone }, onOk, onCancel)` 把 `confirmBox` 写进页面 data 并记住回调；`ui.ok` 先清回调再关层再执行（连点只生效一次，回调内可再 `ask` 做二次确认）；`ui.cancel` 只关层（有 `onCancel` 才执行，用于专注页「回来啦 → 先停一下」要暂停）。各页 wxml 末尾内联同一段弹层（`.mask.confirm-mask` + `.confirm-box` + 取消/确认两个按钮，确认按钮按 `tone` 取 `btn-primary`（非破坏性）/ `btn-danger`（红色，破坏性）），样式在 `app.wxss` 的 `.confirm-*`；不使用 `<template>` / `<import>`，避免预览环境差异。
+  2. **替换全部 11 处 `wx.showModal`**：`pages/parent/plan`（删除任务、超上限确认）、`pages/parent/board`（移除这一步、删除整条、只清原话）、`pages/parent/confirm`（只留最小必做）、`pages/parent/content`（签字、撤回）、`pages/parent/tools`（清空数据两次确认）、`pages/child/focus`（回来啦）。每页补 `confirmOk / confirmCancel / noop` 三个方法；删除/移除/清原话成功后加 `wx.showToast`（计划页「已删掉这个任务」），列表同步刷新。
+  3. **防回归**：`scripts/check-project.js` 删除「showModal 文案 ≤ 4 字」规则，改为——页面 JS 一律禁止出现 `wx.showModal`；凡用了 `ui.ask` 的页面必须引入 `utils/ui.js`、data 有 `confirmBox`、wxml 有 `class="mask confirm-mask"` 且 `wx:if="{{confirmBox.show}}"`、js 有 `confirmOk / confirmCancel / noop` 三个方法、确认框 7 个样式 class 在 `app.wxss` 有定义。`scripts/smoke-pages.js` 的 `showModal` 改为只记录不回调并断言「页面调用 0 次」；所有确认类用例改成「动作 → 断言 `confirmBox.show` → `confirmCancel()` 不改 / `confirmOk()` 才生效」；新增第 7 条「计划页删除任务」与第 10 条 `ui.ask / ok / cancel` 基础行为。
+- 影响：新增 `miniprogram/utils/ui.js`；`app.wxss` 新增 `.confirm-mask / .confirm-box / .confirm-title / .confirm-text / .confirm-actions / .btn-danger`；6 个页面的 js/wxml（plan、board、confirm、content、tools、focus）；`scripts/check-project.js`、`scripts/smoke-pages.js`；`README.md`、`miniprogram/README.md`。
+- 验证：`check-project.js` **ALL PASS**（181 处事件 / 680 个 class / 无 `wx.showModal`）；负向验证——删掉 `plan.js` 的 `confirmOk` 或写回 `wx.showModal` 时，自检均报错退出 1；`smoke-pages.js` **10/10**；`test-planner.js` 22/22；`test-dictation.js` 8/8；`validate_content.py` ALL PASS。
+- 未覆盖：本机无微信开发者工具，页内弹层的真机/预览实际点击（层级、遮罩、按钮热区、误触遮罩）未实测，仅 Node 模拟层面走通；`wx.showToast` 在预览环境是否展示未验证（删除反馈主要靠列表即时刷新）。

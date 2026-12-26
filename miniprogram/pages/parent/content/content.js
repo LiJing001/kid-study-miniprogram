@@ -3,6 +3,7 @@ const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
 const zlib = require('../../../utils/zlibrary.js');
 const catalog = require('../../../data/catalog.js');
+const ui = require('../../../utils/ui.js');
 
 const LEDGER_PREVIEW = 10;
 
@@ -27,6 +28,7 @@ Page({
         ledgerRows: [],
         hasLedger: false,
         needCount: 0,
+        confirmBox: ui.box(),
     },
 
     onShow() {
@@ -147,47 +149,55 @@ Page({
         const kind = e.currentTarget.dataset.kind;
         if (!kind) return;
         const label = kind === 'chars' ? '识字表（482 字）' : '写字表（250 字）';
-        wx.showModal({
+        ui.ask(this, {
             title: '签字确认',
             content: '确认' + label + '已经家长审核通过？签字后孩子端查表时可以看到具体字词，并在本机记下签字时间。',
             confirmText: '确认签字',
             cancelText: '再看看',
-            success: (res) => {
-                if (!res.confirm) return;
-                const state = store.load();
-                if (!state.contentSign) state.contentSign = { chars: false, writeChars: false, charsAt: null, writeCharsAt: null };
-                const ts = Date.now();
-                state.contentSign[kind] = true;
-                if (kind === 'chars') state.contentSign.charsAt = ts;
-                else state.contentSign.writeCharsAt = ts;
-                store.save(state);
-                this.reload();
-                wx.showToast({ title: '已签字', icon: 'none' });
-            },
+            tone: 'primary',
+        }, () => {
+            const state = store.load();
+            if (!state.contentSign) state.contentSign = { chars: false, writeChars: false, charsAt: null, writeCharsAt: null };
+            const ts = Date.now();
+            state.contentSign[kind] = true;
+            if (kind === 'chars') state.contentSign.charsAt = ts;
+            else state.contentSign.writeCharsAt = ts;
+            store.save(state);
+            this.reload();
+            wx.showToast({ title: '已签字', icon: 'none' });
         });
     },
 
     revokeTable(e) {
         const kind = e.currentTarget.dataset.kind;
         if (!kind) return;
-        wx.showModal({
+        ui.ask(this, {
             title: '撤回签字？',
             content: '撤回后，孩子端查表只显示范围、不显示具体字。可以随时再签字。',
             confirmText: '撤回',
             cancelText: '不撤回',
-            success: (res) => {
-                if (!res.confirm) return;
-                const state = store.load();
-                if (!state.contentSign) state.contentSign = { chars: false, writeChars: false, charsAt: null, writeCharsAt: null };
-                state.contentSign[kind] = false;
-                if (kind === 'chars') state.contentSign.charsAt = null;
-                else state.contentSign.writeCharsAt = null;
-                store.save(state);
-                this.reload();
-                wx.showToast({ title: '已撤回签字', icon: 'none' });
-            },
+            tone: 'danger',
+        }, () => {
+            const state = store.load();
+            if (!state.contentSign) state.contentSign = { chars: false, writeChars: false, charsAt: null, writeCharsAt: null };
+            state.contentSign[kind] = false;
+            if (kind === 'chars') state.contentSign.charsAt = null;
+            else state.contentSign.writeCharsAt = null;
+            store.save(state);
+            this.reload();
+            wx.showToast({ title: '已撤回签字', icon: 'none' });
         });
     },
+
+    confirmOk() {
+        ui.ok(this);
+    },
+
+    confirmCancel() {
+        ui.cancel(this);
+    },
+
+    noop() {},
 
     goOverview() {
         wx.reLaunch({ url: '/pages/parent/overview/overview' });

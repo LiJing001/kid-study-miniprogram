@@ -1,6 +1,7 @@
 // 家长端 · 本周任务板（接下来 7 天：按日期看步骤、改日期、删步骤、删老师任务并清原文）
 const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
+const ui = require('../../../utils/ui.js');
 
 const SUBJECT_CLASS = { 语文: 'tag-green', 数学: 'tag-blue', 英语: 'tag-amber', 其他: 'tag-gray' };
 const VERIFY_LABEL = { program_read: '程序播报', parent_read: '家长读词', parent_confirm: '家长看过', parent_sign: '家长签字' };
@@ -19,6 +20,7 @@ Page({
         teacherTasks: [],
         hasTeacherTasks: false,
         hasDraft: false,
+        confirmBox: ui.box(),
     },
 
     onLoad(options) {
@@ -178,27 +180,27 @@ Page({
         const stepId = e.currentTarget.dataset.id;
         const planId = e.currentTarget.dataset.plan;
         if (!stepId) return;
-        wx.showModal({
+        ui.ask(this, {
             title: '这一步先不做了？',
             content: '只从任务板移除这一步，以后还想做可以重新录入。已经得到的星星不会扣。',
             confirmText: '移除',
             cancelText: '先留着',
-            success: (res) => {
-                if (!res.confirm) return;
-                const state = store.load();
-                const plans = [];
-                (state.plans || []).forEach(function (p) {
-                    if (p.id === planId) {
-                        p.steps = (p.steps || []).filter(function (s) { return s.id !== stepId; });
-                        p.steps.forEach(function (s, i) { s.seq = i + 1; });
-                        if (!p.steps.length) return;
-                    }
-                    plans.push(p);
-                });
-                state.plans = plans;
-                store.save(state);
-                this.reload();
-            },
+            tone: 'danger',
+        }, () => {
+            const state = store.load();
+            const plans = [];
+            (state.plans || []).forEach(function (p) {
+                if (p.id === planId) {
+                    p.steps = (p.steps || []).filter(function (s) { return s.id !== stepId; });
+                    p.steps.forEach(function (s, i) { s.seq = i + 1; });
+                    if (!p.steps.length) return;
+                }
+                plans.push(p);
+            });
+            state.plans = plans;
+            store.save(state);
+            this.reload();
+            wx.showToast({ title: '已移除这一步', icon: 'none' });
         });
     },
 
@@ -211,21 +213,20 @@ Page({
         (state0.plans || []).forEach(function (p) {
             if (p.teacher_task_id === id) relatedSteps += (p.steps || []).length;
         });
-        wx.showModal({
+        ui.ask(this, {
             title: '删掉这条老师任务？',
             content: '会移除它排出的 ' + relatedSteps + ' 步和对应日程提醒，并清掉本机保存的老师原话。已得到的星星不会扣。',
             confirmText: '删除',
             cancelText: '先留着',
-            success: (res) => {
-                if (!res.confirm) return;
-                const state = store.load();
-                state.plans = (state.plans || []).filter(function (p) { return p.teacher_task_id !== id; });
-                state.reminders = (state.reminders || []).filter(function (r) { return r.task_id !== id; });
-                state.teacherTasks = (state.teacherTasks || []).filter(function (t) { return t.id !== id; });
-                store.save(state);
-                wx.showToast({ title: '已删除，原文已清', icon: 'none' });
-                this.reload();
-            },
+            tone: 'danger',
+        }, () => {
+            const state = store.load();
+            state.plans = (state.plans || []).filter(function (p) { return p.teacher_task_id !== id; });
+            state.reminders = (state.reminders || []).filter(function (r) { return r.task_id !== id; });
+            state.teacherTasks = (state.teacherTasks || []).filter(function (t) { return t.id !== id; });
+            store.save(state);
+            wx.showToast({ title: '已删除，原文已清', icon: 'none' });
+            this.reload();
         });
     },
 
@@ -233,26 +234,35 @@ Page({
     clearRaw(e) {
         const id = e.currentTarget.dataset.id;
         if (!id) return;
-        wx.showModal({
+        ui.ask(this, {
             title: '清掉老师原话？',
             content: '已经排好的步骤和日程提醒都会保留，只删除本机保存的老师聊天原文。',
             confirmText: '清原文',
             cancelText: '先留着',
-            success: (res) => {
-                if (!res.confirm) return;
-                const state = store.load();
-                (state.teacherTasks || []).forEach(function (t) {
-                    if (t.id !== id) return;
-                    t.raw_text = '';
-                    t.items = [];
-                    t.raw_cleared_at = new Date().toISOString();
-                });
-                store.save(state);
-                wx.showToast({ title: '老师原话已清除', icon: 'none' });
-                this.reload();
-            },
+            tone: 'danger',
+        }, () => {
+            const state = store.load();
+            (state.teacherTasks || []).forEach(function (t) {
+                if (t.id !== id) return;
+                t.raw_text = '';
+                t.items = [];
+                t.raw_cleared_at = new Date().toISOString();
+            });
+            store.save(state);
+            wx.showToast({ title: '老师原话已清除', icon: 'none' });
+            this.reload();
         });
     },
+
+    confirmOk() {
+        ui.ok(this);
+    },
+
+    confirmCancel() {
+        ui.cancel(this);
+    },
+
+    noop() {},
 
     goInput() {
         wx.navigateTo({ url: '/pages/parent/input/input' });

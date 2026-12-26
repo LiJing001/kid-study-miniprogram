@@ -3,6 +3,7 @@ const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
 const planner = require('../../../utils/planner.js');
 const zlib = require('../../../utils/zlibrary.js');
+const ui = require('../../../utils/ui.js');
 
 const SUBJECT_CLASS = { 语文: 'tag-green', 数学: 'tag-blue', 英语: 'tag-amber', 其他: 'tag-gray' };
 const KIND_LABEL = { study: '学习项', parent_prep: '家长准备项', event: '日程提醒' };
@@ -45,6 +46,7 @@ Page({
         reminders: [],
         hasReminders: false,
         wordPanel: emptyPanel(),
+        confirmBox: ui.box(),
     },
 
     onLoad() {
@@ -507,33 +509,40 @@ Page({
 
     minimalOnly() {
         if (!this.draft.steps || !this.draft.steps.length) return;
-        wx.showModal({
+        ui.ask(this, {
             title: '只留最小必做',
             content: '每个单元只留 1 组抄写（4 个词）或 5 个听写词；朗读只读第 1 单元；打印练习 1 张。其余这一次先不做，想全做可以再录一次。',
             confirmText: '只留必做',
             cancelText: '先不改',
-            success: (res) => {
-                if (!res.confirm) return;
-                const d = this.draft;
-                d.minimal = true;
-                d.practiceSheets = 1;
-                const review = this.findReview();
-                if (review) {
-                    const units = (review.scope && review.scope.units) || [];
-                    if (d.choice === '听写') {
-                        const cur = d.dictWordsByUid[review.uid] || [];
-                        d.dictWordsByUid[review.uid] = cur.slice(0, 5);
-                    } else {
-                        units.forEach((u) => {
-                            const arr = d.copyWords[u] || [];
-                            d.copyWords[u] = arr.slice(0, 4);
-                        });
-                    }
+            tone: 'primary',
+        }, () => {
+            const d = this.draft;
+            d.minimal = true;
+            d.practiceSheets = 1;
+            const review = this.findReview();
+            if (review) {
+                const units = (review.scope && review.scope.units) || [];
+                if (d.choice === '听写') {
+                    const cur = d.dictWordsByUid[review.uid] || [];
+                    d.dictWordsByUid[review.uid] = cur.slice(0, 5);
+                } else {
+                    units.forEach((u) => {
+                        const arr = d.copyWords[u] || [];
+                        d.copyWords[u] = arr.slice(0, 4);
+                    });
                 }
-                this.saveAndRefresh();
-                wx.showToast({ title: '已改成最小必做', icon: 'none' });
-            },
+            }
+            this.saveAndRefresh();
+            wx.showToast({ title: '已改成最小必做', icon: 'none' });
         });
+    },
+
+    confirmOk() {
+        ui.ok(this);
+    },
+
+    confirmCancel() {
+        ui.cancel(this);
     },
 
     commit() {
