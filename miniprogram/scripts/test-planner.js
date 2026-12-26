@@ -508,14 +508,14 @@ check('听写播报：有词表的听写步骤 verify_mode=program_read + 引导
         zlib.wordsInUnits([u]).forEach(function (w) { all.push(w.word); });
     });
     const uniq = all.filter(function (w, i) { return all.indexOf(w) === i; });
-    assert.strictEqual(uniq.length, 341);
+    assert.strictEqual(uniq.length, 340);
     uniq.forEach(function (w) {
         const src = dictAudio.srcFor(w);
         assert.ok(src, '缺音频索引：' + w);
         assert.ok(fs.existsSync(path.join(__dirname, '..', src)), '缺音频文件：' + w + ' → ' + src);
     });
     assert.ok(dictAudio.promptSrc('again') && dictAudio.promptSrc('end'));
-    assert.strictEqual(fs.readdirSync(path.join(__dirname, '..', 'audio', 'dict')).filter(function (f) { return /\.mp3$/.test(f); }).length, 343);
+    assert.strictEqual(fs.readdirSync(path.join(__dirname, '..', 'audio', 'dict')).filter(function (f) { return /\.mp3$/.test(f); }).length, 342);
 });
 
 const failed = checks.filter(function (c) { return !c.ok; });

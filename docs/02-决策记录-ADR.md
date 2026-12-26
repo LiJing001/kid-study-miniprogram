@@ -261,3 +261,16 @@
 - 影响：`miniprogram/utils/voice.js`、`miniprogram/pages/child/homework/homework.{js,wxml,wxss}`、`miniprogram/pages/child/today/today.{js,wxml}`、`content/scripts/build_voice_audio.py`、`miniprogram/audio/voice/{dict_start,dict_done}.mp3`、`miniprogram/data/voice-audio.js`、`miniprogram/scripts/{test-dictation,test-voice}.js`、`README.md`、`miniprogram/README.md`。
 - 验证：`check-project.js` ALL PASS（190 事件 / 697 class）；`test-dictation.js` **14/14**；`test-voice.js` **19/19**；`test-planner.js` 22/22；`smoke-pages.js` 10/10；`validate_content.py` ALL PASS；两条新语音可解码非静音（2.83s / 3.60s < 7s 看门狗）；主包 2,082,109 B（1.986 MiB，余量约 15 KB）。
 - 未覆盖 / 风险：本机无微信开发者工具与真机，回听页布局、按钮同排后的实际观感与间距、开始鼓励说完到读词的停顿体感、暂停后各卡片状态均未真机实测；主包余量仅约 15 KB，后续再加音频需先腾空间；回听自动连播使用 600ms 间隔，仅 Node 模拟验证。
+
+## ADR-026 词语表第3课手写词「年轮」更正为「年轻」
+- 日期：2026-12-26 晚｜状态：**已执行**
+- 触发：家长指令「词语表第3课：年轮改为年轻」（第3课《植物妈妈有办法》手写补充词转录更正）。
+- 决策：
+  1. 单一数据源 `content/语文/词语表-统编二上-2025.json` 第3课 `handwritten` 的「年轮」→「年轻」（仍 `verify=false`），该课加 `note` 留痕更正；`meta.sign.sign_note / correction` 追加本次更正。手写 109 条、总 345 条（印刷 236 + 手写 109）不变。
+  2. 重跑 `rebuild_ledger.py` 重建 `content/审核台账.csv`（52 条台账/1165 总条数不变，第3课手写行备注自动带出更正）；`validate_content.py` 手写词抽查「年轮」→「年轻」；`内容进度与核对清单-v0.6.md` 第3课行标注更正。
+  3. 重建派生数据：`build_mp_data.py` → `data/zh-tables.js`。「年轻」原已是第17课印刷词，去重后唯一词 341 → **340**、听写音频 343 → **342**（807.0KB）。
+  4. 索引按首次出现顺序编号，第3课位置变化使其后词序号整体前移 → `build_dict_audio.py --force` 整批重生成（340 词 + 2 提示音，移除多余 1 个文件）；`dict-audio.js`：年轻 → `/audio/dict/0042.mp3`，年轮无索引。
+  5. 测试：`test-planner.js` 音频计数断言 341→340、343→342。
+- 验证：`check-project.js` ALL PASS（190 事件 / 697 class）；`test-planner.js` 22/22；`smoke-pages.js` 10/10；`test-dictation.js` 14/14；`test-voice.js` 19/19；`validate_content.py` ALL PASS；375 个 MP3（342 听写 + 33 鼓励）全部可解码且非静音（peak 最小 9620）；主包 2,079,641 B（1.983 MiB，余约 17.5 KB）。
+- 影响：`content/语文/词语表-统编二上-2025.json`、`content/审核台账.csv`、`content/scripts/validate_content.py`、`content/内容进度与核对清单-v0.6.md`、`miniprogram/data/{zh-tables,dict-audio}.js`、`miniprogram/audio/dict/*`、`miniprogram/scripts/test-planner.js`、`README.md`、`miniprogram/README.md`。
+- 未覆盖 / 风险：新「年轻」音频仅解码校验，未真机试听；「年轻」同时出现在第17课《刘胡兰》印刷词，第3课为页边手写重复词（家长确认照录）；生成音频有网络依赖（已成功一次，失败可重跑增量）。

@@ -34,8 +34,8 @@ miniprogram/
   app.js / app.json / app.wxss / project.config.json / sitemap.json / package.json
   data/zh-tables.js      由 content/ 生成的三张字表（识字 482 / 写字 250 / 词语 345）
   data/catalog.js        三科数量与审核台账口径（totals 1165 = 433 signed + 732 needs_parent）
-  data/dict-audio.js     听写播报索引：341 个词 → 音频文件名（srcFor / promptSrc）
-  audio/dict/            听写播报离线音频（341 词 0001～0341.mp3 + p-again / p-end 提示音，MP3 24 kbps 单声道 24 kHz，约 809 KB）
+  data/dict-audio.js     听写播报索引：340 个词 → 音频文件名（srcFor / promptSrc）
+  audio/dict/            听写播报离线音频（340 词 0001～0340.mp3 + p-again / p-end 提示音，MP3 24 kbps 单声道 24 kHz，约 807 KB）
   data/voice-audio.js    孩子端鼓励语音索引：33 个语音点 → 音频文件 / 原文（srcFor / textFor）
   audio/voice/           鼓励语音离线音频（33 条 <key>.mp3，MP3 24 kbps 单声道 24 kHz，约 279 KB）
   utils/date.js          本地日期时间工具（ymd / shortLabel / weekStart / nowParts…）
@@ -63,7 +63,8 @@ pip3 install --target .workbuddy/tools/py edge-tts lameenc
 
 # 听写播报离线音频 + 词→音频索引（增量；引擎/语速/码率变了会自动全部重建；旧 .m4a 一并清掉）
 python3 content/scripts/build_dict_audio.py
-# OK words=341 made=343 skipped=0 removed=0 audio=809.4KB (avg 2388B) engine=edge:zh-CN-XiaoxiaoNeural:word=-8%:prompt=-10%:mp3@24k
+# OK words=340 made=342 skipped=0 removed=1 audio=807.0KB (avg 2416B) engine=edge:zh-CN-XiaoxiaoNeural:word=-8%:prompt=-10%:mp3@24k
+# （2026-12-26 晚第 3 课手写词「年轮」更正为「年轻」后整批 --force 重建：341→340 词、343→342 文件）
 # （--engine say 可退回 macOS 自带 Ting-Ting，仅应急用，音色机械）
 
 # 孩子端鼓励语音离线音频 + 语音索引（改文案后重跑；--force 全部重生成；自动清掉不用的旧音频）
@@ -104,8 +105,8 @@ python3 content/scripts/build_voice_audio.py
 | `node miniprogram/scripts/test-dictation.js` | **14/14 通过**（Node 模拟 `wx.createInnerAudioContext`）：听写进入写作业模式不显示家长读词卡 / 点开始先播 `dict_start` 开始鼓励 → 读第一遍 → 20 秒 → 提示音 + 第二遍 → 18 秒 → 下一词（含 `wx.setInnerAudioOption` 静音开关、`volume = 1` 断言）/ 5 词读完进「全部读完啦」+ 结尾提示音 + `dict_done` 结束鼓励（失败不退回）/ 「再听一遍」提示音失败接着读词不降级 / 「重播这个词」按轮次重计时 / 「上一个 / 下一个」手动切词（未开始只改位置、到头不越界、切换后重新读词并给 20 秒）/ 「暂停一下」留当前页不跳转、停计时与播报，继续听写接着读当前词 / 离开暂停 + 继续 / 休息自动暂停、回来接着播 / 开始鼓励失败不卡住、词失败退回家长读词卡并显示词表 / 非听写步骤不显示播报卡且切换步骤清音频 / 今日页已完成听写步骤与分组带 `review=1`、未完成不带 / 已完成听写再次点开进回听（播这一步自己的词不播小结、自动往下读、点词/上一个/下一个/从头听一遍）/ 音频空壳看门狗超时后退回家长读词并显示排查提示 |
 | `node miniprogram/scripts/test-voice.js` | **19/19 通过**（Node 模拟 `wx.createInnerAudioContext`）：播放器 7 条（按语音点播 `audio/voice/xxx.mp3`、音量 1、关静音开关、播完释放 / 新语音顶掉旧语音 / `stop` 后事件不再生效 / 未知语音点与无音频能力静默返回 / 报错即释放 / 看门狗超时释放后下一句照常 / `onDone` 播完或报错回调一次、被停掉或被顶替不回调）/ 写作业 6 条（开始鼓励按第一步 / 下一步 / 最后一步 / 要家长帮忙分情况；我做好了 → 下一步 → 最后一步 → 今日小结；12 分钟步骤 5 分钟、10 分钟、结束前 1 分钟、到点各一次，再 2 分钟重新提醒；6 分钟重合只说收尾、5 分钟步骤第 4 分钟收尾 + 到点询问；休息 / 回来 / 放一放 / 暂停一下（留当前页不跳转、继续做说「回来啦」）；听写：进入说开始鼓励 → 点开始先说 `dict_start` 说完由词音频接管 → 听写中叫家长先暂停听写）/ 专注 4 条（进入问时长、选 10 / 15 分钟、开始 / 暂停 / 继续 / 先停一下；10 分钟与 15 分钟各节点的 5 / 10 分钟鼓励、结束前 1 分钟、到点、再 2 分钟、做完；离开超 1 分钟回来的确认框两个选择）/ 冷静角 1 条 / 星星 1 条 |
 | `node --check` 全部 `.js` | 通过 |
-| 音频文件可解码检查 | 343 个听写 `.mp3` + 33 个语音 `.mp3`（MP3 24 kbps 单声道 24 kHz）全部 `afconvert` 解码回 PCM 通过且非静音（376/376 peak ≥ 800、无缺失/无多余；新增 `dict_start` 2.83 秒 / `dict_done` 3.60 秒，最长鼓励语音 4.30 秒 < 7 秒看门狗，最长提示音 3.79 秒 < 9 秒看门狗） |
-| 主包体积 | 2,082,109 字节（1.986 MiB）< 2 MiB 上限（含 `node_modules` 548 KB；`README.md` / `package-lock.json` 已加进 `project.config.json` 的 `packOptions.ignore` 不计入；余量约 15 KB，再加音频/大文件前需先腾空间） |
+| 音频文件可解码检查 | 342 个听写 `.mp3` + 33 个语音 `.mp3`（MP3 24 kbps 单声道 24 kHz）全部 `afconvert` 解码回 PCM 通过且非静音（375/375 peak ≥ 800、无缺失/无多余；最长听写音频 `p-end` 3.79 秒、最长鼓励语音 4.30 秒 < 7 秒看门狗） |
+| 主包体积 | 2,079,641 字节（1.983 MiB）< 2 MiB 上限（含 `node_modules` 548 KB；`README.md` / `package-lock.json` 已加进 `project.config.json` 的 `packOptions.ignore` 不计入；余量约 17 KB，再加音频/大文件前需先腾空间） |
 | `python3 content/scripts/validate_content.py` | **ALL PASS**（内容台账未改动，回归） |
 
 ## 统计接入
@@ -124,7 +125,7 @@ python3 content/scripts/build_voice_audio.py
 - 未接云端、未接微信登录；换设备或删除小程序数据不跟随（可「导出数据」复制备份）。
 - 语音识别、拍照 OCR、英语示范音频、pypinyin 静态题、错题「再见面」盒均未做（按 1A / M1.5 首版范围）。听写播报与 33 条鼓励语音用的是**神经语音合成的离线音频**（Edge 神经语音 `zh-CN-XiaoxiaoNeural`；生成时需要联网安装/调用 edge-tts，生成后音频随包离线播放；非真人录音），未在真机试听；个别多音字可能读错（改文案/语速后重跑脚本即可换）。
 - 孩子端语音交互只在 Node 模拟里走通（`test-voice.js` 19/19）；真机出声、静音开关、与听写播报切换、开始鼓励说完再读词的间隔体感、回听自动连播均未实测。
-- 主包余量仅约 15 KB；新增音频或大资源前需先压缩/删减（或改分包）。
+- 主包余量仅约 17 KB；新增音频或大资源前需先压缩/删减（或改分包）。
 - 内容页本机签字只写本机，与 `content/` 台账文件的「签字」是两条路径，需要家长另行告知以更新台账。
 - 奖励清单固定 4 项（各 3 星），暂不支持家长增删；专注段默认 10 / 15 分钟两档。
 - `catalog.js` 中数学 / 英语内容只展示数量与结构，尚未在小程序内做练习或英语音频播放。

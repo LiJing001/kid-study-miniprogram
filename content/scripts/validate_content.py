@@ -34,7 +34,7 @@ words_all = [w for l in ls for w in l["words"]]
 hand_all = [h["word"] for l in ls for h in l["handwritten"]]
 check("宽广" in words_all and "金桂" not in words_all, "宽广 归印刷；金桂 归手写补充")
 check("犬" not in hand_all, "手写词「犬」已按家长核对删除（第9课）")
-check("金桂" in hand_all and "年轮" in hand_all and "五谷丰登" in hand_all and "孤舟" in hand_all, "手写补充词抽查存在（金桂/年轮/五谷丰登/孤舟）")
+check("金桂" in hand_all and "年轻" in hand_all and "五谷丰登" in hand_all and "孤舟" in hand_all, "手写补充词抽查存在（金桂/年轮/五谷丰登/孤舟）")
 check(len(set(words_all)) == 236, "印刷词表 236 词无重复")
 check(all(len(w) >= 1 for w in words_all + hand_all), "词条无空串")
 check(all(l["status"] == "signed" for l in ls) and cn["meta"]["sign"]["signed_by"] == "家长", "语文 27 课次全部 signed（家长 2026-12-26 语文签字）")
