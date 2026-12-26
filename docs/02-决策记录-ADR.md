@@ -233,3 +233,16 @@
 - 影响：新增 `content/scripts/build_voice_audio.py`、`miniprogram/utils/voice.js`、`miniprogram/data/voice-audio.js`、`miniprogram/audio/voice/*.m4a`（31）、`miniprogram/scripts/test-voice.js`；修改 `pages/child/{homework/homework.js, focus/focus.js, calm/calm.js, stars/stars.js}`、`scripts/check-project.js`、`scripts/test-dictation.js`、`README.md`、`miniprogram/README.md`。
 - 验证：`check-project.js` ALL PASS（181 事件 / 681 class）；`test-voice.js` **18/18**；`test-dictation.js` 10/10；`test-planner.js` 22/22；`smoke-pages.js` 10/10；`validate_content.py` ALL PASS；31 个语音 m4a 全部 `afconvert` 解码通过且非静音；主包 2,046,994 字节（1.95 MiB）< 2 MiB。
 - 未覆盖 / 风险：本机无微信开发者工具与真机，语音真机出声、静音开关、连续点击切换、与听写播报交替、后台/来电中断均未实测；语音为 `Ting-Ting` 离线合成、非真人录音，多音字个别可能读不准；音频占主包约 160 KB，主包余量已不多（再增功能需先挪资源或删减音频）。
+
+## ADR-024 语音改神经语音并放慢语速（换 Edge TTS + MP3，替换 Ting-Ting）
+- 日期：2026-12-26 晚｜状态：**已执行**
+- 触发：家长试听后反馈「语音语速太快，而且语音不自然」。旧版听写播报（ADR-020）与 31 条鼓励语音（ADR-023）全部是 macOS `Ting-Ting` 老式合成（词 r185、句子 r200），机械音明显且语速偏快。
+- 决策：
+  1. **音色换神经语音**：Edge TTS 的 `zh-CN-XiaoxiaoNeural`（自然女声）。只在**生成音频时**联网调用，生成后打包为离线音频，运行时仍完全离线、不依赖网络/TTS。语速分别设为：听写词 `-8%`、提示音 `-10%`、鼓励语音 `-15%`（比默认更从容，仍清楚）。脚本里是常量 `RATE_PCT` / `PROMPT_PCT`，不满意可直接改后重跑，引擎/语速/码率变化会自动整批重建。
+  2. **容器换 MP3（LAME，`lameenc`）**：24 kbps 单声道 24 kHz，不写 ID3/Xing 头。原因：神经语音句子变长，若沿用 m4a 每文件约 0.9 KB 的 `moov` 头会超 2MB 主包；MP3 每词约 2.4 KB（旧 AAC 2.6 KB）且无容器头。裁剪静音阈值 500、头 35ms、尾 150ms（鼓励 140ms；神经语音首尾自带约 0.5 秒静音）。
+  3. **生成脚本改造**：`content/scripts/build_dict_audio.py` 重写为 `synth_wav`（edge-tts 合成 MP3 → `afconvert` 解码 24kHz PCM → 重试 4 次）→ `trim_wav` → `encode_mp3`；3 线程并发；旧音频清理跳过 `--limit`；索引文件写 `engine` 标记（如 `edge:zh-CN-XiaoxiaoNeural:word=-8%:prompt=-10%:mp3@24k`）用于自动判断是否整批重建。`content/scripts/build_voice_audio.py` 同步重写（`audio/voice/<key>.mp3`，31 条）。依赖 edge-tts / lameenc 仅生成时需要，装在 `.workbuddy/tools/py`（已 gitignore）；`--engine say` 保留 `Ting-Ting` 应急回退。
+  4. **体积**：听写 809.4 KB（341 词 795.1 KB + p-again 3.2 KB + p-end 11.4 KB）+ 鼓励语音 260.3 KB（31 条，均 8.6 KB）＝ 1,069.7 KB（旧 1,068.4 KB，基本持平）。同时把 `README.md` / `package-lock.json` 加进 `project.config.json` 的 `packOptions.ignore`（省 22.7 KB）；**主包 2,057,376 字节（1.962 MiB），余约 39 KB**。
+  5. **测试同步**：`test-planner.js` 的 343 个音频扩展名断言 `.m4a` → `.mp3`；`test-voice.js` 的 `start_first` 播放地址 `.mp3`；其余用 `srcFor` 动态路径无需改。
+- 影响：`content/scripts/build_dict_audio.py`、`content/scripts/build_voice_audio.py`（重写）；`miniprogram/audio/dict/*`（343 个 mp3 替换 343 个 m4a）、`miniprogram/audio/voice/*`（31 个 mp3 替换 31 个 m4a）；`miniprogram/data/dict-audio.js`、`miniprogram/data/voice-audio.js`（加 `engine`/`voice`/`encode`）；`miniprogram/project.config.json`（ignore）；`miniprogram/scripts/test-planner.js`、`miniprogram/scripts/test-voice.js`；`README.md`、`miniprogram/README.md`。
+- 验证：`check-project.js` ALL PASS；`test-planner.js` 22/22；`smoke-pages.js` 10/10；`test-dictation.js` 10/10；`test-voice.js` 18/18；`validate_content.py` ALL PASS；374 个 mp3 全部 `afconvert` 解码回 PCM 通过且非静音（peak ≥ 800），无缺失/无多余；词均 2388 B（min 1584 / max 3816）、鼓励语音均 8598 B（最长 `calm_ask` 4.30 秒 < 7 秒看门狗）、`p-end` 3.79 秒 < 9 秒看门狗。
+- 未覆盖 / 风险：本机无微信开发者工具与真机，**新语音的实际听感、语速是否合适、音量、播报停顿均未人工试听**（需家长手机扫码试听）；语速不满意改常量重跑即可；重新生成音频需要联网（edge-tts），不联网时可 `--engine say` 退回旧音色；神经语音个别多音字仍可能读错。

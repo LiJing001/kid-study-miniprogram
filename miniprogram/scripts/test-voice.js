@@ -165,12 +165,12 @@ async function stepAsync(name, fn) {
 
 // ==================== 一、voice.js 播放器 ====================
 
-step('voice.say：按语音点播 /audio/voice/xxx.m4a，音量 1、关静音开关，播完自动释放', function () {
+step('voice.say：按语音点播 /audio/voice/xxx.mp3，音量 1、关静音开关，播完自动释放', function () {
     resetAudio();
     calls.audioOptions.length = 0;
     assert.strictEqual(voice.say('start_first'), true);
     const c = lastCtx();
-    assert.strictEqual(c.src, '/audio/voice/start_first.m4a');
+    assert.strictEqual(c.src, '/audio/voice/start_first.mp3');
     assert.strictEqual(c.volume, 1);
     assert.strictEqual(c.obeyMuteSwitch, false);
     assert.strictEqual(c.playCount, 1);
