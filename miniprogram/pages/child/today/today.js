@@ -38,6 +38,9 @@ Page({
             const pendingMin = todaySteps
                 .filter(function (s) { return s.status !== 'done'; })
                 .reduce(function (a, s) { return a + (s.est_min || 0); }, 0);
+            const dictStep = function (s) {
+                return s.task_kind === 'dictation' && s.verify_mode === 'program_read' && !!(s.words && s.words.length);
+            };
             const steps = todaySteps.map(function (s, i) {
                 return {
                     id: s.id,
@@ -45,6 +48,7 @@ Page({
                     title: s.title_child,
                     est: s.est_min,
                     done: s.status === 'done',
+                    review: s.status === 'done' && dictStep(s),
                     verifyLabel: VERIFY_LABEL[s.verify_mode] || '',
                     needsPrint: !!s.needs_print && s.status !== 'done',
                 };
@@ -61,6 +65,7 @@ Page({
                 totalCount: todaySteps.length,
                 progressText: '今日 ' + todaySteps.length + ' 步 · 已完成 ' + done + ' 步',
                 allDone: done === todaySteps.length,
+                review: done === todaySteps.length && todaySteps.some(dictStep),
                 btnText: done === todaySteps.length ? '今天这部分做好啦' : '去写作业（约 ' + pendingMin + ' 分钟）',
                 firstPendingId: firstPending ? firstPending.id : '',
             });
@@ -100,8 +105,10 @@ Page({
     goHomework(e) {
         const itemId = e.currentTarget.dataset.item;
         const stepId = e.currentTarget.dataset.step || '';
+        const review = String(e.currentTarget.dataset.review || '') === '1';
         let url = '/pages/child/homework/homework?itemId=' + itemId;
         if (stepId) url += '&stepId=' + stepId;
+        if (review) url += '&review=1';
         wx.navigateTo({ url: url });
     },
 

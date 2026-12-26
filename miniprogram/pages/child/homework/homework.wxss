@@ -196,10 +196,48 @@
 
 .hw-dict-actions {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
     width: 100%;
     margin-top: 20rpx;
+}
+
+.hw-dict-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hw-dict-nav {
+    margin-top: 16rpx;
+}
+
+.hw-dict-side {
+    margin-left: 16rpx;
+}
+
+.hw-dict-row .btn.grow {
+    width: auto;
+}
+
+.hw-pause-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-top: 24rpx;
+    padding: 26rpx 28rpx;
+    border-radius: 24rpx;
+    background: #EAF3FB;
+    box-sizing: border-box;
+}
+
+.hw-pause-title {
+    margin-bottom: 18rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #1F4A6E;
+    text-align: center;
 }
 
 .hw-parent-card {
@@ -264,7 +302,7 @@
 .hw-sub-actions {
     display: flex;
     justify-content: center;
-    margin-top: 20rpx;
+    margin-bottom: 36rpx;
 }
 
 .result-badge {
@@ -354,4 +392,98 @@
     font-size: 28rpx;
     line-height: 1.6;
     color: #2C4A42;
+}
+
+/* 已完成的听写任务：回听词语 */
+.rv-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 56rpx 40rpx 48rpx;
+    background: linear-gradient(180deg, #E8F6F0 0%, #F3F7F5 46%, #F3F7F5 100%);
+    box-sizing: border-box;
+}
+
+.rv-eyebrow {
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #16805F;
+    letter-spacing: 2rpx;
+}
+
+.rv-title {
+    margin-top: 12rpx;
+    font-size: 42rpx;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #163A33;
+    text-align: center;
+}
+
+.rv-sub {
+    margin-top: 12rpx;
+    font-size: 26rpx;
+    line-height: 1.6;
+    color: #6B7C85;
+    text-align: center;
+}
+
+.rv-group {
+    width: 100%;
+    margin-top: 28rpx;
+}
+
+.rv-group-title {
+    display: block;
+    margin-bottom: 12rpx;
+    font-size: 26rpx;
+    color: #55736C;
+}
+
+.rv-words {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.rv-word {
+    margin: 12rpx 12rpx 0 0;
+    padding: 16rpx 28rpx;
+    border-radius: 18rpx;
+    background: #FFFFFF;
+    border: 2rpx solid #D6EBE2;
+    font-size: 34rpx;
+    font-weight: 600;
+    color: #26424C;
+    box-shadow: 0 6rpx 16rpx rgba(23, 134, 120, 0.08);
+}
+
+.rv-word.done {
+    border-color: #BFE3D4;
+    background: #F0FAF5;
+    color: #16805F;
+}
+
+.rv-word.on {
+    border-color: #17A673;
+    background: #E6F7EF;
+    color: #0F5E46;
+    box-shadow: 0 8rpx 20rpx rgba(23, 134, 120, 0.22);
+}
+
+.rv-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-top: 36rpx;
+}
+
+.rv-main-btn {
+    margin: 0 20rpx;
+}
+
+.rv-back {
+    margin-top: 36rpx;
 }

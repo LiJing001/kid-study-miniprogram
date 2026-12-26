@@ -20,6 +20,7 @@ function tune() {
 
 // 说一句：key 见 data/voice-audio.js 的 clips
 // opts.timeoutMs：看门狗毫秒数（测试用）；返回 true 表示已开始播放
+// opts.onDone：这句自然播完（含报错/看门狗超时自动释放）后回调一次；被 stop() 顶替/取消时不回调
 function say(key, opts) {
     const src = voiceAudio.srcFor(key);
     if (!src) return false;
@@ -34,6 +35,7 @@ function say(key, opts) {
     }
     const token = { cancelled: false, ctx: ctx, timer: null, key: key };
     let settled = false;
+    let onDone = opts && typeof opts.onDone === 'function' ? opts.onDone : null;
     clip = token;
     const release = function () {
         if (token.timer) {
@@ -48,6 +50,11 @@ function say(key, opts) {
         if (settled || token.cancelled) return;
         settled = true;
         release();
+        if (onDone) {
+            const fn = onDone;
+            onDone = null;
+            try { fn(); } catch (e) { console.error(e); }
+        }
     };
     token.timer = setTimeout(settle, (opts && opts.timeoutMs) || DEFAULT_TIMEOUT_MS);
     try {

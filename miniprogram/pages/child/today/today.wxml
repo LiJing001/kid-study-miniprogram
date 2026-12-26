@@ -36,7 +36,7 @@
             <text class="task-title">{{g.title}}</text>
 
             <view class="step-list">
-                <view class="step-row {{s.done ? 'is-done' : ''}}" wx:for="{{g.steps}}" wx:for-item="s" wx:key="id" data-item="{{g.id}}" data-step="{{s.done ? '' : s.id}}" bindtap="goHomework">
+                <view class="step-row {{s.done ? 'is-done' : ''}}" wx:for="{{g.steps}}" wx:for-item="s" wx:key="id" data-item="{{g.id}}" data-step="{{s.id}}" data-review="{{s.review ? 1 : 0}}" bindtap="goHomework">
                     <view class="step-no {{s.done ? 'is-done' : ''}}">{{s.done ? '✓' : s.no}}</view>
                     <view class="grow">
                         <text class="step-title">{{s.title}}</text>
@@ -50,7 +50,7 @@
                 </view>
             </view>
 
-            <button class="btn {{g.allDone ? 'btn-soft' : 'btn-primary'}} btn-lg btn-block" bindtap="goHomework" data-item="{{g.id}}">{{g.btnText}}</button>
+            <button class="btn {{g.allDone ? 'btn-soft' : 'btn-primary'}} btn-lg btn-block" bindtap="goHomework" data-item="{{g.id}}" data-review="{{g.review ? 1 : 0}}">{{g.btnText}}</button>
         </view>
     </block>
 

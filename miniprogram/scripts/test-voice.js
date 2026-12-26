@@ -235,6 +235,28 @@ step('报错即释放：不占着播放器，下一句照常播', function () {
     voice.stop();
 });
 
+step('voice.say onDone：自然播完 / 报错才回调一次；被 stop 或新语音顶替不回调；压根没播出来也不回调', function () {
+    resetAudio();
+    let n = 0;
+    voice.say('rest', { onDone: function () { n += 1; } });
+    fireEnded();
+    fireEnded();   // 重复事件不应再回调
+    assert.strictEqual(n, 1, '播完回调一次');
+    voice.say('rest', { onDone: function () { n += 1; } });
+    fireError();
+    assert.strictEqual(n, 2, '报错也当说完，交给调用方接着走');
+    voice.say('rest', { onDone: function () { n += 1; } });
+    voice.stop();
+    assert.strictEqual(n, 2, '被停掉不回调');
+    voice.say('rest', { onDone: function () { n += 1; } });
+    voice.say('resume_rest');   // 新语音顶替旧语音
+    assert.strictEqual(n, 2, '被新语音顶替不回调');
+    voice.stop();
+    resetAudio();
+    assert.strictEqual(voice.say('no_such_cue', { onDone: function () { n += 1; } }), false);
+    assert.strictEqual(n, 2, '压根没播出来不回调，交给调用方降级');
+});
+
 // ==================== 二、写作业页 ====================
 
 step('写作业：进入第一步说「开始这一小步」，我做好了说鼓励，下一步接着鼓励，最后一步特别说', function () {
@@ -366,12 +388,19 @@ step('写作业：休息 / 回来接着做 / 放一放换一步 / 先停一下 /
     assert.strictEqual(lastPlayed(), V('skip_step'), '这一步先放一放 → 说「这一步先放一放，换一个来做」');
     cleanup(page);
 
-    // 先停一下：说「先停一下也可以，进度给你留着」（会延迟 600ms 返回）
+    // 暂停一下：说「先停一下也可以，进度给你留着」，停在当前页不跳走；继续做再说「回来啦」
     seedState(homeworkPlan([makeStep('s1', 1, '口算 12 题')]));
     resetAudio();
+    calls.nav.length = 0;
     page = loadHomework();
-    page.pauseAndLeave();
+    page.pauseStep();
+    assert.strictEqual(page.data.paused, true);
+    assert.strictEqual(page.data.mode, 'work', '暂停后留在写作业页');
     assert.strictEqual(lastPlayed(), V('pause_leave'));
+    assert.deepStrictEqual(calls.nav, [], '暂停不跳转、不返回');
+    page.resumeStep();
+    assert.strictEqual(page.data.paused, false);
+    assert.strictEqual(lastPlayed(), V('resume_rest'), '继续做 → 说「回来啦，我们接着来」');
     cleanup(page);
 });
 
@@ -399,8 +428,14 @@ step('写作业 + 听写：进入听写步骤先说开始鼓励；点「开始�
     const page = loadHomework();
     assert.strictEqual(lastPlayed(), V('start_first'), '进入听写步骤先播开始鼓励');
     page.startDictation();
+    assert.strictEqual(page.data.dict.stage, 'starting');
+    assert.strictEqual(voice.isPlaying(), true, '点「开始听写」先说一句开始鼓励（dict_start）');
+    assert.strictEqual(lastPlayed(), V('dict_start'));
+    assert.strictEqual(audio.created.filter(function (c) { return c.src === dictAudio.srcFor('妈妈') && c.playCount > 0; }).length, 0, '鼓励没说完前先不读词');
+    fireEnded();   // 开始鼓励说完 → 自动读第一个词
+    assert.strictEqual(page.data.dict.stage, 'first');
     assert.strictEqual(voice.isPlaying(), false, '开始听写后鼓励语音让位');
-    assert.strictEqual(lastPlayed(), dictAudio.srcFor('妈妈'), '点「开始听写」直接读第一个词');
+    assert.strictEqual(lastPlayed(), dictAudio.srcFor('妈妈'), '鼓励说完后读第一个词');
     fireEnded();
     assert.strictEqual(page.data.dict.stage, 'write1');
 

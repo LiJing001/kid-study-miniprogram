@@ -28,17 +28,29 @@
         <view class="hw-dict-card" wx:if="{{isDictation && dict.stage !== 'broken'}}">
             <view class="hw-dict-head">
                 <text class="hw-dict-title">{{dict.stageTitle}}</text>
-                <text class="hw-dict-label" wx:if="{{dict.stage !== 'idle' && dict.stage !== 'paused'}}">{{dict.label}}</text>
+                <text class="hw-dict-label" wx:if="{{dict.stage !== 'idle'}}">{{dict.label}}</text>
             </view>
             <view class="dots hw-dict-pips" wx:if="{{dict.total > 1}}">
                 <view class="dot-item {{p.cls}}" wx:for="{{dict.pips}}" wx:key="i"></view>
             </view>
             <text class="hw-dict-text">{{dict.stageText}}</text>
             <text class="hw-dict-count" wx:if="{{dict.countText}}">{{dict.countText}}</text>
-            <view class="hw-dict-actions" wx:if="{{dict.btnText || dict.canReplay}}">
-                <button class="btn btn-primary btn-lg grow" wx:if="{{dict.btnText}}" bindtap="startDictation">{{dict.btnText}}</button>
-                <button class="btn btn-soft btn-sm" wx:if="{{dict.canReplay}}" bindtap="replayWord">重播这个词</button>
+            <view class="hw-dict-actions" wx:if="{{dict.stage !== 'done'}}">
+                <view class="hw-dict-row" wx:if="{{dict.btnText || dict.canReplay || !paused}}">
+                    <button class="btn btn-primary btn-lg grow" wx:if="{{dict.btnText}}" bindtap="startDictation">{{dict.btnText}}</button>
+                    <button class="btn btn-soft btn-sm hw-dict-side" wx:if="{{dict.canReplay}}" bindtap="replayWord">重播这个词</button>
+                    <button class="btn btn-soft btn-sm hw-dict-side" wx:if="{{!paused}}" bindtap="pauseStep">暂停一下</button>
+                </view>
+                <view class="hw-dict-row hw-dict-nav" wx:if="{{dict.total > 1}}">
+                    <button class="btn btn-ghost btn-sm" disabled="{{!dict.canPrev}}" bindtap="prevWord">上一个</button>
+                    <button class="btn btn-ghost btn-sm hw-dict-side" disabled="{{!dict.canNext}}" bindtap="nextWordBtn">下一个</button>
+                </view>
             </view>
+        </view>
+
+        <view class="hw-pause-card" wx:if="{{paused && !isDictation}}">
+            <text class="hw-pause-title">先停一下啦，进度给你留着。</text>
+            <button class="btn btn-primary btn-lg" bindtap="resumeStep">继续做</button>
         </view>
 
         <view class="hw-parent-card" wx:if="{{needsParent}}">
@@ -66,17 +78,17 @@
             <text class="hw-more-title">休息一下，起身喝口水、看看窗外。</text>
             <view class="row hw-more-actions">
                 <button class="btn btn-primary btn-sm" bindtap="resumeFromRest">回来了，接着做</button>
-                <button class="btn btn-ghost btn-sm ml16" bindtap="pauseAndLeave">这一步先停一下</button>
+                <button class="btn btn-ghost btn-sm ml16" bindtap="pauseStep">这一步先停一下</button>
             </view>
         </view>
     </view>
 
     <view class="hw-bottom">
-        <button class="btn btn-primary btn-xl" bindtap="doneStep" wx:if="{{!resting}}">我做好了</button>
         <view class="hw-sub-actions">
             <button class="btn btn-ghost btn-sm" bindtap="goCalm">我需要冷静一下</button>
-            <button class="btn btn-ghost btn-sm ml16" bindtap="pauseAndLeave">先停一下</button>
+            <button class="btn btn-ghost btn-sm ml16" wx:if="{{!isDictation && !paused && !resting}}" bindtap="pauseStep">暂停一下</button>
         </view>
+        <button class="btn btn-primary btn-xl" bindtap="doneStep" wx:if="{{!resting && !paused}}">我做好了</button>
     </view>
 </view>
 
@@ -104,6 +116,25 @@
     <text class="result-body">{{summary.starsText}}</text>
     <button class="btn btn-primary btn-xl" bindtap="backToday">回到今日</button>
     <button class="btn btn-ghost btn-lg btn-block" bindtap="goStarsPage">去看看我的星星</button>
+</view>
+
+<!-- 已完成的词语（听写）任务：回听这一步自己的词 -->
+<view class="rv-page" wx:elif="{{mode === 'review'}}">
+    <text class="rv-eyebrow">这一步做好啦 · 回听词语</text>
+    <text class="rv-title">{{stepTitle}}</text>
+    <text class="rv-sub">{{reviewTotalText}}，点一个词再听一遍，也可以从头往下听。</text>
+    <view class="rv-group" wx:for="{{reviewGroups}}" wx:for-item="rg" wx:key="k">
+        <text class="rv-group-title" wx:if="{{reviewGroups.length > 1}}">{{rg.title}}</text>
+        <view class="rv-words">
+            <view class="rv-word {{w.cls}}" wx:for="{{rg.words}}" wx:for-item="w" wx:key="i" data-i="{{w.i}}" bindtap="tapReviewWord">{{w.text}}</view>
+        </view>
+    </view>
+    <view class="rv-actions">
+        <button class="btn btn-soft btn-sm" disabled="{{!reviewCanPrev}}" bindtap="reviewPrev">上一个</button>
+        <button class="btn btn-primary btn-sm rv-main-btn" bindtap="reviewAgain">从头听一遍</button>
+        <button class="btn btn-soft btn-sm" disabled="{{!reviewCanNext}}" bindtap="reviewNext">下一个</button>
+    </view>
+    <button class="btn btn-ghost btn-lg btn-block rv-back" bindtap="backToday">回今日</button>
 </view>
 
 <view class="hw-result" wx:elif="{{mode === 'loading'}}">

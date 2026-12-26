@@ -1,5 +1,6 @@
 // 孩子端 · 写作业模式（全屏整页，2A：孩子自己点「我做好了」，不等家长）
 // 听写步骤：程序用本机离线音频逐词播报（读一遍 → 留时间写 → 再读一遍），播不出来时退回家长读词
+// 已完成的听写任务再次点开：进复习模式回听这一步自己的词（点词/上一个/下一个/从头听一遍）
 const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
 const fb = require('../../../utils/feedback.js');
@@ -12,9 +13,10 @@ const VERIFY_TIPS = {
     parent_sign: '写完请爸爸妈妈签个字',
 };
 
-const DICT_FIRST_WAIT = 10;   // 第一遍读完留给写的时间（秒）
-const DICT_SECOND_WAIT = 8;   // 第二遍读完留给检查的时间（秒）
-const DICT_PLAYING = ['first', 'write1', 'again', 'write2'];
+const DICT_FIRST_WAIT = 20;   // 第一遍读完留给写的时间（秒）
+const DICT_SECOND_WAIT = 18;  // 第二遍读完留给检查的时间（秒）
+const DICT_PLAYING = ['starting', 'first', 'write1', 'again', 'write2'];
+const REVIEW_GAP_MS = 600;    // 回听：两个词之间的停顿
 
 // iOS 静音开关：从基础库 2.3.0 起 InnerAudioContext.obeyMuteSwitch 属性已不生效，
 // 必须用 wx.setInnerAudioOption 统一设置，否则手机拨到静音时听写完全没声音。
@@ -32,8 +34,13 @@ function tuneAudio() {
 function emptyDict() {
     return {
         show: false, total: 0, index: 0, stage: 'idle', label: '',
-        stageTitle: '', stageText: '', countText: '', pips: [], btnText: '', canReplay: false,
+        stageTitle: '', stageText: '', countText: '', pips: [], btnText: '',
+        canReplay: false, canPrev: false, canNext: false,
     };
+}
+
+function hasDictWords(step) {
+    return !!step && step.task_kind === 'dictation' && step.verify_mode === 'program_read' && !!(step.words && step.words.length);
 }
 
 Page({
@@ -56,17 +63,24 @@ Page({
         calledParent: false,
         askedMore: false,
         resting: false,
+        paused: false,
         isDictation: false,
         dict: emptyDict(),
         dictHint: '',
         feedback: { heading: '', body: '', stars: 0, nextLabel: '' },
         summary: { totalMin: 0, starsEarned: 0, doneLines: [], starsText: '' },
+        reviewGroups: [],
+        reviewCount: 0,
+        reviewTotalText: '',
+        reviewCanPrev: false,
+        reviewCanNext: false,
     },
 
     onLoad(options) {
         tuneAudio();
         this.itemId = (options && options.itemId) || '';
         this.startStepId = (options && options.stepId) || '';
+        this.reviewRequested = String((options && options.review) || '') === '1';
         this.elapsed = 0;
         this.targetSec = 0;
         this.running = false;
@@ -85,12 +99,16 @@ Page({
         this.spokenMid5 = false;    // 语音鼓励：这一步的 5 分钟提醒是否说过
         this.spokenMid10 = false;   // 10 分钟提醒
         this.spokenNear = false;    // 结束前 1 分钟提醒
+        this.reviewWords = [];
+        this.reviewIndex = -1;
+        this.reviewAuto = false;
+        this.reviewTimer = null;
         this.runtime = { startAt: Date.now(), pauses: 0, calledParent: 0, activeSeconds: 0, doneCount: 0, stars: 0, estBank: 0 };
         this.init();
     },
 
     onShow() {
-        if (this.ready && this.data.mode === 'work' && this.currentIdx >= 0 && !this.data.askedMore && !this.data.resting && !this.running) {
+        if (this.ready && this.data.mode === 'work' && this.currentIdx >= 0 && !this.data.askedMore && !this.data.resting && !this.data.paused && !this.running) {
             this.startTimer();
         }
     },
@@ -98,9 +116,15 @@ Page({
     onHide() {
         this.pauseDict();
         this.stopTimer();
+        if (this.data.mode === 'review') {
+            this.stopReviewTimer();
+            this.stopClip();
+            this.reviewAuto = false;
+        }
     },
 
     onUnload() {
+        this.stopReviewTimer();
         this.stopDictTimer();
         this.stopClip();
         this.stopTimer();
@@ -108,7 +132,7 @@ Page({
             clearTimeout(this.feedbackTimer);
             this.feedbackTimer = null;
         }
-        if (this.ready && !this.finished && this.data.mode !== 'summary' && this.data.mode !== 'invalid') {
+        if (this.ready && !this.finished && this.data.mode !== 'summary' && this.data.mode !== 'invalid' && this.data.mode !== 'review') {
             this.recordSession(true);
         }
     },
@@ -133,6 +157,8 @@ Page({
             this.setData({ mode: 'invalid' });
             return;
         }
+        // 已完成的词语（听写）任务再次点开 → 回听这一步/这个任务自己的词，不再播小结语音
+        if (this.reviewRequested && this.showReview()) return;
         let startIdx = -1;
         for (let i = 0; i < todaySteps.length; i++) {
             if (todaySteps[i].status !== 'done') {
@@ -185,7 +211,7 @@ Page({
         }));
 
         // 听写步骤：有词表且为程序播报模式 → 走播报流程
-        const isDict = step.task_kind === 'dictation' && step.verify_mode === 'program_read' && !!(step.words && step.words.length);
+        const isDict = hasDictWords(step);
         this.dictWords = isDict ? step.words.slice() : [];
         this.dictIndex = 0;
         this.dictRound = 1;
@@ -217,6 +243,7 @@ Page({
             calledParent: false,
             askedMore: false,
             resting: false,
+            paused: false,
             isDictation: isDict,
             dict: dict,
             dictHint: '',
@@ -238,16 +265,47 @@ Page({
         return voice.say(key);
     },
 
+    // ---------- 暂停 / 继续（页内停留，不跳走） ----------
+
+    pauseStep() {
+        if (this.data.mode !== 'work' || this.data.paused) return;
+        this.stopTimer();
+        if (this.data.isDictation && !this.dictBroken && this.data.dict.stage !== 'done') {
+            this.stopDictTimer();
+            this.stopClip();
+            voice.stop();
+            this.setDict({
+                stage: 'paused', stageTitle: '听写暂停了', countdown: 0, canReplay: false, btnText: '继续听写',
+                stageText: '先停一下啦，想继续的时候点「继续听写」，从当前这个词接着听。',
+            });
+        }
+        this.setData({ paused: true, resting: false });
+        this.speak('pause_leave');
+    },
+
+    resumeStep() {
+        if (this.data.mode !== 'work' || !this.data.paused) return;
+        if (this.data.isDictation) {
+            this.startDictation();
+            return;
+        }
+        this.setData({ paused: false });
+        this.startTimer();
+        this.speak('resume_rest');
+    },
+
     // ---------- 听写播报（离线音频：逐词读两遍） ----------
 
     composeDict(patch) {
         const prev = (this.data && this.data.dict) || emptyDict();
         const d = Object.assign({}, prev, { show: true, total: this.dictWords.length }, patch || {});
         const total = this.dictWords.length;
-        const active = DICT_PLAYING.indexOf(d.stage) >= 0;
+        const active = DICT_PLAYING.indexOf(d.stage) >= 0 || d.stage === 'paused';
         d.index = this.dictIndex;
         d.label = total ? '第 ' + Math.min(this.dictIndex + 1, total) + ' / ' + total + ' 个词' : '';
         d.countText = d.countdown > 0 ? '还有 ' + d.countdown + ' 秒' : '';
+        d.canPrev = total > 1 && this.dictIndex > 0;
+        d.canNext = total > 1 && this.dictIndex < total - 1;
         if (!d.stageTitle) d.stageTitle = d.stage === 'done' ? '全部读完啦' : (d.stage === 'idle' ? '听写播报' : d.label);
         const pips = [];
         for (let i = 0; i < total; i++) {
@@ -272,7 +330,31 @@ Page({
     startDictation() {
         if (!this.data.isDictation || this.data.mode !== 'work' || this.dictBroken) return;
         const stage = this.data.dict.stage;
-        if (stage === 'idle' || stage === 'paused') this.playWord();
+        if (stage === 'idle') {
+            this.startWithEncouragement();
+            return;
+        }
+        if (stage === 'paused') {
+            if (this.data.paused) this.setData({ paused: false });
+            this.startTimer();
+            this.playWord();
+        }
+    },
+
+    // 第一次点「开始听写」：先播一句开始鼓励，说完再读第一个词
+    startWithEncouragement() {
+        if (this.dictBroken || this.data.mode !== 'work' || this.data.dict.stage !== 'idle') return;
+        this.stopDictTimer();
+        this.setDict({
+            stage: 'starting', stageTitle: '准备好了', countdown: 0, canReplay: false, btnText: '',
+            stageText: '先听一句鼓励，马上开始读词。',
+        });
+        const self = this;
+        const go = function () {
+            if (self.dictBroken || self.data.mode !== 'work' || self.data.dict.stage !== 'starting') return;
+            self.playWord();
+        };
+        if (!voice.say('dict_start', { onDone: go })) go();
     },
 
     // 播当前词的第一遍
@@ -294,7 +376,7 @@ Page({
         if (!this.playClip(src, () => this.startWrite(1))) this.breakDict();
     },
 
-    // 读完留时间写：round 1 → 10 秒后读第二遍；round 2 → 8 秒后轮到下一个词
+    // 读完留时间写：round 1 → 20 秒后读第二遍；round 2 → 18 秒后轮到下一个词
     startWrite(round) {
         if (this.dictBroken || this.data.mode !== 'work') return;
         const sec = round === 1 ? DICT_FIRST_WAIT : DICT_SECOND_WAIT;
@@ -366,10 +448,18 @@ Page({
             stageText: '检查一下有没有漏掉的，再看看每个字写全了没有，然后点「我做好了」。',
         });
         const endSrc = dictAudio.promptSrc('end');
-        if (endSrc) this.playClip(endSrc, () => {}, { silent: true });
+        const self = this;
+        const talk = function () {
+            if (self.data.mode === 'work' && self.data.dict.stage === 'done') self.speak('dict_done');
+        };
+        if (endSrc) {
+            if (!this.playClip(endSrc, talk, { silent: true, optional: true })) talk();
+        } else {
+            talk();
+        }
     },
 
-    // 重播当前词：读完后按当前轮次继续计时（round 1 重写 10 秒 / round 2 重等 8 秒）
+    // 重播当前词：读完后按当前轮次继续计时（round 1 重写 20 秒 / round 2 重等 18 秒）
     replayWord() {
         if (!this.data.isDictation || this.dictBroken || this.data.mode !== 'work') return;
         const stage = this.data.dict.stage;
@@ -387,6 +477,37 @@ Page({
         if (!this.playClip(wordSrc, () => this.startWrite(round))) this.breakDict();
     },
 
+    // 手动切换词语：上一个 / 下一个
+    prevWord() {
+        this.goWord(-1);
+    },
+
+    nextWordBtn() {
+        this.goWord(1);
+    },
+
+    goWord(delta) {
+        if (!this.data.isDictation || this.data.mode !== 'work' || this.dictBroken) return;
+        const stage = this.data.dict.stage;
+        if (stage === 'done' || stage === 'broken') return;
+        const next = this.dictIndex + delta;
+        if (next < 0 || next >= this.dictWords.length) return;
+        this.dictIndex = next;
+        if (stage === 'idle' || stage === 'paused') {
+            this.stopDictTimer();
+            this.stopClip();
+            this.setDict({});
+            return;
+        }
+        // 正在播（或开始鼓励中）：停掉当前声音，改读刚切换到的这个词（第一遍）
+        if (stage === 'starting') voice.stop();
+        this.stopDictTimer();
+        this.stopClip();
+        this.dictRound = 1;
+        this.dictLeft = 0;
+        this.playWord();
+    },
+
     // 离开页面 / 去休息 / 冷静角：暂停播报，回来点「继续听写」从当前这个词接着听
     pauseDict() {
         if (!this.data.isDictation || this.data.mode !== 'work') return;
@@ -394,6 +515,7 @@ Page({
         if (DICT_PLAYING.indexOf(stage) < 0) return;
         this.stopDictTimer();
         this.stopClip();
+        voice.stop();
         this.setDict({
             stage: 'paused', stageTitle: '听写暂停了', countdown: 0, canReplay: false, btnText: '继续听写',
             stageText: '回来啦就点「继续听写」，从刚才这个词接着听。',
@@ -411,6 +533,7 @@ Page({
             stageText: '这一步播报不了，请爸爸妈妈来读词。',
         });
         this.setData({
+            paused: false,
             needsParent: true,
             parentTip: '播报没声音，请爸爸妈妈来读词：读一个，等孩子写完，再读下一个',
             revealWords: true,
@@ -502,6 +625,137 @@ Page({
         try { token.ctx.destroy(); } catch (e) {}
     },
 
+    // ---------- 已完成的词语任务：回听这一步自己的词 ----------
+
+    stopReviewTimer() {
+        if (this.reviewTimer) {
+            clearTimeout(this.reviewTimer);
+            this.reviewTimer = null;
+        }
+    },
+
+    markReview(cur) {
+        const groups = (this.data.reviewGroups || []).map(function (rg) {
+            return {
+                k: rg.k,
+                title: rg.title,
+                words: rg.words.map(function (w) {
+                    return { i: w.i, text: w.text, cls: w.i === cur ? 'on' : (w.i < cur ? 'done' : '') };
+                }),
+            };
+        });
+        this.setData({
+            reviewGroups: groups,
+            reviewCanPrev: cur > 0,
+            reviewCanNext: cur >= 0 && cur < this.reviewWords.length - 1,
+        });
+    },
+
+    playReviewAt(i, auto) {
+        if (this.data.mode !== 'review') return;
+        const word = this.reviewWords[i];
+        if (!word) return;
+        this.stopReviewTimer();
+        this.reviewIndex = i;
+        this.reviewAuto = !!auto;
+        this.markReview(i);
+        const self = this;
+        const next = function () {
+            if (self.data.mode !== 'review' || self.reviewIndex !== i || !self.reviewAuto) return;
+            const ni = i + 1;
+            if (ni >= self.reviewWords.length) {
+                self.reviewAuto = false;
+                return;
+            }
+            self.reviewTimer = setTimeout(function () {
+                self.reviewTimer = null;
+                if (self.data.mode === 'review' && self.reviewIndex === i && self.reviewAuto) self.playReviewAt(ni, true);
+            }, REVIEW_GAP_MS);
+        };
+        if (!this.playClip(dictAudio.srcFor(word), next, { optional: true })) next();
+    },
+
+    showReview() {
+        let picked = [];
+        if (this.startStepId) {
+            const hit = this.steps.filter((s) => s.id === this.startStepId && s.status === 'done')[0];
+            if (hasDictWords(hit)) picked = [hit];
+        }
+        if (!picked.length) picked = this.steps.filter((s) => s.status === 'done' && hasDictWords(s));
+        if (!picked.length) return false;
+        const words = [];
+        const groups = [];
+        picked.forEach(function (s, gi) {
+            const rg = { k: gi, title: s.title_child, words: [] };
+            s.words.forEach(function (w) {
+                if (!dictAudio.srcFor(w)) return;
+                rg.words.push({ i: words.length, text: w, cls: '' });
+                words.push(w);
+            });
+            if (rg.words.length) groups.push(rg);
+        });
+        if (!words.length) return false;
+        this.stopTimer();
+        this.stopDictTimer();
+        this.stopClip();
+        this.stopReviewTimer();
+        voice.stop();
+        this.reviewWords = words;
+        this.reviewIndex = -1;
+        this.reviewAuto = false;
+        this.setData({
+            mode: 'review',
+            itemTitle: this.item.title || '写作业',
+            stepTitle: picked.length === 1 ? picked[0].title_child : (this.item.title || '回听词语'),
+            reviewGroups: groups,
+            reviewCount: words.length,
+            reviewTotalText: '这一步有 ' + words.length + ' 个词',
+            reviewCanPrev: false,
+            reviewCanNext: false,
+            paused: false,
+            resting: false,
+        });
+        this.playReviewAt(0, true);
+        return true;
+    },
+
+    tapReviewWord(e) {
+        if (this.data.mode !== 'review') return;
+        const i = Number(e.currentTarget.dataset.i);
+        if (isNaN(i) || !this.reviewWords[i]) return;
+        this.stopReviewTimer();
+        this.stopClip();
+        this.reviewAuto = false;
+        this.reviewIndex = i;
+        this.markReview(i);
+        this.playClip(dictAudio.srcFor(this.reviewWords[i]), function () {}, { optional: true });
+    },
+
+    reviewPrev() {
+        if (this.data.mode !== 'review') return;
+        const i = this.reviewIndex - 1;
+        if (i < 0) return;
+        this.stopReviewTimer();
+        this.stopClip();
+        this.playReviewAt(i, false);
+    },
+
+    reviewNext() {
+        if (this.data.mode !== 'review') return;
+        const i = this.reviewIndex + 1;
+        if (i >= this.reviewWords.length) return;
+        this.stopReviewTimer();
+        this.stopClip();
+        this.playReviewAt(i, false);
+    },
+
+    reviewAgain() {
+        if (this.data.mode !== 'review') return;
+        this.stopReviewTimer();
+        this.stopClip();
+        this.playReviewAt(0, true);
+    },
+
     // ---------- 计时与流程 ----------
 
     startTimer() {
@@ -584,7 +838,7 @@ Page({
     },
 
     doneStep() {
-        if (this.data.mode !== 'work' || this.data.resting) return;
+        if (this.data.mode !== 'work' || this.data.resting || this.data.paused) return;
         this.stopDictTimer();
         this.stopClip();
         this.dictResumeAfterRest = false;
@@ -695,25 +949,6 @@ Page({
 
     goCalm() {
         wx.navigateTo({ url: '/pages/child/calm/calm?from=homework' });
-    },
-
-    pauseAndLeave() {
-        this.stopTimer();
-        this.stopDictTimer();
-        this.stopClip();
-        this.runtime.pauses += 1;
-        this.recordSession(true);
-        this.recorded = true;
-        this.finished = true;
-        voice.say('pause_leave');
-        wx.showToast({ title: '进度留着，想继续时再回来', icon: 'none' });
-        setTimeout(() => {
-            wx.navigateBack({
-                fail() {
-                    wx.reLaunch({ url: '/pages/child/today/today' });
-                },
-            });
-        }, 600);
     },
 
     recordSession(isPartial) {
