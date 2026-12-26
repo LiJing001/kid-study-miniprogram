@@ -274,3 +274,15 @@
 - 验证：`check-project.js` ALL PASS（190 事件 / 697 class）；`test-planner.js` 22/22；`smoke-pages.js` 10/10；`test-dictation.js` 14/14；`test-voice.js` 19/19；`validate_content.py` ALL PASS；375 个 MP3（342 听写 + 33 鼓励）全部可解码且非静音（peak 最小 9620）；主包 2,079,641 B（1.983 MiB，余约 17.5 KB）。
 - 影响：`content/语文/词语表-统编二上-2025.json`、`content/审核台账.csv`、`content/scripts/validate_content.py`、`content/内容进度与核对清单-v0.6.md`、`miniprogram/data/{zh-tables,dict-audio}.js`、`miniprogram/audio/dict/*`、`miniprogram/scripts/test-planner.js`、`README.md`、`miniprogram/README.md`。
 - 未覆盖 / 风险：新「年轻」音频仅解码校验，未真机试听；「年轻」同时出现在第17课《刘胡兰》印刷词，第3课为页边手写重复词（家长确认照录）；生成音频有网络依赖（已成功一次，失败可重跑增量）。
+
+## ADR-027 孩子端显示全部任务（今日页 / 写作业页不再只显示今天及更早）
+- 日期：2026-12-26 晚｜状态：**已执行**
+- 触发：家长「孩子端：显示全部任务」。确认口径：全部任务都显示（含明天/后面的）；排到明天或更晚的步骤现在也能直接点进去做；非今日步骤不标日期，统称今日（沿用「今日 N 步 · 已完成 M 步」）。
+- 决策：
+  1. `pages/child/today/today.js`：`todaySteps` 由「`scheduled_date && <= now.date` 过滤」改为「该任务 `steps` 全量 + 按 `seq` 排序」；进度文案 / 按钮 / `firstPendingId` / `review` 逻辑不变。
+  2. `pages/child/homework/homework.js`：`init()` 取步骤同样改为任务全量按 `seq` 排序（`stepTotal` / 步骤条 `dots` / 下一步 / 小结都按全部步骤）；`startStepId` 指定的非今日步骤可直接作为起点；写作业计时、录音/时长统计、星星结算逻辑不变（`this.today` 仍用于记录日期）。
+  3. 未改范围：家长端各页显示不变；`scheduled_date` 字段与排期规则保留（家长端排期、顺延照旧）；`applyCarryOver` / `cleanupTeacherTasks` 不变。
+  4. 测试：`scripts/test-dictation.js` 新增 1 条（今日页列出今天 / 明天 / 没写日期共 3 步、无日期标签、文案「今日 3 步 · 已完成 0 步」、点明天步骤进写作业页 `mode='work'`、`stepTotal=3`、`dots.length=3`）→ 15/15。
+- 验证：`check-project.js` ALL PASS；`test-dictation.js` 15/15；`test-voice.js` 19/19；`test-planner.js` 22/22；`smoke-pages.js` 10/10。
+- 影响：`miniprogram/pages/child/today/today.js`、`miniprogram/pages/child/homework/homework.js`、`miniprogram/scripts/test-dictation.js`、`README.md`、`miniprogram/README.md`。
+- 影响与风险：孩子端会一次看到全部步骤（长任务步骤条较长），长任务的「今日」语义与家长端排期不再一一对应；提前做完的步骤到了那天直接显示 ✓；星数 / 写作业时长按实际执行日期记录（`this.today`），不影响家长端统计口径。真机观感（步骤多时今日页滚动、写作业页圆点条）未实测。

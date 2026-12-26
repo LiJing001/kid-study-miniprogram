@@ -148,8 +148,9 @@ Page({
             return;
         }
         this.item = item;
+        // 与今日页一致：列出这个任务的全部步骤（含排到明天/后面或没写日期的），孩子可以直接做
         const todaySteps = (item.steps || [])
-            .filter((s) => s.scheduled_date && s.scheduled_date <= this.today)
+            .slice()
             .sort((a, b) => (a.seq || 0) - (b.seq || 0));
         this.steps = todaySteps;
         this.setData({ itemTitle: item.title, stepTotal: todaySteps.length });

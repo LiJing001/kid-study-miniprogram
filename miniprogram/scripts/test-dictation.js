@@ -550,6 +550,41 @@ step('今日页：已完成的听写步骤 / 分组带 review=1 打开；未完�
     assert.ok(calls.nav[calls.nav.length - 1].indexOf('review=1') < 0 && calls.nav[calls.nav.length - 1].indexOf('stepId=s3') >= 0, '未完成步骤不带 review');
 });
 
+step('孩子端显示全部任务：排到明天 / 没写日期的步骤也列在今日页，写作业页也能直接开始做', function () {
+    seedState();
+    const st = store.load();
+    const TOMORROW = dateUtil.addDays(TODAY, 1);
+    st.plans.push({
+        id: 'p3', title: '数学 · 口算练习', source: 'parent', date: TOMORROW,
+        steps: [
+            { id: 'f1', seq: 1, title_child: '口算第 1 页', est_min: 5, guide: '', verify_mode: 'self', task_kind: 'oral', scheduled_date: TODAY, status: 'pending' },
+            { id: 'f2', seq: 2, title_child: '口算第 2 页', est_min: 5, guide: '', verify_mode: 'self', task_kind: 'oral', scheduled_date: TOMORROW, status: 'pending' },
+            { id: 'f3', seq: 3, title_child: '口算第 3 页', est_min: 5, guide: '', verify_mode: 'self', task_kind: 'oral', status: 'pending' },
+        ],
+    });
+    store.save(st);
+    const today = loadPage('pages/child/today/today.js', {});
+    const g = today.data.groups.filter(function (x) { return x.id === 'p3'; })[0];
+    assert.ok(g, '排到明天的任务也出现在今日页');
+    assert.strictEqual(g.steps.length, 3, '今天 / 明天 / 没写日期的步骤全部列出');
+    assert.deepStrictEqual(g.steps.map(function (s) { return s.title; }), ['口算第 1 页', '口算第 2 页', '口算第 3 页']);
+    assert.strictEqual(g.totalCount, 3);
+    assert.strictEqual(g.progressText, '今日 3 步 · 已完成 0 步', '不标日期、沿用今日叫法');
+    assert.strictEqual(g.btnText, '去写作业（约 15 分钟）');
+    assert.strictEqual(g.steps[1].dateLabel, undefined, '行内不出现日期标签');
+    // 点明天的步骤进入写作业页：能直接开始做，步骤条也是全部 3 步
+    calls.nav.length = 0;
+    today.goHomework({ currentTarget: { dataset: { item: 'p3', step: 'f2', review: 0 } } });
+    const nav0 = calls.nav[calls.nav.length - 1];
+    assert.ok(nav0.indexOf('itemId=p3') >= 0 && nav0.indexOf('stepId=f2') >= 0, '跳到写作业页并带 stepId');
+    const page = loadHomework({ itemId: 'p3', stepId: 'f2' });
+    assert.strictEqual(page.data.mode, 'work', '排到明天的步骤也能直接做');
+    assert.strictEqual(page.data.stepTotal, 3, '写作业页步骤条 = 全部 3 步');
+    assert.strictEqual(page.data.stepTitle, '口算第 2 页');
+    assert.strictEqual(page.data.dots.length, 3);
+    cleanup(page);
+});
+
 function stepAsync(name, fn) {
     return Promise.resolve().then(fn).then(function () {
         results.push({ name: name, ok: true });

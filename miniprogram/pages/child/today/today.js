@@ -26,10 +26,9 @@ Page({
 
         const groups = [];
         (state.plans || []).forEach(function (item) {
+            // 孩子端显示这个任务的全部步骤（不再只显示排到今天及更早的：排到明天/后面的、没写日期的也一并列出）
             const todaySteps = (item.steps || [])
-                .filter(function (s) {
-                    return s.scheduled_date && s.scheduled_date <= now.date;
-                })
+                .slice()
                 .sort(function (a, b) {
                     return (a.seq || 0) - (b.seq || 0);
                 });
