@@ -109,6 +109,6 @@
   1. **语文**：第 9 课《日月潭》手写补充词「犬」经家长核对书页不存在，**删除**（手写 110 → **109 条**，语文词条 345；`verify` 留痕 8 → 7：午休/肥肉/直尺/金银/第九/地洞/是呢）；删除记录写入 JSON `meta.sign.correction` 与台账行 `YW-CB-4-9-HW` 备注。27 个课次全部 `signed`（审核人：家长，2026-12-26）。
   2. **数学**：新增 80 题（三位数 30 + 有余数除法 30 + 图文题 20）家长回复「新增数学签字」，改为 `signed`（`sign_note` 留存）；连同首轮 150 题，**230 题全部 signed**。
   3. **英语**：家长回复「英语签字」，151 条全部 `signed`；签字时未另答 4 问，按方案默认执行并写入 `meta.sign.defaults_adopted`：**英式口音**（z=/zed/、短 o=/ɒ/）、**高频词保留 40**、**7 个缺图词（mat/fan/fig/wig/bit/fit/lot）用矢量图补**、**第 5 周起开放可选 CVC 听写**（家长开关控制、不判错）；**英语专家复核仍待完成，不阻塞使用**。
-  4. **GitHub 推送**：仍待家长提供本仓库 PAT（Contents 读写）或 SSH 公钥后 `git push -u origin main`；已在 README 与核对清单写明。
+  4. **GitHub 推送**：家长选择 SSH 方式，已在本机生成专用密钥 `~/.ssh/id_ed25519`（ed25519，无口令），家长将公钥添加到 GitHub 账号 LiJing001（Settings → SSH keys）；认证通过后 remote 切换为 `git@github.com:LiJing001/kid-study-miniprogram.git`，**`main` 已成功推送到 `origin/main`**（含全部历史提交与课本原图），并建立 upstream 跟踪。
 - 影响：PRD 升至 v0.5；`05-英语学习方案-v0.3.md`；`06-内容大纲与审核台账-v0.4.md`；章程 v1.3；核对清单 v0.3；`content/审核台账.csv` 重建为 433 条、**全部 signed**（语文 52、数学 230、英语 151）；`validate_content.py` → ALL PASS。
 - 备注：签字后所有内容均可进入孩子端；下一步为识字表 460 字 / 写字表 250 字转录、英语音频与 7 个矢量图、小程序 M1 工程。

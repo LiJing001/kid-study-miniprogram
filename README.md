@@ -26,7 +26,7 @@
   - 数学：`content/数学/数学题库-苏教二上-v0.2.json` —— **230 题**：口算 120 + 应用题 30（首轮签字）+ 三位数 30 + 有余数除法 30 + 图文题 20（「新增数学签字」）；全部 `signed`；`python3 content/scripts/gen_math.py` 可复现，全部自动校验。
   - 英语：`content/英语/自然拼读-从0起步-v0.1.json` —— 26 字母音 + 12 CVC 词族 59 词 + 40 高频词 + 8 周计划；`字母认读-A-Z-v0.1.json` 26 条；共 151 条 `signed`（4 问按默认：英式、40 高频词、7 个缺图词用矢量图、第5周开可选 CVC 听写）；音频待生成。
   - 审核台账：`content/审核台账.csv` 共 **433 条，全部 `signed`**（审核人家长、2026-12-26）；`python3 content/scripts/validate_content.py` → **ALL PASS**。
-- **Git**：GitHub 私有仓 `LiJing001/kid-study-miniprogram` 已建；全部工作（含 13 张课本原图，共 58MB）已提交本地 `main`，并已合并远端初始 README。**远端尚未推送**：本机没有 GitHub 写凭据（GitHub 连接器为只读，推送返回 403；HTTPS 无用户名/令牌、无 SSH 公钥）。需家长提供本仓库的 PAT（Contents 读写）或添加 SSH 公钥后执行 `git push -u origin main`。提交规范：`[docs]` `[content]` `[audit]` `[feat]` `[fix]`。
+- **Git**：GitHub 私有仓 `LiJing001/kid-study-miniprogram` 已建并**已完成首次推送**（2026-12-26，`main` 已与 `origin/main` 同步，包含全部提交与 13 张课本原图）。本机用专用 SSH 密钥 `~/.ssh/id_ed25519`（公钥已由家长添加到 GitHub），remote 已切换为 `git@github.com:LiJing001/kid-study-miniprogram.git`，之后可直接 `git push`。提交规范：`[docs]` `[content]` `[audit]` `[feat]` `[fix]`。
 - **内容审核**：只有家长签字（`signed`）的内容才能进入孩子端；当前 **433/433 全部 signed**。新增内容仍需走「生成 → 自动校验 → 家长签字」。
 - **个性化任务边界**：首版仅微信群文字录入；A 模式（拆解+打卡，线下完成）；只给建议不自动排期；超量默认顺延到明天。
-- **下一步**：转录识字表 460 字 / 写字表 250 字（需拼音核对）→ 生成生字认读、看拼音写词、错字重练；英语示范音频 + 7 个矢量图 + 专家复核；启动小程序 M1 工程（`miniprogram/`）；完成 GitHub 首次推送。
+- **下一步**：转录识字表 460 字 / 写字表 250 字（需拼音核对）→ 生成生字认读、看拼音写词、错字重练；英语示范音频 + 7 个矢量图 + 专家复核；启动小程序 M1 工程（`miniprogram/`）。
