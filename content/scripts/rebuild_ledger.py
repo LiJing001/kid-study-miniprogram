@@ -54,6 +54,20 @@ for g in sz["groups"]:
                      "教材《识字表》p108-112；课标 识字与写字", "家长拍照转录", g["status"], DATE,
                      "家长" if signed else "", DATE if signed else "", note])
 
+# ---------- 语文·写字表 ----------
+xz = json.load(open(CONTENT / "语文/写字表-统编二上-2025.json", encoding="utf-8"))
+for g in xz["groups"]:
+    unit = f"第{g['unit']}单元"
+    lesson = (f"{g['lesson_no']} {g['title']}" if g["lesson_no"] else g["title"])
+    for c in g["characters"]:
+        poly = bool(c.get("polyphone"))
+        note = f"常见多音字（按写字表注音 {c['pinyin']}，听写需带语境）" if poly else f"书页顺序第 {int(c['id'][-3:])} 字"
+        signed = g["status"] == "signed"
+        rows.append([c["id"], "语文", "二年级上册", unit, lesson, "写字表·会写字",
+                     f"《{g['title']}》写字表 p{g['page']}：{c['char']}", c["pinyin"],
+                     "教材《写字表》p113-115；课标 识字与写字", "家长拍照转录", g["status"], DATE,
+                     "家长" if signed else "", DATE if signed else "", note])
+
 # ---------- 数学 ----------
 m = json.load(open(CONTENT / "数学/数学题库-苏教二上-v0.2.json", encoding="utf-8"))
 def add_math(q, typ):
