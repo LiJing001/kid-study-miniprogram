@@ -1,4 +1,4 @@
-// 家长端 · 解析确认（老师原话对照 → 三类分拣 → 范围查表 → 步骤 / 日期 / 方案 → 加入计划才生效）
+// 家长端 · 解析确认（老师原话对照 → 三类分拣 → 范围查表 → 步骤 / 方案 → 加入计划才生效；不选日期，步骤统一排进任务列表）
 const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
 const planner = require('../../../utils/planner.js');
@@ -197,18 +197,13 @@ Page({
         }
         const hasSheets = (d.items || []).some(function (it) { return it.item_kind === 'study' && it.tpl === 'printed_practice'; });
 
-        // 步骤
+        // 步骤（不提供日期选择：都排进任务列表）
         const steps = (d.steps || []).map(function (s) {
-            let dateLabel = dateUtil.shortLabel(s.scheduled_date);
-            if (s.scheduled_date === today) dateLabel = '今天 ' + dateLabel;
-            else if (s.scheduled_date === tomorrow) dateLabel = '明天 ' + dateLabel;
             return {
                 id: s.id,
                 seq: s.seq,
                 title: s.title_child,
                 est: s.est_min,
-                dateValue: s.scheduled_date,
-                dateLabel: dateLabel,
                 verifyLabel: VERIFY_LABEL[s.verify_mode] || '',
                 isOptional: !!s.is_optional,
                 needsPrint: !!s.needs_print,
@@ -220,9 +215,9 @@ Page({
         const info = d.capacityInfo || {};
         let capacityNote = '';
         if (info.cutoffPassed) {
-            capacityNote = '已经过了 20:30，默认从明天排起（可改今天）';
+            capacityNote = '已经过了 20:30，今天可以先做到这；新增的步骤照样排进任务列表（不按天拆分）。';
         } else {
-            capacityNote = '今天还能用约 ' + info.capacity + ' 分钟（' + (info.isWeekend ? '周末上限 ' : '每日上限 ') + info.limit + ' − 今天已排 ' + info.plannedToday + (info.reserve ? ' − 英语预留 ' + info.reserve : '') + '）';
+            capacityNote = '今天还能用约 ' + info.capacity + ' 分钟（' + (info.isWeekend ? '周末上限 ' : '每日上限 ') + info.limit + ' − 今天已排 ' + info.plannedToday + (info.reserve ? ' − 英语预留 ' + info.reserve : '') + '），只作参考，不限制加入。';
         }
 
         const summaryNote = steps.length && d.summary ? d.summary.note : '';
@@ -483,16 +478,7 @@ Page({
         this.refreshPanel();
     },
 
-    // ---------- 步骤编辑 ----------
-    onStepDate(e) {
-        const stepId = e.currentTarget.dataset.id;
-        const value = e.detail.value;
-        if (!stepId || !value) return;
-        planner.setStepDate(this.draft, stepId, value);
-        store.saveDraft(this.draft);
-        this.applyView();
-    },
-
+    // ---------- 步骤编辑（日期选择已取消：只可移除 / 最小必做） ----------
     removeStep(e) {
         const stepId = e.currentTarget.dataset.id;
         planner.removeStep(this.draft, stepId);

@@ -201,22 +201,9 @@
 }
 
 .step-ctrl {
-    margin: 12rpx 0 0 58rpx;
-}
-
-.date-pick {
     display: flex;
-    align-items: center;
-    padding: 10rpx 20rpx;
-    border-radius: 14rpx;
-    background: #F1F7F4;
-}
-
-.date-pick-val {
-    margin-left: 10rpx;
-    font-size: 26rpx;
-    font-weight: 600;
-    color: #12684F;
+    justify-content: flex-end;
+    margin: 12rpx 0 0 58rpx;
 }
 
 .reminder-row {

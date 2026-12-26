@@ -4,62 +4,52 @@
     </view>
 
     <text class="eyebrow">家长端 · 任务板</text>
-    <view class="h1 head-title">本周任务板</view>
-    <text class="small">{{todayLabel}} 起 7 天 · 共 {{totalSteps}} 步（已完成 {{doneSteps}} 步）</text>
+    <view class="h1 head-title">任务板</view>
+    <text class="small">{{todayLabel}} · 共 {{totalSteps}} 步（已完成 {{doneSteps}} 步，约 {{totalMin}} 分钟）</text>
 
     <view class="banner banner-green mt16" wx:if="{{added}}">
         <view class="row-between">
-            <text class="grow">已加入计划，下面是接下来 7 天的安排。孩子端「今日」会按日期显示。</text>
+            <text class="grow">已加入计划，下面是全部任务。孩子端「任务」会直接列出这些步骤。</text>
             <text class="link-btn ml12" bindtap="dismissAdded">知道了</text>
         </view>
     </view>
 
     <view class="row mt16" wx:if="{{!hasAnySteps}}">
         <button class="btn btn-primary grow" bindtap="goInput">录入老师任务</button>
-        <button class="btn btn-ghost grow ml16" bindtap="goPlan">去今日计划排模板</button>
+        <button class="btn btn-ghost grow ml16" bindtap="goPlan">去计划排模板</button>
     </view>
 
-    <!-- 按日期 -->
+    <!-- 按任务列出全部步骤 -->
     <block wx:if="{{hasAnySteps}}">
-        <view class="day-card {{item.isToday ? 'day-today' : ''}}" wx:for="{{days}}" wx:key="date">
-            <view class="row-between day-head">
+        <view class="task-card" wx:for="{{tasks}}" wx:for-item="g" wx:key="id">
+            <view class="row-between task-head">
                 <view class="row">
-                    <text class="day-label">{{item.label}}</text>
-                    <text class="tag tag-amber ml12" wx:if="{{item.isWeekend}}">周末</text>
-                    <text class="tag tag-green ml12" wx:if="{{item.isToday}}">顺延的也排到今天</text>
+                    <text class="tag {{g.subjectClass}}">{{g.subject}}</text>
+                    <text class="tag tag-gray ml12">{{g.sourceLabel}}</text>
+                    <text class="tag tag-green ml12" wx:if="{{g.allDone}}">做好啦</text>
                 </view>
-                <text class="small" wx:if="{{item.hasSteps}}">{{item.count}} 步 · 约 {{item.totalMin}}′</text>
+                <text class="small">{{g.progressText}}</text>
             </view>
+            <text class="task-title">{{g.title}}</text>
 
-            <view class="step-row" wx:for="{{item.steps}}" wx:for-item="s" wx:key="id">
+            <view class="step-row" wx:for="{{g.steps}}" wx:for-item="s" wx:key="id">
                 <view class="row-between">
                     <view class="row grow">
-                        <text class="subject-dot {{s.done ? 'dot-done' : ''}}"></text>
+                        <text class="step-no {{s.done ? 'step-no-done' : ''}}">{{s.seq}}</text>
                         <text class="step-title {{s.done ? 'step-done' : ''}}">{{s.title}}</text>
                     </view>
                     <text class="step-est">{{s.est}}′</text>
                 </view>
                 <view class="row wrap step-tags">
-                    <text class="tag {{s.subjectClass}}">{{s.subject}}</text>
-                    <text class="tag tag-green" wx:if="{{s.done}}">做完啦</text>
-                    <text class="tag tag-gray" wx:if="{{!s.done}}">{{s.sourceLabel}}</text>
                     <text class="tag tag-amber" wx:if="{{s.isOptional}}">可选准备</text>
                     <text class="tag tag-blue" wx:if="{{s.verifyLabel}}">{{s.verifyLabel}}</text>
                     <text class="tag tag-amber" wx:if="{{s.needsPrint}}">要打印</text>
-                    <text class="tag tag-blue" wx:if="{{s.carried}}">{{s.carriedLabel}}</text>
+                    <text class="tag tag-green" wx:if="{{s.done}}">做完啦</text>
                 </view>
-                <view class="row-between step-ctrl">
-                    <picker mode="date" value="{{s.dateValue}}" data-id="{{s.id}}" data-plan="{{s.planId}}" bindchange="onDate">
-                        <view class="date-pick">
-                            <text class="small">排期</text>
-                            <text class="date-pick-val">{{s.dateValue}}</text>
-                        </view>
-                    </picker>
+                <view class="step-ctrl">
                     <button class="link-btn danger-link" data-id="{{s.id}}" data-plan="{{s.planId}}" bindtap="removeStep">移除这一步</button>
                 </view>
             </view>
-
-            <text class="small empty-day" wx:if="{{!item.hasSteps}}">这天还没有安排。</text>
         </view>
     </block>
 
@@ -86,8 +76,8 @@
 
     <view class="card card-soft mt24">
         <text class="h3">任务板怎么用</text>
-        <text class="small block mt8">· 孩子端只会看到「今天」及更早顺延过来的步骤。</text>
-        <text class="small block">· 点日期可以把某一步改到别的日子；点「移除这一步」只去掉这一步。</text>
+        <text class="small block mt8">· 孩子端「任务」会列出这里的全部步骤，不按日期拆分。</text>
+        <text class="small block">· 点「移除这一步」只去掉这一步；整个任务可在「计划」里删除。</text>
         <text class="small block">· 「删除整条」会连同老师原话一起清掉；「清掉原话」只删聊天原文，步骤保留。</text>
         <text class="small block">· 老师原话最多保留 7 天，超期自动清除。</text>
     </view>

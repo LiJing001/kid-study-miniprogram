@@ -16,7 +16,7 @@
             <button class="btn btn-primary btn-xl mt24" bindtap="start">开始了</button>
             <button class="btn btn-ghost btn-block" bindtap="goCalm">我需要冷静一下</button>
         </view>
-        <button class="link-btn" bindtap="backToday">‹ 先回今日</button>
+        <button class="link-btn" bindtap="backToday">‹ 先回任务</button>
     </block>
 
     <!-- 进行中 -->
@@ -64,7 +64,7 @@
                 <text class="star-mark">★</text>
                 <text>得到 1 颗星</text>
             </view>
-            <button class="btn btn-primary btn-xl mt24" bindtap="backToday">回到今日</button>
+            <button class="btn btn-primary btn-xl mt24" bindtap="backToday">回到任务</button>
             <button class="btn btn-ghost btn-lg btn-block" bindtap="reset">再来一段</button>
         </view>
     </block>

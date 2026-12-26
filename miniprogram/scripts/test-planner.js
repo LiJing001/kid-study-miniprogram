@@ -105,7 +105,7 @@ check('查表：第一、二单元 识字 128（121+7）/ 写字 65 / 词语 77�
 });
 
 // 4. 默认拆解 + 排期（16:20 周六）
-check('周六 16:20：今天可用 60 分钟（90−30 英语预留）；默认抄写共 7 步 64 分钟；今天 6 步、1 步顺延明天', function () {
+check('周六 16:20：容量信息只作参考；默认抄写共 7 步 64 分钟，全部排进今天（不按天拆分）', function () {
     const st = store.defaultState();
     const draft = planner.createDraft(parsed, NOW_1620, st);
     assert.strictEqual(draft.capacityInfo.limit, 90);
@@ -114,12 +114,14 @@ check('周六 16:20：今天可用 60 分钟（90−30 英语预留）；默认�
     assert.strictEqual(draft.steps.length, 7);
     const total = draft.steps.reduce(function (a, s) { return a + s.est_min; }, 0);
     assert.strictEqual(total, 64);
-    assert.strictEqual(draft.summary.todayCount, 6);
+    assert.ok(draft.steps.every(function (s) { return s.scheduled_date === TODAY && s.suggested_date === TODAY; }), '所有步骤都排在今天');
+    assert.strictEqual(draft.summary.todayCount, 7);
     assert.strictEqual(draft.summary.thereIsNo, undefined);
-    assert.strictEqual(draft.summary.todayMin, 52);
-    assert.strictEqual(draft.summary.laterCount, 1);
-    assert.strictEqual(draft.summary.laterMin, 12);
-    assert.ok(/今天做这 6 步/.test(draft.summary.note) && /其余 1 步顺延到明天/.test(draft.summary.note), draft.summary.note);
+    assert.strictEqual(draft.summary.todayMin, 64);
+    assert.strictEqual(draft.summary.laterCount, 0);
+    assert.strictEqual(draft.summary.laterMin, 0);
+    assert.ok(/共 7 步/.test(draft.summary.note) && /都排进任务列表/.test(draft.summary.note), draft.summary.note);
+    assert.ok(!/明天/.test(draft.summary.note) && !/顺延/.test(draft.summary.note), draft.summary.note);
     draft.steps.forEach(function (s) {
         assert.ok(s.est_min <= 15, s.title_child + ' est ' + s.est_min);
         assert.ok(findBanned(s.title_child).length === 0, '禁用词: ' + s.title_child);
@@ -136,14 +138,15 @@ check('周六 16:20：今天可用 60 分钟（90−30 英语预留）；默认�
 });
 
 // 5. 20:30 规则
-check('周六 21:00 录入：默认全部从明天（12-27）排起', function () {
+check('周六 21:00 录入：不再默认排到明天，7 步照样全部排进今天（不按天拆分）', function () {
     const st = store.defaultState();
     const draft = planner.createDraft(parsed, NOW_2100, st);
     assert.strictEqual(draft.capacityInfo.cutoffPassed, true);
-    assert.strictEqual(draft.summary.todayCount, 0);
-    assert.strictEqual(draft.summary.laterCount, 7);
-    assert.ok(draft.steps.every(function (s) { return s.scheduled_date === '2026-12-27'; }));
-    assert.ok(/20:30/.test(draft.summary.note), draft.summary.note);
+    assert.strictEqual(draft.steps.length, 7);
+    assert.ok(draft.steps.every(function (s) { return s.scheduled_date === TODAY; }), '过了 20:30 也排今天');
+    assert.strictEqual(draft.summary.todayCount, 7);
+    assert.strictEqual(draft.summary.laterCount, 0);
+    assert.ok(!/明天/.test(draft.summary.note) && !/20:30/.test(draft.summary.note), draft.summary.note);
 });
 
 // 6. 改选听写 + 勾词
@@ -204,7 +207,7 @@ check('打印练习填 2 张：生成第 1 张、第 2 张两步；2 张时总�
 });
 
 // 9. 可选准备
-check('勾选可选准备：多出「复习动作和稿子」10 分钟一步，排在彩排前一天（12-27），不进学习项', function () {
+check('勾选可选准备：多出「复习动作和稿子」10 分钟一步，也排在今天，不进学习项', function () {
     const st = store.defaultState();
     const draft = planner.createDraft(parsed, NOW_1620, st);
     draft.includeOptional = true;
@@ -213,7 +216,7 @@ check('勾选可选准备：多出「复习动作和稿子」10 分钟一步，�
     assert.strictEqual(opt.length, 1);
     assert.strictEqual(opt[0].title_child, '复习动作和稿子');
     assert.strictEqual(opt[0].est_min, 10);
-    assert.strictEqual(opt[0].scheduled_date, '2026-12-27');
+    assert.strictEqual(opt[0].scheduled_date, TODAY);
     assert.strictEqual(opt[0].is_optional, true);
     const committed = planner.commitDraft(draft);
     const studyUids = committed.planItems.filter(function (p) { return p.item_uid !== 'optional'; }).map(function (p) { return p.item_uid; });
@@ -221,15 +224,15 @@ check('勾选可选准备：多出「复习动作和稿子」10 分钟一步，�
     assert.strictEqual(committed.planItems.length, 4);
 });
 
-// 10. 手动改日期
-check('手动把顺延的一步改回今天：摘要更新为今天 7 步，且不改变其他步骤日期', function () {
+// 10. 日期不可选（全部排进今天）
+check('日期不可选：planner 不再提供改期函数；重算后所有步骤仍在今天', function () {
     const st = store.defaultState();
     const draft = planner.createDraft(parsed, NOW_1620, st);
-    const later = draft.steps.filter(function (s) { return s.scheduled_date !== TODAY; })[0];
-    planner.setStepDate(draft, later.id, TODAY);
+    assert.strictEqual(planner.setStepDate, undefined, '不再提供手动改日期');
+    planner.recalc(draft, NOW_1620, st);
+    assert.strictEqual(draft.steps.length, 7);
+    assert.ok(draft.steps.every(function (s) { return s.scheduled_date === TODAY; }));
     assert.strictEqual(draft.summary.todayCount, 7);
-    assert.strictEqual(draft.summary.laterCount, 0);
-    assert.ok(/都能排下|手动排到明天/.test(draft.summary.note) || /都能排下/.test(draft.summary.note) === false, draft.summary.note);
 });
 
 // 11. 加入计划的数据
@@ -267,17 +270,18 @@ check('低置信：看不懂的句子只问 1 个澄清问题；模板手动建�
 });
 
 // 13. 容量：已有模板任务占额度
-check('已有今日模板任务 60 分钟并含英语：不再预留英语；周末剩余 30 分钟，老师任务排 3 步、其余 4 步顺延', function () {
+check('已有模板任务 60 分钟并含英语：容量信息仍算（不预留英语、剩 30 分钟），但老师任务 7 步仍全部排进今天', function () {
     const st = store.defaultState();
     st.plans = planner.templatePlanItems('final', TODAY);
     const draft = planner.createDraft(parsed, NOW_1620, st);
     assert.strictEqual(draft.capacityInfo.plannedToday, 60);
     assert.strictEqual(draft.capacityInfo.reserve, 0);
     assert.strictEqual(draft.capacityInfo.capacity, 30);
-    assert.strictEqual(draft.summary.todayCount, 3);
-    assert.strictEqual(draft.summary.todayMin, 24);
-    assert.strictEqual(draft.summary.laterCount, 4);
-    assert.strictEqual(draft.summary.laterMin, 40);
+    assert.strictEqual(draft.summary.todayCount, 7);
+    assert.strictEqual(draft.summary.todayMin, 64);
+    assert.strictEqual(draft.summary.laterCount, 0);
+    assert.strictEqual(draft.summary.laterMin, 0);
+    assert.ok(draft.steps.every(function (s) { return s.scheduled_date === TODAY; }));
 });
 
 // 14. 一般消息：口算 / 英语跟读（加 1 分钟热身）
@@ -325,35 +329,39 @@ check('孩子端文案（模板步骤/反馈/鼓励/周报建议）禁用词命�
     });
 });
 
-// 16. 顺延
-check('未打卡顺延：昨天 pending 步骤移到今天并记 carried_from；done 步骤不动；不扣星', function () {
+// 16. 旧数据统一排到今天
+check('旧数据统一排到今天：排到明天/更晚的也改为今天并清掉顺延标记；已完成步骤也同步；不扣星；再跑不改动', function () {
     const st = store.defaultState();
     st.stars = 3;
     st.plans = planner.templatePlanItems('语文', '2026-12-25');
     st.plans[0].steps[0].status = 'pending';
-    st.plans.push({ id: 'p2', source: 'teacher', subject: '语文', title: 'x', steps: [{ id: 's9', title_child: 'y', est_min: 8, scheduled_date: '2026-12-25', status: 'done', done_at: 1 }] });
+    st.plans[0].steps[0].carried = true;
+    st.plans[0].steps[0].carried_from = '2026-12-24';
+    st.plans.push({ id: 'p2', source: 'teacher', subject: '语文', title: 'x', steps: [{ id: 's9', title_child: 'y', est_min: 8, scheduled_date: '2026-12-28', suggested_date: '2026-12-28', status: 'done', done_at: 1 }] });
     const moved = store.applyCarryOver(st, TODAY);
-    assert.strictEqual(moved, 1);
+    assert.strictEqual(moved, 2);
     assert.strictEqual(st.plans[0].steps[0].scheduled_date, TODAY);
-    assert.strictEqual(st.plans[0].steps[0].carried_from, '2026-12-25');
-    assert.strictEqual(st.plans[1].steps[0].scheduled_date, '2026-12-25');
+    assert.strictEqual(st.plans[0].steps[0].carried, false);
+    assert.strictEqual(st.plans[0].steps[0].carried_from, '');
+    assert.strictEqual(st.plans[1].steps[0].scheduled_date, TODAY);
+    assert.strictEqual(st.plans[1].steps[0].status, 'done');
     assert.strictEqual(st.stars, 3);
+    assert.strictEqual(store.applyCarryOver(st, TODAY), 0, '已统一到今天的步骤不再重复改动');
 });
 
 // 17. 家长改动在重算中保留
-check('家长改动保留：改期与移除后，换词 / 切换抄写听写再重算，移除不回来、手动日期不丢', function () {
+check('家长改动保留：移除后换词 / 切换抄写听写再重算，移除不回来；清空选词 / 移除后 gapNote 仍保留', function () {
     const st = store.load();
     const d = planner.createDraft(parseMessage(WANG_MSG, { today: TODAY }), NOW_1620, st);
     const first = d.steps[0];
     const second = d.steps[1];
-    planner.setStepDate(d, first.id, '2026-12-27');
     planner.removeStep(d, second.id);
     assert.strictEqual(d.steps.length, 6);
     planner.recalc(d, NOW_1620, st);
     assert.strictEqual(d.steps.length, 6, '重算后移除的步骤不回来');
     assert.ok(!d.steps.some(function (s) { return s.id === second.id; }));
     const kept = d.steps.filter(function (s) { return s.id === first.id; })[0];
-    assert.ok(kept && kept.scheduled_date === '2026-12-27' && kept.manual_date === true);
+    assert.ok(kept && kept.scheduled_date === TODAY, '步骤仍在今天');
     d.choice = '听写';
     planner.recalc(d, NOW_1620, st);
     d.choice = '抄写';
@@ -361,7 +369,7 @@ check('家长改动保留：改期与移除后，换词 / 切换抄写听写再�
     assert.strictEqual(d.steps.length, 6, '切回抄写后移除的步骤仍不回来');
     const kept2 = d.steps.filter(function (s) { return s.title_child === first.title_child; })[0];
     assert.ok(kept2, '原步骤应重新生成');
-    assert.strictEqual(kept2.scheduled_date, '2026-12-27', '手动日期跨切换保留');
+    assert.strictEqual(kept2.scheduled_date, TODAY);
     // 停在听写：只留 4 个词仍生成 1 步；清空选词才不出步，提示保留在 gapNote（供确认页展示）
     const d2 = planner.createDraft(parseMessage(WANG_MSG, { today: TODAY }), NOW_1620, st);
     d2.choice = '听写';
@@ -375,10 +383,11 @@ check('家长改动保留：改期与移除后，换词 / 切换抄写听写再�
     planner.recalc(d2, NOW_1620, st);
     assert.strictEqual(d2.steps.filter(function (s) { return s.task_kind === 'dictation'; }).length, 0);
     assert.ok(d2.gapNote.indexOf('至少 1 个') >= 0, d2.gapNote);
-    // 改日期后 gapNote 不被清空
+    // 移除一步后 gapNote 不被清空
     const other = d2.steps[0];
-    planner.setStepDate(d2, other.id, '2026-12-27');
-    assert.ok(d2.gapNote.indexOf('至少 1 个') >= 0, 'setStepDate 后仍保留 gapNote');
+    planner.removeStep(d2, other.id);
+    assert.ok(d2.gapNote.indexOf('至少 1 个') >= 0, 'removeStep 后仍保留 gapNote');
+    assert.ok(!d2.steps.some(function (s) { return s.id === other.id; }), '移除的步骤不在列表里');
 });
 
 // 18. 只留最小必做

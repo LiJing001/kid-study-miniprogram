@@ -2,7 +2,7 @@
     <view class="hero">
         <view class="row-between">
             <view class="grow">
-                <text class="eyebrow">小步星球 · 今天</text>
+                <text class="eyebrow">小步星球 · 任务</text>
                 <view class="h1 hero-title">{{greeting}}，{{nickname}}</view>
                 <text class="small">{{dateLabel}}</text>
             </view>
@@ -56,7 +56,7 @@
 
     <view class="card empty-card" wx:else>
         <view class="empty-mark">○</view>
-        <text class="h2">今天还没有安排</text>
+        <text class="h2">还没有安排任务</text>
         <text class="p muted empty-text">可以先去问问爸爸妈妈，或者自己安静做一段专注练习。</text>
         <button class="btn btn-soft btn-lg btn-block" bindtap="goFocus">做一段专注练习</button>
     </view>
@@ -68,7 +68,7 @@
 <view class="nav">
     <view class="nav-item active" bindtap="goToday">
         <view class="nav-dot"></view>
-        <text>今日</text>
+        <text>任务</text>
     </view>
     <view class="nav-item" bindtap="goStars">
         <view class="nav-dot"></view>

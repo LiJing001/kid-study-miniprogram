@@ -47,7 +47,7 @@
         <view class="switch-row">
             <view class="grow">
                 <text class="profile-label">每日时长上限</text>
-                <text class="small block">放不下的步骤顺延到明天，不硬塞。</text>
+                <text class="small block">所有步骤都排进任务列表，不按天拆分；上限只作参考。</text>
             </view>
             <view class="stepper">
                 <view class="stepper-btn" data-key="dailyLimit" data-delta="-1" bindtap="changeProfile">−</view>
@@ -113,7 +113,7 @@
     <text class="section-title">隐私与数据</text>
     <view class="card">
         <view class="tip-row"><text class="tip-dot">1</text><text class="tip-text">全部数据（计划、星星、记录、老师原话）只保存在本机微信小程序的本地存储里，不上传服务器，也不调用微信登录。</text></view>
-        <view class="tip-row"><text class="tip-dot">2</text><text class="tip-text">老师原话最多保留 7 天，超期自动清除；也可在「本周任务板」里手动清掉原话或删除整条任务。</text></view>
+        <view class="tip-row"><text class="tip-dot">2</text><text class="tip-text">老师原话最多保留 7 天，超期自动清除；也可在「任务板」里手动清掉原话或删除整条任务。</text></view>
         <view class="tip-row"><text class="tip-dot">3</text><text class="tip-text">粘贴的文字里，手机号、证件号样式会自动隐藏；署名、@提醒、表情序号会自动去掉。</text></view>
         <view class="tip-row"><text class="tip-dot">4</text><text class="tip-text">换手机或删掉小程序，本机数据不会跟过去。可以在下面导出备份。</text></view>
     </view>
@@ -129,7 +129,7 @@
         </view>
         <button class="btn btn-ghost btn-block" bindtap="exportData">导出数据（复制到剪贴板）</button>
         <button class="btn btn-ghost btn-block danger-btn" bindtap="resetAll">清空全部数据</button>
-        <button class="link-btn mt8" bindtap="goBoard">去「本周任务板」管理老师任务</button>
+        <button class="link-btn mt8" bindtap="goBoard">去「任务板」管理老师任务</button>
     </view>
 </view>
 

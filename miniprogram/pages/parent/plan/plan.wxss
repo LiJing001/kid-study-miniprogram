@@ -77,13 +77,6 @@
     padding: 12rpx 0 0;
 }
 
-.step-date {
-    width: 210rpx;
-    flex-shrink: 0;
-    font-size: 22rpx;
-    color: #6B7C85;
-}
-
 .plan-step-title {
     flex: 1;
     min-width: 0;

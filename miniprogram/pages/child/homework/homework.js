@@ -152,7 +152,7 @@ Page({
             return;
         }
         this.item = item;
-        // 与今日页一致：列出这个任务的全部步骤（含排到明天/后面或没写日期的），孩子可以直接做
+        // 与任务页一致：列出这个任务的全部步骤（不按日期拆分），孩子可以直接做
         const todaySteps = (item.steps || [])
             .slice()
             .sort((a, b) => (a.seq || 0) - (b.seq || 0));
@@ -991,7 +991,7 @@ Page({
             starAwarded: starAwarded,
         });
         const hasNext = this.steps.some((s, i) => i > idx && s.status !== 'done');
-        fbData.nextLabel = hasNext ? '下一步' : '看看今天的小结';
+        fbData.nextLabel = hasNext ? '下一步' : '看看小结';
         this.setData({ mode: 'feedback', feedback: fbData });
         this.speak('done_step');
         this.feedbackTimer = setTimeout(() => {
@@ -1039,7 +1039,7 @@ Page({
             }
         }
         if (next < 0) {
-            wx.showToast({ title: '这一步先留到下次，先回今日吧', icon: 'none' });
+            wx.showToast({ title: '这一步先留到下次，先回任务吧', icon: 'none' });
             return;
         }
         // 「放一放」这一步由 skip_step 说话，换到的新一步不再重复报开始

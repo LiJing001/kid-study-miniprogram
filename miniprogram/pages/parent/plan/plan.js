@@ -1,4 +1,4 @@
-// 家长端 · 计划（今日计划、模板一键排、录入老师任务 / 本周任务板入口）
+// 家长端 · 计划（今日计划、模板一键排、录入老师任务 / 任务板入口）
 const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
 const planner = require('../../../utils/planner.js');
@@ -67,11 +67,8 @@ Page({
                 todayCount: todayCount,
                 doneText: done > 0 ? '已完成 ' + done + ' / ' + steps.length + ' 步' : '共 ' + steps.length + ' 步',
                 steps: steps.map(function (s) {
-                    const d = s.scheduled_date || today;
-                    const suffix = d === today ? '（今天）' : (d === dateUtil.addDays(today, 1) ? '（明天）' : '');
                     return {
                         id: s.id,
-                        dateLabel: dateUtil.shortLabel(d) + suffix,
                         title: s.title_child,
                         est: s.est_min,
                         done: s.status === 'done',
@@ -168,7 +165,7 @@ Page({
         if (!id) return;
         ui.ask(this, {
             title: '删掉这个任务？',
-            content: '删掉后它不会出现在孩子的今日任务里，已经得到的星星不会扣。',
+            content: '删掉后它不会出现在孩子的任务里，已经得到的星星不会扣。',
             confirmText: '删掉',
             cancelText: '先留着',
             tone: 'danger',

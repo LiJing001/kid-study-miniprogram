@@ -62,7 +62,7 @@
 
     <view class="row-between section-head">
         <text class="h3">最近写作业 / 专注记录</text>
-        <button class="link-btn" bindtap="goBoard">本周任务板 ›</button>
+        <button class="link-btn" bindtap="goBoard">任务板 ›</button>
     </view>
     <view class="card" wx:if="{{hasSessions}}">
         <view class="session-row" wx:for="{{sessions}}" wx:key="id">

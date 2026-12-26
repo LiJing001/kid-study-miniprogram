@@ -36,7 +36,7 @@
 <view class="nav">
     <view class="nav-item" bindtap="goToday">
         <view class="nav-dot"></view>
-        <text>今日</text>
+        <text>任务</text>
     </view>
     <view class="nav-item" bindtap="goStars">
         <view class="nav-dot"></view>

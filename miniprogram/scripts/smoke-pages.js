@@ -1,5 +1,5 @@
 // 页面逻辑冒烟测试（Node 模拟 wx 环境，不依赖微信开发者工具）
-// 覆盖：解析确认页 → 加入计划 → 任务板改日期/清原文/删整条 → 计划页删除任务 → 内容签字/撤回 → 工具改档案/改口令/导出/清空
+// 覆盖：解析确认页（无日期选择）→ 加入计划 → 任务板按任务展示/清原文/移除步骤/删整条 → 计划页删除任务 → 内容签字/撤回 → 工具改档案/改口令/导出/清空
 // 确认类交互统一走页内确认框（utils/ui.js）：action 后应看到 confirmBox.show，再调 page.confirmOk() / page.confirmCancel()
 // 用法：node miniprogram/scripts/smoke-pages.js
 const assert = require('assert');
@@ -90,7 +90,7 @@ function resetDraft() {
     store.saveDraft(makeDraft());
 }
 
-step('确认页：构建视图（3 学习项 + 1 家长准备 + 2 提醒 + 6 步）', function () {
+step('确认页：构建视图（3 学习项 + 1 家长准备 + 2 提醒 + 7 步，全部排进任务列表、无日期选择）', function () {
     const state = store.load();
     state.contentSign = { chars: false, writeChars: false, charsAt: '', writeCharsAt: '' };
     store.save(state);
@@ -102,17 +102,21 @@ step('确认页：构建视图（3 学习项 + 1 家长准备 + 2 提醒 + 6 步
     assert.strictEqual(page.data.studyItems.length, 3);
     assert.strictEqual(page.data.prepItems.length, 1);
     assert.strictEqual(page.data.reminders.length, 2);
-    // 7 步 = 今天 6 步（抄写 4 + 朗读 2）+ 顺延到明天 1 步（打印 12′）
+    // 7 步 = 抄写 4 + 朗读 2 + 打印 1，全部排进任务列表（不按天拆分）
     assert.strictEqual(page.data.steps.length, 7);
+    page.data.steps.forEach(function (s) {
+        assert.strictEqual(s.dateValue, undefined, '步骤不再带可改日期的日期值');
+        assert.strictEqual(s.dateLabel, undefined, '步骤不再带排期文字');
+    });
     assert.strictEqual(page.data.canCommit, true);
     assert.ok(page.data.hasChoice && page.data.choices.length === 2, '应有抄写/听写二选一');
     assert.ok(page.data.removalsText.indexOf('王老师') >= 0);
     assert.strictEqual(page.data.hasOptionalOption, true);
     // 明细里应该有查表数量
     assert.ok(page.data.tables.length >= 1 && page.data.tables[0].rows.length === 3);
-    // 摘要提示
-    assert.ok(page.data.summaryNote.indexOf('今天做这 6 步') >= 0, page.data.summaryNote);
-    assert.ok(page.data.summaryNote.indexOf('其余 1 步顺延到明天') >= 0, page.data.summaryNote);
+    // 摘要提示：不再按天拆分
+    assert.strictEqual(page.data.summaryNote, '共 7 步，约 64 分钟，都排进任务列表（不按天拆分）');
+    assert.ok(page.data.capacityNote.indexOf('只作参考') >= 0, page.data.capacityNote);
 });
 
 step('确认页：切到听写 → 2 步听写（程序播报）；留 4 个词仍 1 步、清空选词才消失并给提示', function () {
@@ -189,24 +193,24 @@ step('确认页：打开抄写词面板并换词，步骤跟着重算', function
     assert.ok(page.data.gapNote.indexOf('至少 1 个') >= 0, page.data.gapNote);
 });
 
-step('确认页：改一步日期到明天 + 移除一步（重算后仍保留改动）+ 只留最小必做', function () {
+step('确认页：无日期选择；移除一步（重算后仍保留改动）+ 只留最小必做', function () {
     resetDraft();
     const page = loadPage('pages/parent/confirm/confirm.js');
     page.onLoad({});
     const before = page.data.steps.length;
+    assert.strictEqual(before, 7);
+    assert.strictEqual(page.onStepDate, undefined, '确认页不再有改日期方法');
     const first = page.data.steps[0];
-    page.onStepDate({ currentTarget: { dataset: { id: first.id } }, detail: { value: '2026-12-27' } });
-    assert.strictEqual(page.data.steps.filter(function (s) { return s.id === first.id; })[0].dateValue, '2026-12-27');
     const second = page.data.steps[1];
     page.removeStep(tap({ id: second.id }));
     assert.strictEqual(page.data.steps.length, before - 1);
-    // 重算不丢改动：重新载入草稿仍是 6 步（原 7 步移除 1 步），且第一步日期仍是明天
+    // 重算不丢改动：重新载入草稿仍是 6 步（原 7 步移除 1 步）
     const page2 = loadPage('pages/parent/confirm/confirm.js');
     page2.onLoad({});
     assert.strictEqual(page2.data.steps.length, 6, '重新载入后仍是 6 步');
-    const movedAgain = page2.data.steps.filter(function (s) { return s.id === first.id; })[0];
-    assert.strictEqual(movedAgain.dateValue, '2026-12-27', '手动改的日期保留');
-    // 换词触发重算后，已移除的那一步不回来、改过的日期也不丢
+    const keptFirst = page2.data.steps.filter(function (s) { return s.id === first.id; })[0];
+    assert.ok(keptFirst, '未移除的步骤保留');
+    // 换词触发重算后，已移除的那一步不回来
     page2.openCopyPanel();
     const g = page2.data.wordPanel.groups[1];
     const w0 = g.words[0].word;
@@ -214,7 +218,7 @@ step('确认页：改一步日期到明天 + 移除一步（重算后仍保留�
     page2.toggleWord(tap({ word: w0, unit: g.unit }));
     page2.closeWordPanel();
     assert.strictEqual(page2.data.steps.length, 6, '换词重算后仍为 6 步');
-    assert.strictEqual(page2.data.steps.filter(function (s) { return s.id === first.id; })[0].dateValue, '2026-12-27');
+    assert.ok(!page2.data.steps.some(function (s) { return s.id === second.id; }), '移除的步骤不回来');
 
     // 只留最小必做：抄写每单元 1 组（4 词）+ 朗读只读第 1 单元 + 打印 1 张
     const fullSteps = page2.data.steps.length;
@@ -241,7 +245,8 @@ step('确认页：点「加入计划」→ 写 plans / reminders / teacherTasks�
     page.toggleOptional({ detail: { value: true } });
     assert.strictEqual(page.data.includeOptional, true);
     assert.strictEqual(page.data.steps.length, 8, '7 步 + 1 步可选准备');
-    assert.ok(page.data.summaryNote.indexOf('今天做这 6 步') >= 0);
+    assert.ok(page.data.summaryNote.indexOf('共 8 步') >= 0, page.data.summaryNote);
+    assert.ok(page.data.summaryNote.indexOf('都排进任务列表') >= 0, page.data.summaryNote);
     page.commit();
     const state = store.load();
     assert.strictEqual(state.plans.length, 4, '3 学习 plan + 1 可选准备 plan');
@@ -252,27 +257,27 @@ step('确认页：点「加入计划」→ 写 plans / reminders / teacherTasks�
     assert.strictEqual(calls.nav[calls.nav.length - 1], 'reLaunch /pages/parent/board/board?added=1');
 });
 
-step('任务板：分组展示、added 提示、改日期、只清原话、删整条', function () {
+step('任务板：按任务列出全部步骤（无日期选择）、added 提示、只清原话、移除步骤、删整条', function () {
     const page = loadPage('pages/parent/board/board.js');
     page.onLoad({ added: '1' });
     page.onShow();
     assert.strictEqual(page.data.added, true);
-    // 8 步 = 今天 6 + 明天 2（打印 1 步顺延 + 可选准备 1 步）
+    // 8 步 = 3 个学习任务（4 + 2 + 1 步）+ 1 个可选准备任务（1 步），按任务列出、不按天分
     assert.strictEqual(page.data.totalSteps, 8);
-    assert.strictEqual(page.data.days.length, 7);
-    assert.strictEqual(page.data.days[0].count, 6);
-    assert.strictEqual(page.data.days[1].count, 2);
-    const optStep = page.data.days[1].steps.filter(function (x) { return x.isOptional; });
-    assert.strictEqual(optStep.length, 1, '可选准备应排在明天（彩排前一天）');
+    assert.strictEqual(page.data.doneSteps, 0);
+    assert.strictEqual(page.data.tasks.length, 4);
+    assert.strictEqual(page.data.tasks[0].steps.length, 4, '第 1 个任务（抄写）4 步');
+    assert.strictEqual(page.data.tasks[1].steps.length, 2, '朗读 2 步');
+    assert.strictEqual(page.data.tasks[2].steps.length, 1, '打印 1 步');
+    assert.strictEqual(page.data.tasks[3].steps.length, 1, '可选准备 1 步');
+    assert.strictEqual(page.data.tasks[3].steps[0].isOptional, true, '可选准备也在任务列表里');
+    assert.strictEqual(page.data.tasks[0].steps[0].seq, 1);
+    assert.strictEqual(page.data.tasks[0].steps[0].dateValue, undefined, '步骤不再带日期值');
+    assert.strictEqual(page.data.days, undefined, '不再按 7 天分组');
+    assert.strictEqual(page.onDate, undefined, '任务板不再有改日期方法');
     assert.strictEqual(page.data.hasTeacherTasks, true);
     const rawBefore = page.data.teacherTasks[0].excerpt;
     assert.ok(rawBefore.indexOf('王老师') >= 0, '记录应保留老师原话摘录');
-
-    // 改一步到明天
-    const s = page.data.days[0].steps[0];
-    page.onDate({ currentTarget: { dataset: { id: s.id, plan: s.planId } }, detail: { value: '2026-12-27' } });
-    assert.strictEqual(page.data.days[0].count, 5);
-    assert.strictEqual(page.data.days[1].count, 3);
 
     // 只清原话：步骤保留
     page.clearRaw(tap({ id: page.data.teacherTasks[0].id }));
@@ -285,8 +290,8 @@ step('任务板：分组展示、added 提示、改日期、只清原话、删�
     assert.strictEqual(state1.plans.length, 4);
 
     // 移除这一步：先取消一次（应保持不变），再确认
-    const stepId = page.data.days[0].steps[0].id;
-    const planId = page.data.days[0].steps[0].planId;
+    const stepId = page.data.tasks[0].steps[0].id;
+    const planId = page.data.tasks[0].id;
     const beforeSteps = state1.plans.reduce(function (a, p) { return a + p.steps.length; }, 0);
     page.removeStep(tap({ id: stepId, plan: planId }));
     assert.strictEqual(page.data.confirmBox.show, true, '移除步骤应先弹页内确认框');

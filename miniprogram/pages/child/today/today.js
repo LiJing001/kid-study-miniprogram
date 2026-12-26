@@ -1,4 +1,4 @@
-// 孩子端 · 今日任务
+// 孩子端 · 任务（全部任务与步骤，不按日期拆分）
 const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
 
@@ -26,7 +26,7 @@ Page({
 
         const groups = [];
         (state.plans || []).forEach(function (item) {
-            // 孩子端显示这个任务的全部步骤（不再只显示排到今天及更早的：排到明天/后面的、没写日期的也一并列出）
+            // 孩子端显示这个任务的全部步骤（不按日期拆分、不显示日期，统一叫「任务」）
             const todaySteps = (item.steps || [])
                 .slice()
                 .sort(function (a, b) {
@@ -57,15 +57,15 @@ Page({
                 id: item.id,
                 subject: item.subject || '其他',
                 subjectClass: SUBJECT_CLASS[item.subject] || 'tag-gray',
-                sourceLabel: item.source === 'teacher' ? '老师任务' : '今日计划',
+                sourceLabel: item.source === 'teacher' ? '老师任务' : '学习计划',
                 title: item.title,
                 steps: steps,
                 doneCount: done,
                 totalCount: todaySteps.length,
-                progressText: '今日 ' + todaySteps.length + ' 步 · 已完成 ' + done + ' 步',
+                progressText: '共 ' + todaySteps.length + ' 步 · 已完成 ' + done + ' 步',
                 allDone: done === todaySteps.length,
                 review: done === todaySteps.length && todaySteps.some(dictStep),
-                btnText: done === todaySteps.length ? '今天这部分做好啦' : '去写作业（约 ' + pendingMin + ' 分钟）',
+                btnText: done === todaySteps.length ? '这部分做好啦' : '去写作业（约 ' + pendingMin + ' 分钟）',
                 firstPendingId: firstPending ? firstPending.id : '',
             });
         });

@@ -550,7 +550,7 @@ step('今日页：已完成的听写步骤 / 分组带 review=1 打开；未完�
     assert.ok(calls.nav[calls.nav.length - 1].indexOf('review=1') < 0 && calls.nav[calls.nav.length - 1].indexOf('stepId=s3') >= 0, '未完成步骤不带 review');
 });
 
-step('孩子端显示全部任务：排到明天 / 没写日期的步骤也列在今日页，写作业页也能直接开始做', function () {
+step('孩子端任务页：列出全部步骤（不按日期、文案改叫「共 N 步」），写作业页也能直接开始做', function () {
     seedState();
     const st = store.load();
     const TOMORROW = dateUtil.addDays(TODAY, 1);
@@ -565,11 +565,12 @@ step('孩子端显示全部任务：排到明天 / 没写日期的步骤也列�
     store.save(st);
     const today = loadPage('pages/child/today/today.js', {});
     const g = today.data.groups.filter(function (x) { return x.id === 'p3'; })[0];
-    assert.ok(g, '排到明天的任务也出现在今日页');
+    assert.ok(g, '排到明天的任务也出现在任务页');
     assert.strictEqual(g.steps.length, 3, '今天 / 明天 / 没写日期的步骤全部列出');
     assert.deepStrictEqual(g.steps.map(function (s) { return s.title; }), ['口算第 1 页', '口算第 2 页', '口算第 3 页']);
     assert.strictEqual(g.totalCount, 3);
-    assert.strictEqual(g.progressText, '今日 3 步 · 已完成 0 步', '不标日期、沿用今日叫法');
+    assert.strictEqual(g.progressText, '共 3 步 · 已完成 0 步', '文案改叫「共 N 步」，不再写今日');
+    assert.strictEqual(g.sourceLabel, '学习计划');
     assert.strictEqual(g.btnText, '去写作业（约 15 分钟）');
     assert.strictEqual(g.steps[1].dateLabel, undefined, '行内不出现日期标签');
     // 点明天的步骤进入写作业页：能直接开始做，步骤条也是全部 3 步
@@ -583,6 +584,18 @@ step('孩子端显示全部任务：排到明天 / 没写日期的步骤也列�
     assert.strictEqual(page.data.stepTitle, '口算第 2 页');
     assert.strictEqual(page.data.dots.length, 3);
     cleanup(page);
+    // 全部做完后按钮文案也不再写「今天」；旧数据排到明天的步骤读取时统一回到今天
+    const st2 = store.load();
+    (st2.plans.filter(function (p) { return p.id === 'p3'; })[0].steps || []).forEach(function (s) { s.status = 'done'; });
+    store.save(st2);
+    const today2 = loadPage('pages/child/today/today.js', {});
+    const g2 = today2.data.groups.filter(function (x) { return x.id === 'p3'; })[0];
+    assert.strictEqual(g2.allDone, true);
+    assert.strictEqual(g2.btnText, '这部分做好啦', '全部做完文案不再写「今天」');
+    const st3 = store.load();
+    st3.plans.filter(function (p) { return p.id === 'p3'; })[0].steps.forEach(function (s) {
+        assert.strictEqual(s.scheduled_date, TODAY, '旧数据排到明天的步骤统一改为今天');
+    });
 });
 
 function stepAsync(name, fn) {

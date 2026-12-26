@@ -33,7 +33,7 @@ Page({
         this.spokenMid5 = false;
         this.spokenMid10 = false;
         this.spokenNear = false;
-        // 语音交互：进来先问一句想专注多久（从今日点「做一段专注练习」/「开始了」进来时说话）
+        // 语音交互：进来先问一句想专注多久（从任务页点「做一段专注练习」/「开始了」进来时说话）
         voice.say('focus_setup');
     },
 

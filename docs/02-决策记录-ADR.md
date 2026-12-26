@@ -299,3 +299,18 @@
 - 验证：`check-project.js` ALL PASS；`test-dictation.js` 17/17 通过；`test-voice.js` 19/19；`test-planner.js` 22/22；`smoke-pages.js` 10/10；`validate_content.py` ALL PASS；主包 2,087,192 B（1.991 MiB，余量约 10 KB）。
 - 影响：`miniprogram/pages/child/homework/homework.{js,wxml,wxss}`、`miniprogram/scripts/test-dictation.js`、`README.md`、`miniprogram/README.md`。
 - 未覆盖 / 风险：无真机，重新听写页的排版（顶栏组号、底部「先不听了，回听」）、整组逐组衔接的节奏、与回听页之间的切换观感均只在 Node 模拟验证；主包余量缩到约 10 KB（本次 WXML 复制了一份听写卡、JS 加约 4 KB），后续再加音频/界面需先腾空间。
+
+## ADR-029 取消任务日期选择（统一排进今天、不按天拆分）＋ 孩子端「今日」改名「任务」
+- 日期：2026-12-26 晚｜状态：**已执行**
+- 触发：家长「任务里面取消日期选择，孩子端今日改为任务」。确认口径：只取消确认页的排期日期选择（追问后确认任务板的日期选择也一并去掉）；全部步骤默认排今天、不按天分；旧数据里已排到明天或更晚的步骤也统一改为今天；孩子端名称与文案都改。
+- 决策：
+  1. **确认页（`pages/parent/confirm/confirm`）**：去掉每个步骤的 `<picker mode="date">`「排期 · 日期」与「可改日期」提示，步骤只保留「这一步先不做」；删除 `onStepDate`、步骤视图字段 `dateValue / dateLabel`；`.date-pick / .date-pick-val` 样式删除，`.step-ctrl` 改为右对齐。文案去掉「改日期」；可选准备提示改为「单独列成一步，排在任务列表里」；`capacityNote` 改为参考提示（过 20:30「今天可以先做到这；新增的步骤照样排进任务列表」，否则「…只作参考，不限制加入」）。
+  2. **排期（`utils/planner.js`）**：`recalc` 不再按容量 / 20:30 顺延，所有步骤（含可选准备）`scheduled_date = suggested_date = today`；`keepStep` 删除日期锁与顺延继承；删除 `setStepDate` 与 `dateLocks` 出口；`summarize` 改为「共 N 步，约 M 分钟，都排进任务列表（不按天拆分）」，`laterCount / laterMin` 恒 0；`computeCapacity` 仍计算，仅作参考提示。
+  3. **旧数据（`utils/store.js`）**：`applyCarryOver(state, today)` 改为把所有计划步骤的 `scheduled_date / suggested_date` 统一为 `today`，清掉 `carried / carried_from / manual_date / lock_date`，返回改动条数（各页 `moved > 0` 才 `store.save`；再跑返回 0 不会反复写盘）。
+  4. **任务板（`pages/parent/board/board`）**：不再按 7 天分组（删除 `days / dayMap / onDate`），改为按任务（plan）列出全部步骤（序号、标题、估算分钟、可选 / 播报 / 要打印 / 做完啦标签、底部「移除这一步」）；顶部「今日 · 共 N 步（已完成 M 步，约 K 分钟）」；banner 与用法说明更新（孩子端「任务」直接列出全部步骤）；老师任务记录、清原话、删整条保留。`board.json` 与入口文案「本周任务板」统一改「任务板」（`tools`、`overview`）。
+  5. **计划页 / 工具页**：计划页步骤行去掉日期列（`.step-date` 删除），文案「超过上限也照样排进任务列表，不再顺延到明天」；「本周任务板」按钮改「任务板」；删任务确认文案改「孩子的任务」。工具页上限说明改「所有步骤都排进任务列表，不按天拆分；上限只作参考」；入口改「任务板」。
+  6. **孩子端「今日」→「任务」**：`today.json` 标题「任务」；`today.wxml` eyebrow「小步星球 · 任务」、空态「还没有安排任务」、底部导航「任务」；`today.js` 进度「共 N 步 · 已完成 M 步」、来源「学习计划」、做完按钮「这部分做好啦」；`homework.wxml`「这段完成啦」「回到任务」「回任务」「先回任务看看安排吧」；`homework.js`「看看小结」「先回任务吧」；`focus.wxml`「先回任务」「回到任务」；`stars.wxml` / `me.wxml` 导航「任务」。
+  7. **测试**：`test-planner.js` 改写日期相关 7 条（全排今天、21:00 也排今天、可选准备排今天、无 `setStepDate`、容量仅参考、`applyCarryOver` 统一今天、移除后重算保留）仍 22/22；`smoke-pages.js` 确认页/任务板断言重写（无日期字段、`tasks` 4 个 8 步）10/10；`test-dictation.js` 任务页文案断言改「共 3 步 · 已完成 0 步」「学习计划」「这部分做好啦」并断言旧数据回今天，17/17；`test-voice.js` 19/19。
+- 验证：`check-project.js` ALL PASS（14 页 / 20 JSON / 15 WXSS / 196 事件 / 693 class）；`test-planner.js` 22/22；`smoke-pages.js` 10/10；`test-dictation.js` 17/17；`test-voice.js` 19/19；`validate_content.py` ALL PASS；主包 2,080,393 B（1.984 MiB，余约 16 KB）。
+- 影响：`miniprogram/utils/{planner,store}.js`、`miniprogram/pages/parent/{confirm,board,plan,tools,overview}/*`、`miniprogram/pages/child/{today,homework,focus,stars,me}/*`、`miniprogram/scripts/{test-planner,smoke-pages,test-dictation}.js`、`README.md`、`miniprogram/README.md`。
+- 未覆盖 / 风险：无微信开发者工具与真机，确认页去掉选择器后的行距、任务板按任务卡片的观感、计划页去掉日期列后的排版均未实测；`test-voice.js` 仍用旧 fixture 标题「今日作业」（不影响）；语音音频里仍可能说「今天」（未重生成，属旧语音内容）；家长端「今日计划」页面名、`今日已排` 额度提示保留（未改，家长端页面名不在本次诉求内）。

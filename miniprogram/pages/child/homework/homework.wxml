@@ -106,15 +106,15 @@
     <text class="result-auto">稍等一下，会自动进入下一步</text>
 </view>
 
-<!-- 今日小结 -->
+<!-- 任务小结 -->
 <view class="hw-result" wx:elif="{{mode === 'summary'}}">
-    <text class="result-eyebrow">今天这段完成啦</text>
+    <text class="result-eyebrow">这段完成啦</text>
     <text class="result-heading">你用了约 {{summary.totalMin}} 分钟</text>
     <view class="summary-card">
         <text class="summary-line" wx:for="{{summary.doneLines}}" wx:key="*this">· {{item}}</text>
     </view>
     <text class="result-body">{{summary.starsText}}</text>
-    <button class="btn btn-primary btn-xl" bindtap="backToday">回到今日</button>
+    <button class="btn btn-primary btn-xl" bindtap="backToday">回到任务</button>
     <button class="btn btn-ghost btn-lg btn-block" bindtap="goStarsPage">去看看我的星星</button>
 </view>
 
@@ -135,7 +135,7 @@
         <button class="btn btn-soft btn-sm" disabled="{{!reviewCanNext}}" bindtap="reviewNext">下一个</button>
     </view>
     <button class="btn btn-soft btn-lg btn-block rv-redo" bindtap="startRedo">重新听写</button>
-    <button class="btn btn-ghost btn-lg btn-block rv-back" bindtap="backToday">回今日</button>
+    <button class="btn btn-ghost btn-lg btn-block rv-back" bindtap="backToday">回任务</button>
 </view>
 
 <!-- 已完成的听写任务：重新听写（多练一遍：不记星星、不记时间、不改完成状态，读完回到回听） -->
@@ -193,6 +193,6 @@
 
 <view class="hw-result" wx:else>
     <text class="result-heading">找不到这一步任务</text>
-    <text class="result-body">先回今日看看今天的安排吧。</text>
-    <button class="btn btn-primary btn-xl" bindtap="backToday">回到今日</button>
+    <text class="result-body">先回任务看看安排吧。</text>
+    <button class="btn btn-primary btn-xl" bindtap="backToday">回到任务</button>
 </view>

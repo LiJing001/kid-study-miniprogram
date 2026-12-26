@@ -1,22 +1,20 @@
-// 家长端 · 本周任务板（接下来 7 天：按日期看步骤、改日期、删步骤、删老师任务并清原文）
+// 家长端 · 任务板（按任务列出全部步骤、不按日期拆分；移除步骤、清老师原话、删整条老师任务）
 const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
 const ui = require('../../../utils/ui.js');
 
 const SUBJECT_CLASS = { 语文: 'tag-green', 数学: 'tag-blue', 英语: 'tag-amber', 其他: 'tag-gray' };
 const VERIFY_LABEL = { program_read: '程序播报', parent_read: '家长读词', parent_confirm: '家长看过', parent_sign: '家长签字' };
-const DAYS_AHEAD = 7;
 
 Page({
     data: {
         added: false,
         todayLabel: '',
-        days: [],
+        tasks: [],
         hasAnySteps: false,
         totalSteps: 0,
         doneSteps: 0,
-        todayMin: 0,
-        todayCount: 0,
+        totalMin: 0,
         teacherTasks: [],
         hasTeacherTasks: false,
         hasDraft: false,
@@ -40,71 +38,47 @@ Page({
         const moved = store.applyCarryOver(state, today);
         if (moved > 0) store.save(state);
 
-        const dayMap = {};
-        const days = [];
-        for (let i = 0; i < DAYS_AHEAD; i++) {
-            const d = dateUtil.addDays(today, i);
-            let label = dateUtil.shortLabel(d);
-            if (i === 0) label = '今天 · ' + label;
-            else if (i === 1) label = '明天 · ' + label;
-            const day = {
-                date: d,
-                label: label,
-                isToday: i === 0,
-                isWeekend: dateUtil.isWeekend(d),
-                steps: [],
-                count: 0,
-                totalMin: 0,
-                hasSteps: false,
-            };
-            dayMap[d] = day;
-            days.push(day);
-        }
-
         let totalSteps = 0;
         let doneSteps = 0;
-        let todayMin = 0;
-        let todayCount = 0;
-
+        let totalMin = 0;
+        const tasks = [];
         (state.plans || []).forEach(function (item) {
             const steps = (item.steps || []).slice().sort(function (a, b) { return (a.seq || 0) - (b.seq || 0); });
+            if (!steps.length) return;
+            let planMin = 0;
+            let done = 0;
             steps.forEach(function (s) {
-                const d = s.scheduled_date || today;
-                totalSteps += 1;
-                if (s.status === 'done') doneSteps += 1;
-                if (d === today) {
-                    todayMin += s.est_min || 0;
-                    todayCount += 1;
-                }
-                const day = dayMap[d];
-                if (!day) return;
-                day.steps.push({
-                    id: s.id,
-                    planId: item.id,
-                    subject: item.subject || '其他',
-                    subjectClass: SUBJECT_CLASS[item.subject] || 'tag-gray',
-                    title: s.title_child,
-                    est: s.est_min || 0,
-                    dateValue: d,
-                    done: s.status === 'done',
-                    verifyLabel: VERIFY_LABEL[s.verify_mode] || '',
-                    needsPrint: !!s.needs_print,
-                    isOptional: !!s.is_optional,
-                    carried: !!s.carried,
-                    carriedLabel: s.carried && s.carried_from ? '顺延（原定 ' + dateUtil.shortLabel(s.carried_from) + '）' : '',
-                    sourceLabel: item.source === 'teacher' ? '老师任务' : '模板计划',
-                    planTitle: item.title || '',
-                });
+                planMin += s.est_min || 0;
+                if (s.status === 'done') done += 1;
             });
-        });
-
-        days.forEach(function (day) {
-            const normal = day.steps.filter(function (s) { return !s.isOptional; });
-            const optional = day.steps.filter(function (s) { return s.isOptional; });
-            day.steps = normal.concat(optional);
-            day.count = day.steps.length;
-            day.hasSteps = day.count > 0;
-            day.totalMin = day.steps.reduce(function (acc, s) { return acc + s.est; }, 0);
+            tasks.push({
+                id: item.id,
+                subject: item.subject || '其他',
+                subjectClass: SUBJECT_CLASS[item.subject] || 'tag-gray',
+                sourceLabel: item.source === 'teacher' ? '老师任务' : (item.source === 'template' ? '计划模板' : '计划'),
+                title: item.title || '未命名任务',
+                planMin: planMin,
+                stepCount: steps.length,
+                doneCount: done,
+                allDone: done === steps.length,
+                progressText: done > 0 ? '已完成 ' + done + ' / ' + steps.length + ' 步' : '共 ' + steps.length + ' 步',
+                steps: steps.map(function (s) {
+                    return {
+                        id: s.id,
+                        planId: item.id,
+                        seq: s.seq || 0,
+                        title: s.title_child,
+                        est: s.est_min || 0,
+                        done: s.status === 'done',
+                        verifyLabel: VERIFY_LABEL[s.verify_mode] || '',
+                        needsPrint: !!s.needs_print,
+                        isOptional: !!s.is_optional,
+                    };
+                }),
+            });
+            totalSteps += steps.length;
+            doneSteps += done;
+            totalMin += planMin;
         });
 
         // 老师任务记录（原文保留 7 天，可手动清）
@@ -131,12 +105,11 @@ Page({
         this.setData({
             added: this.added,
             todayLabel: dateUtil.labelCn(today),
-            days: days,
+            tasks: tasks,
             hasAnySteps: totalSteps > 0,
             totalSteps: totalSteps,
             doneSteps: doneSteps,
-            todayMin: todayMin,
-            todayCount: todayCount,
+            totalMin: totalMin,
             teacherTasks: teacherTasks,
             hasTeacherTasks: teacherTasks.length > 0,
             hasDraft: !!store.loadDraft(),
@@ -146,34 +119,6 @@ Page({
     dismissAdded() {
         this.added = false;
         this.setData({ added: false });
-    },
-
-    onDate(e) {
-        const stepId = e.currentTarget.dataset.id;
-        const planId = e.currentTarget.dataset.plan;
-        const value = e.detail.value;
-        if (!stepId || !value) return;
-        const state = store.load();
-        let hit = null;
-        (state.plans || []).forEach(function (p) {
-            if (p.id !== planId) return;
-            (p.steps || []).forEach(function (s) {
-                if (s.id === stepId) hit = s;
-            });
-        });
-        if (!hit) return;
-        if (hit.scheduled_date === value) return;
-        hit.scheduled_date = value;
-        if (hit.suggested_date && value > hit.suggested_date) {
-            hit.carried = true;
-            hit.carried_from = hit.suggested_date;
-        } else {
-            hit.carried = false;
-            hit.carried_from = '';
-        }
-        store.save(state);
-        wx.showToast({ title: '已改到 ' + dateUtil.shortLabel(value), icon: 'none' });
-        this.reload();
     },
 
     removeStep(e) {

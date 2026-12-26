@@ -1,4 +1,4 @@
-// 规则拆解 + 查表 + 傍晚排期（确定性规则，不调用模型）
+// 规则拆解 + 查表 + 排期到任务列表（不按天拆分；确定性规则，不调用模型）
 // 规格：docs/07-个性化任务-功能规格-v1.1.md §3.1 / §4 / §6.3
 const zlib = require('./zlibrary.js');
 const dateUtil = require('./date.js');
@@ -445,45 +445,23 @@ function computeCapacity(now, state, draft) {
 }
 
 function summarize(draft) {
-    const today = draft.today;
-    const tomorrow = dateUtil.addDays(today, 1);
+    // 任务不再按天拆分：不再区分「今天做 / 顺延到明天」，摘要只报总步数与总时长
     const steps = draft.steps || [];
-    let todayCount = 0;
-    let todayMin = 0;
-    let laterCount = 0;
-    let laterMin = 0;
-    let tomorrowCount = 0;
+    let count = 0;
+    let min = 0;
     steps.forEach(function (s) {
-        if (s.scheduled_date && s.scheduled_date <= today) {
-            todayCount += 1;
-            todayMin += s.est_min || 0;
-        } else if (s.scheduled_date) {
-            laterCount += 1;
-            laterMin += s.est_min || 0;
-            if (s.scheduled_date === tomorrow) tomorrowCount += 1;
-        }
+        count += 1;
+        min += s.est_min || 0;
     });
-    const info = draft.capacityInfo || {};
     let note = '';
-    if (info.cutoffPassed && todayCount === 0) {
-        note = '已经过了 20:30，默认从明天排起（可改今天）';
-    } else if (laterCount === 0) {
-        note = '今天这 ' + todayCount + ' 步都能排下（约 ' + todayMin + ' 分钟）' + (info.cutoffPassed ? '（已过 20:30，是你手动排到今天的）' : '');
-    } else if (tomorrowCount === laterCount) {
-        note = '今天做这 ' + todayCount + ' 步（约 ' + todayMin + ' 分钟），其余 ' + laterCount + ' 步顺延到明天';
-    } else {
-        note = '今天做这 ' + todayCount + ' 步（约 ' + todayMin + ' 分钟），其余 ' + laterCount + ' 步排到明天及之后';
-    }
-    if (todayCount === 0 && !info.cutoffPassed && laterCount > 0) {
-        note = '今天的剩余时间不够排这一步了，' + laterCount + ' 步都顺延到明天（可改今天）';
-    }
-    if (draft.gapNote) note = draft.gapNote + '；' + note;
+    if (count) note = '共 ' + count + ' 步，约 ' + min + ' 分钟，都排进任务列表（不按天拆分）';
+    if (draft.gapNote) note = draft.gapNote + (note ? '；' + note : '');
     draft.summary = {
-        todayCount: todayCount,
-        todayMin: todayMin,
-        laterCount: laterCount,
-        laterMin: laterMin,
-        tomorrowCount: tomorrowCount,
+        todayCount: count,
+        todayMin: min,
+        laterCount: 0,
+        laterMin: 0,
+        tomorrowCount: 0,
         note: note,
     };
     return draft.summary;
@@ -558,10 +536,9 @@ function recalc(draft, now, state) {
     const profile = state.profile || {};
     const contentSign = state.contentSign || {};
     const today = now.date;
-    const tomorrow = dateUtil.addDays(today, 1);
     const steps = [];
 
-    // 重算前先记下旧步骤（按 key），用于保留：手动改过的日期、已完成状态、已移除的步骤
+    // 重算前先记下旧步骤（按 key），用于保留：已完成状态、已移除的步骤
     const oldByKey = {};
     (draft.steps || []).forEach(function (s) {
         const k = stepKey(s);
@@ -573,16 +550,6 @@ function recalc(draft, now, state) {
         const k = stepKey(s);
         if (k && removedKeys.indexOf(k) >= 0) return null;
         const old = oldByKey[k];
-        const lockedDate = draft.dateLocks && draft.dateLocks[k];
-        if (lockedDate) {
-            s.manual_date = true;
-            s.scheduled_date = lockedDate;
-            s.suggested_date = (old && old.suggested_date) || lockedDate;
-        } else if (old && old.manual_date) {
-            s.manual_date = true;
-            s.scheduled_date = old.scheduled_date;
-            s.suggested_date = old.suggested_date || old.scheduled_date;
-        }
         if (old) {
             s.id = old.id || s.id;
             if (old.status === 'done') {
@@ -590,10 +557,6 @@ function recalc(draft, now, state) {
                 s.done_at = old.done_at;
                 s.actual_min = old.actual_min;
                 s.parent_checked = !!old.parent_checked;
-            }
-            if (old.carried) {
-                s.carried = true;
-                s.carried_from = old.carried_from || '';
             }
         }
         return s;
@@ -616,8 +579,6 @@ function recalc(draft, now, state) {
             if (!opt && r.optional_prep) opt = r;
         });
         if (opt) {
-            let day = opt.date ? dateUtil.addDays(opt.date, -1) : tomorrow;
-            if (day < today) day = tomorrow;
             const optStep = keepStep(makeStep({
                 item_uid: 'optional',
                 title_child: opt.optional_prep,
@@ -626,35 +587,18 @@ function recalc(draft, now, state) {
                 verify_mode: 'self',
                 task_kind: 'optional',
                 is_optional: true,
-                scheduled_date: day,
-                suggested_date: day,
-                lock_date: true,
+                scheduled_date: today,
+                suggested_date: today,
             }));
             if (optStep) steps.push(optStep);
         }
     }
 
-    // 排期：默认顺延（手动改过日期的步骤、可选准备不参与自动排期）
+    // 排期：任务不再按天拆分、也不再顺延到明天——所有步骤统一排进今天（不再按容量 / 20:30 改日期）
     const info = computeCapacity(now, state, draft);
-    let acc = 0;
-    let overflowed = false;
     steps.forEach(function (s) {
-        if ((s.lock_date || s.manual_date) && s.scheduled_date) return;
-        if (info.cutoffPassed || overflowed) {
-            s.scheduled_date = tomorrow;
-            s.suggested_date = tomorrow;
-            overflowed = true;
-            return;
-        }
-        if (acc + (s.est_min || 0) <= info.capacity) {
-            s.scheduled_date = today;
-            s.suggested_date = today;
-            acc += s.est_min || 0;
-        } else {
-            s.scheduled_date = tomorrow;
-            s.suggested_date = tomorrow;
-            overflowed = true;
-        }
+        s.scheduled_date = today;
+        s.suggested_date = today;
     });
 
     steps.forEach(function (s, i) {
@@ -750,25 +694,6 @@ function createManualDraft(templateKey, now, state) {
     draft.manual = true;
     draft.manualTemplate = templateKey;
     return draft;
-}
-
-// ---------- 家长确认页手动改日期后重算摘要 ----------
-function setStepDate(draft, stepId, dateStr) {
-    let hit = null;
-    (draft.steps || []).forEach(function (s) {
-        if (s.id === stepId) {
-            s.scheduled_date = dateStr;
-            s.manual_date = true;
-            hit = s;
-        }
-    });
-    // 记住家长手动定的日期：切抄写/听写、换词重算后也保留（key = 学习项 + 标题）
-    if (hit) {
-        draft.dateLocks = draft.dateLocks || {};
-        draft.dateLocks[stepKey(hit)] = dateStr;
-    }
-    summarize(draft);
-    return hit;
 }
 
 function removeStep(draft, stepId) {
@@ -972,7 +897,6 @@ module.exports = {
     createManualDraft: createManualDraft,
     recalc: recalc,
     summarize: summarize,
-    setStepDate: setStepDate,
     removeStep: removeStep,
     commitDraft: commitDraft,
     templatePlanItems: templatePlanItems,

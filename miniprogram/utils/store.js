@@ -116,17 +116,22 @@ function addStars(state, count, reason) {
     if (state.starLedger.length > 200) state.starLedger.length = 200;
 }
 
-// 未打卡步骤次日顺延到下一个可用日（=今天）；不扣星、不批评
+// 任务不再按天拆分：所有步骤统一排进今天（旧数据里排到明天 / 更晚、或之前顺延来的也一并改成今天），
+// 清掉顺延与手动改期标记；不扣星、不批评。返回改动条数（0 表示无需保存）
 function applyCarryOver(state, today) {
     let moved = 0;
     (state.plans || []).forEach(function (item) {
         (item.steps || []).forEach(function (step) {
-            if (step.status === 'pending' && step.scheduled_date && step.scheduled_date < today) {
-                step.carried_from = step.scheduled_date;
-                step.carried = true;
-                step.scheduled_date = today;
-                moved += 1;
-            }
+            const dirty = step.scheduled_date !== today || step.suggested_date !== today
+                || step.carried || step.carried_from || step.manual_date || step.lock_date;
+            if (!dirty) return;
+            step.scheduled_date = today;
+            step.suggested_date = today;
+            step.carried = false;
+            step.carried_from = '';
+            if (step.manual_date) step.manual_date = false;
+            if (step.lock_date) step.lock_date = false;
+            moved += 1;
         });
     });
     return moved;

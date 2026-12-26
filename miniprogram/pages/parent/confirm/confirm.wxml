@@ -15,7 +15,7 @@
     <block wx:else>
         <text class="eyebrow">家长端 · 解析确认</text>
         <view class="h1 head-title">核对一下，再点「加入计划」</view>
-        <text class="small">下面只是建议。你可以改选项、换词、改日期，或点「返回」先不加入。</text>
+        <text class="small">下面只是建议。你可以改选项、换词，或点「返回」先不加入。</text>
 
         <!-- 预处理说明 -->
         <view class="banner banner-blue mt16" wx:if="{{removalsText}}">{{removalsText}}</view>
@@ -46,7 +46,7 @@
                         bindtap="answerClarify"
                     >{{opt}}</button>
                 </view>
-                <text class="small" wx:if="{{clarifyAnswer}}">已记下：{{clarifyAnswer}}（只是备注，可在后面直接改选项和日期）</text>
+                <text class="small" wx:if="{{clarifyAnswer}}">已记下：{{clarifyAnswer}}（只是备注，可在后面直接改选项）</text>
             </view>
         </view>
 
@@ -175,7 +175,7 @@
                 <view class="switch-row">
                     <view class="grow">
                         <text class="prep-title">{{optionalPrep}}</text>
-                        <text class="small block">勾了会排在日程前一天，单独列成一步，不占今天的额度。</text>
+                        <text class="small block">勾了会单独列成一步，排在任务列表里，不占今天的额度。</text>
                     </view>
                     <switch checked="{{includeOptional}}" color="#17A673" bindchange="toggleOptional"></switch>
                 </view>
@@ -185,7 +185,7 @@
         <!-- 步骤列表 -->
         <view class="row-between">
             <text class="section-title">拆出来的步骤（{{steps.length}} 步）</text>
-            <text class="small">可改日期</text>
+            <text class="small">都排进任务列表</text>
         </view>
         <view class="card" wx:if="{{!stepsEmpty}}">
             <view class="step-row" wx:for="{{steps}}" wx:key="id">
@@ -203,13 +203,7 @@
                     <text class="tag tag-gray" wx:if="{{item.sourceOption}}">方式：{{item.sourceOption}}</text>
                 </view>
                 <text class="small block" wx:if="{{item.wordsText}}">{{item.wordsText}}</text>
-                <view class="row-between step-ctrl">
-                    <picker mode="date" value="{{item.dateValue}}" data-id="{{item.id}}" bindchange="onStepDate">
-                        <view class="date-pick">
-                            <text class="small">排期</text>
-                            <text class="date-pick-val">{{item.dateLabel}}</text>
-                        </view>
-                    </picker>
+                <view class="step-ctrl">
                     <button class="link-btn" data-id="{{item.id}}" bindtap="removeStep">这一步先不做</button>
                 </view>
             </view>
