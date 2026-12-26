@@ -198,3 +198,19 @@
 - 影响：新增 `miniprogram/utils/ui.js`；`app.wxss` 新增 `.confirm-mask / .confirm-box / .confirm-title / .confirm-text / .confirm-actions / .btn-danger`；6 个页面的 js/wxml（plan、board、confirm、content、tools、focus）；`scripts/check-project.js`、`scripts/smoke-pages.js`；`README.md`、`miniprogram/README.md`。
 - 验证：`check-project.js` **ALL PASS**（181 处事件 / 680 个 class / 无 `wx.showModal`）；负向验证——删掉 `plan.js` 的 `confirmOk` 或写回 `wx.showModal` 时，自检均报错退出 1；`smoke-pages.js` **10/10**；`test-planner.js` 22/22；`test-dictation.js` 8/8；`validate_content.py` ALL PASS。
 - 未覆盖：本机无微信开发者工具，页内弹层的真机/预览实际点击（层级、遮罩、按钮热区、误触遮罩）未实测，仅 Node 模拟层面走通；`wx.showToast` 在预览环境是否展示未验证（删除反馈主要靠列表即时刷新）。
+
+## ADR-022 修复听写播报没声音（静音开关失效 / 空壳环境无反馈 / 提示音失败误降级）
+- 日期：2026-12-26 晚｜状态：**已执行**
+- 触发：家长反馈「听写没声音」。排查结论（代码 + 官方文档 + 社区）：
+  1. **iOS 静音开关**：`InnerAudioContext.obeyMuteSwitch` 属性自基础库 2.3.0 起不生效，官方要求用 `wx.setInnerAudioOption({ obeyMuteSwitch: false })` 全局设置；原代码只设了实例属性 → 手机在静音挡时完全听不到（流程仍走、无报错）。
+  2. **空壳环境干等**：若运行环境（如电脑预览模拟器）给了 `createInnerAudioContext` 但既不触发 `onEnded` 也不触发 `onError`，原逻辑会一直停在「读第一遍」没有任何声音也没有提示。
+  3. **提示音误降级**：「再听一遍」提示音失败会直接退回家长读词；它只是点缀，不该影响主流程。
+- 决策：
+  1. `app.js` 的 `onLaunch` 与 `homework.js` 的 `onLoad` / `playClip` 调 `tuneAudio()` → `wx.setInnerAudioOption({ obeyMuteSwitch: false, mixWithOther: true, speakerOn: true })`（带 try/catch，兼容低版本）；实例 `obeyMuteSwitch = false` 留作低版本兜底，并显式 `volume = 1`。
+  2. `playClip` 加看门狗：词 5 秒、`p-again` 4.5 秒、`p-end` 9 秒内既未结束也未报错 → 按失败处理（回调只触发一次，`stopClip` / `stopDictTimer` 会清掉计时器）。
+  3. `playClip` 新增 `{ optional: true }`：失败也调用 `onDone` 继续往下走；`playAgain` 用它包住提示音，提示音播放失败/无能力时直接 `playClip(word)` 读第二遍这个词，词也播不了才 `breakDict()`；收尾提示音仍 `{ silent: true }`。
+  4. `breakDict` 在家长读词卡上追加 `dictHint`：「听不到声音时：先看看手机音量，关掉静音开关；如果是在电脑预览里，请用手机微信扫码打开。」（`homework.wxml` `.hw-parent-hint` + wxss；切步骤清空）。
+  5. 音频文件保持原样（343 个 m4a 全部可解码、映射无缺漏；m4a 在 iOS/Android 均受官方支持）。根路径 `/audio/dict/xxx.m4a` 经查是本地音频唯一可靠写法（相对路径真机不播），保持不变。
+- 影响：`miniprogram/app.js`、`pages/child/homework/homework.{js,wxml,wxss}`、`scripts/test-dictation.js`、`README.md`、`miniprogram/README.md`。
+- 验证：`test-dictation.js` **10/10**（新增：`wx.setInnerAudioOption` 在播放前以 `obeyMuteSwitch:false` 调用、`volume=1`；提示音报错后直接播词且不退回家长；无事件空壳环境看门狗超时后 `broken` + 家长读词卡 + `dictHint`）；`check-project.js` ALL PASS（181 事件 / 681 class）；`test-planner.js` 22/22；`smoke-pages.js` 10/10；`validate_content.py` ALL PASS；341 词映射 0 缺失、343 文件 0 未使用。
+- 未覆盖 / 风险：本机无微信开发者工具与真机，静音开关下的真机出声、看门狗超时在真机上的体感、WorkBuddy 电脑预览面板是否转发声音均未实测。若在电脑预览里仍听不到：大概率是预览模拟器不传声音，请在预览右上角「分享 → 试用小程序」用微信扫码在手机上试听；若手机上仍无声，会看到家长读词卡与排查提示。

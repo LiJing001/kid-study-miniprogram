@@ -13,6 +13,12 @@ App({
     },
 
     onLaunch() {
+        // 听写播报：允许静音开关打开时也出声（InnerAudioContext.obeyMuteSwitch 属性自基础库 2.3.0 起不生效，必须全局设置）
+        try {
+            if (typeof wx.setInnerAudioOption === 'function') {
+                wx.setInnerAudioOption({ obeyMuteSwitch: false, mixWithOther: true, speakerOn: true });
+            }
+        } catch (e) {}
         // 启动时做一次“未打卡步骤次日顺延”（不扣星、不批评）
         try {
             const now = dateUtil.nowParts();

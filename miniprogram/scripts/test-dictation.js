@@ -7,12 +7,12 @@ const path = require('path');
 
 // ---------- wx 模拟 ----------
 const storage = {};
-const calls = { toast: [], nav: [] };
+const calls = { toast: [], nav: [], audioOptions: [] };
 const audio = { played: [], instances: [] };
 
 function makeAudio() {
     const ctx = {
-        src: '', playCount: 0, stopped: 0, destroyed: 0, ended: [], errors: [], obeyMuteSwitch: true,
+        src: '', playCount: 0, stopped: 0, destroyed: 0, ended: [], errors: [], obeyMuteSwitch: true, volume: 0,
         play: function () { this.playCount += 1; audio.played.push(this.src); },
         stop: function () { this.stopped += 1; },
         destroy: function () { this.destroyed += 1; },
@@ -33,6 +33,7 @@ global.wx = {
     navigateTo: function (o) { calls.nav.push('navigateTo ' + o.url); },
     reLaunch: function (o) { calls.nav.push('reLaunch ' + o.url); },
     createInnerAudioContext: function () { return makeAudio(); },
+    setInnerAudioOption: function (o) { calls.audioOptions.push(JSON.parse(JSON.stringify(o || {}))); },
 };
 global.getCurrentPages = function () { return [{ route: 'pages/child/homework/homework' }]; };
 
@@ -168,8 +169,14 @@ step('听写步骤进入写作业模式：显示播报卡（待开始），不�
 step('开始听写 → 读第一遍 → 10 秒写 → 提示音 + 读第二遍 → 8 秒 → 下一词', function () {
     seedState();
     audio.played.length = 0;
+    calls.audioOptions.length = 0;
     const page = loadHomework();
+    // 静音开关：必须在播放前通过 wx.setInnerAudioOption 全局关掉（实例属性自基础库 2.3.0 起不生效）
+    assert.ok(calls.audioOptions.length >= 1, '应调用 wx.setInnerAudioOption 关掉静音开关');
+    assert.strictEqual(calls.audioOptions[0].obeyMuteSwitch, false);
     page.startDictation();
+    assert.strictEqual(lastAudio().volume, 1, '音量应为 1');
+    assert.strictEqual(lastAudio().obeyMuteSwitch, false, '低版本基础库回退用实例属性');
     assert.strictEqual(page.data.dict.stage, 'first');
     assert.strictEqual(page.data.dict.stageTitle, '第 1 / 5 个词');
     assert.strictEqual(page.data.dict.btnText, '');
@@ -231,6 +238,27 @@ step('5 个词全部播完 → 展示「全部读完啦」+ 结尾提示音，�
     // 播完后已经清掉计时器；点我做好了 → 反馈屏
     page.doneStep();
     assert.strictEqual(page.data.mode, 'feedback');
+    cleanup(page);
+});
+
+step('「再听一遍」提示音播不出来 → 继续读第二遍这个词，不退回家长读词', function () {
+    seedState();
+    audio.played.length = 0;
+    const page = loadHomework();
+    page.startDictation();
+    fireEnded(); // 第一遍读完
+    for (let i = 0; i < 10; i++) page.tickDict();
+    assert.strictEqual(page.data.dict.stage, 'again');
+    assert.strictEqual(lastAudio().src, AGAIN, '此时在播「再听一遍」提示音');
+    fireError(); // 提示音失败
+    assert.strictEqual(page.data.needsParent, false, '提示音失败不应退回家长读词');
+    assert.strictEqual(page.data.dict.stage, 'again');
+    const c = lastAudio();
+    assert.strictEqual(c.src, SRC['妈妈'], '提示音失败后应直接读这个词的第二遍');
+    assert.strictEqual(page.data.dict.countText, '');
+    fireEnded(); // 第二遍读完 → 8 秒写
+    assert.strictEqual(page.data.dict.stage, 'write2');
+    assert.strictEqual(page.data.dict.countdown, 8);
     cleanup(page);
 });
 
@@ -369,6 +397,34 @@ step('普通步骤不受影响：不是听写步骤不显示播报卡；adjacent
     cleanup(page2);
 });
 
-const passed = results.filter(function (r) { return r.ok; }).length;
-console.log('\n' + passed + '/' + results.length + ' 通过');
-if (passed !== results.length) process.exit(1);
+function stepAsync(name, fn) {
+    return Promise.resolve().then(fn).then(function () {
+        results.push({ name: name, ok: true });
+        console.log('PASS  ' + name);
+    }, function (e) {
+        results.push({ name: name, ok: false, err: e && e.message });
+        console.log('FAIL  ' + name + '\n      ' + (e && e.stack ? e.stack.split('\n').slice(0, 4).join('\n      ') : e));
+    });
+}
+
+(async function () {
+    await stepAsync('音频接口既不结束也不报错（空壳环境）→ 看门狗超时后自动退回家长读词，不让孩子干等', async function () {
+        seedState();
+        audio.played.length = 0;
+        const page = loadHomework();
+        page.clipTimeoutMs = 25;
+        page.startDictation();
+        assert.strictEqual(page.data.dict.stage, 'first');
+        assert.strictEqual(page.data.needsParent, false);
+        await new Promise(function (r) { setTimeout(r, 90); });
+        assert.strictEqual(page.data.dict.stage, 'broken');
+        assert.strictEqual(page.data.needsParent, true);
+        assert.strictEqual(page.data.revealWords, true);
+        assert.deepStrictEqual(page.data.parentWords, WORDS);
+        assert.ok(page.data.dictHint.indexOf('静音') >= 0, '应显示听不到声音时的排查提示');
+        cleanup(page);
+    });
+    const passed = results.filter(function (r) { return r.ok; }).length;
+    console.log('\n' + passed + '/' + results.length + ' 通过');
+    if (passed !== results.length) process.exit(1);
+})();

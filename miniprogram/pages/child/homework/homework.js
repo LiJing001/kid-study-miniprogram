@@ -15,6 +15,19 @@ const DICT_FIRST_WAIT = 10;   // 第一遍读完留给写的时间（秒）
 const DICT_SECOND_WAIT = 8;   // 第二遍读完留给检查的时间（秒）
 const DICT_PLAYING = ['first', 'write1', 'again', 'write2'];
 
+// iOS 静音开关：从基础库 2.3.0 起 InnerAudioContext.obeyMuteSwitch 属性已不生效，
+// 必须用 wx.setInnerAudioOption 统一设置，否则手机拨到静音时听写完全没声音。
+let audioOptionReady = false;
+function tuneAudio() {
+    if (audioOptionReady) return;
+    audioOptionReady = true;
+    try {
+        if (typeof wx !== 'undefined' && typeof wx.setInnerAudioOption === 'function') {
+            wx.setInnerAudioOption({ obeyMuteSwitch: false, mixWithOther: true, speakerOn: true });
+        }
+    } catch (e) {}
+}
+
 function emptyDict() {
     return {
         show: false, total: 0, index: 0, stage: 'idle', label: '',
@@ -44,11 +57,13 @@ Page({
         resting: false,
         isDictation: false,
         dict: emptyDict(),
+        dictHint: '',
         feedback: { heading: '', body: '', stars: 0, nextLabel: '' },
         summary: { totalMin: 0, starsEarned: 0, doneLines: [], starsText: '' },
     },
 
     onLoad(options) {
+        tuneAudio();
         this.itemId = (options && options.itemId) || '';
         this.startStepId = (options && options.stepId) || '';
         this.elapsed = 0;
@@ -197,6 +212,7 @@ Page({
             resting: false,
             isDictation: isDict,
             dict: dict,
+            dictHint: '',
         });
         this.startTimer();
     },
@@ -293,6 +309,7 @@ Page({
     },
 
     // 提示音「再听一遍」+ 再读一遍这个词
+    // 提示音只是点缀：提示音播不出来也照样接着读词，不因此退回家长读词
     playAgain() {
         if (this.dictBroken || this.data.mode !== 'work') return;
         const wordSrc = dictAudio.srcFor(this.dictWords[this.dictIndex]);
@@ -301,11 +318,12 @@ Page({
             stage: 'again', stageTitle: '', countdown: 0, canReplay: true, btnText: '',
             stageText: '再听一遍。',
         });
+        const self = this;
         const afterPrompt = () => {
-            if (!this.playClip(wordSrc, () => this.startWrite(2))) this.breakDict();
+            if (!self.playClip(wordSrc, () => self.startWrite(2))) self.breakDict();
         };
         if (promptSrc) {
-            if (!this.playClip(promptSrc, afterPrompt)) this.breakDict();
+            if (!this.playClip(promptSrc, afterPrompt, { optional: true })) afterPrompt();
         } else {
             afterPrompt();
         }
@@ -376,6 +394,7 @@ Page({
             parentTip: '播报没声音，请爸爸妈妈来读词：读一个，等孩子写完，再读下一个',
             revealWords: true,
             parentWords: (step.words || []).slice(),
+            dictHint: '听不到声音时：先看看手机音量，关掉静音开关；如果是在电脑预览里，请用手机微信扫码打开。',
         });
     },
 
@@ -388,10 +407,14 @@ Page({
 
     // 播放一个音频片段；结束回调只触发一次；被 stopClip 取消后不再回调
     // opts.silent：播不出来也不退回家长读词（用于收尾提示音，词已经全部播完）
+    // opts.optional：播不出来也继续往下走（用于「再听一遍」提示音，接着读词）
+    // 兜底看门狗：既不触发 onEnded 也不触发 onError（例如环境把音频接口做成空壳）时按失败处理
     playClip(src, onDone, opts) {
         const silent = !!(opts && opts.silent);
+        const optional = !!(opts && opts.optional);
         this.stopClip();
         if (!src || typeof wx.createInnerAudioContext !== 'function') return false;
+        tuneAudio();
         let ctx;
         try {
             ctx = wx.createInnerAudioContext();
@@ -399,30 +422,44 @@ Page({
             return false;
         }
         const self = this;
-        const token = { cancelled: false, ctx: ctx };
+        const token = { cancelled: false, ctx: ctx, timer: null };
         let settled = false;
         this.clip = token;
         const settle = function (ok) {
             if (settled || token.cancelled) return;
             settled = true;
+            if (token.timer) {
+                clearTimeout(token.timer);
+                token.timer = null;
+            }
             if (self.clip === token) self.clip = null;
             try { ctx.stop(); } catch (e) {}
             try { ctx.destroy(); } catch (e) {}
-            if (ok) {
+            if (ok || optional) {
                 try { onDone(); } catch (e) { console.error(e); }
             } else if (!silent) {
                 self.breakDict();
             }
         };
+        const timeoutMs = this.clipTimeoutMs || (/p-end/.test(src) ? 9000 : (/p-again/.test(src) ? 4500 : 5000));
+        token.timer = setTimeout(function () {
+            token.timer = null;
+            settle(false);
+        }, timeoutMs);
         try {
             ctx.obeyMuteSwitch = false;
             ctx.autoplay = false;
+            ctx.volume = 1;
             ctx.src = src;
             if (typeof ctx.onEnded === 'function') ctx.onEnded(function () { settle(true); });
             if (typeof ctx.onError === 'function') ctx.onError(function () { settle(false); });
             ctx.play();
         } catch (e) {
             token.cancelled = true;
+            if (token.timer) {
+                clearTimeout(token.timer);
+                token.timer = null;
+            }
             this.clip = null;
             try { ctx.destroy(); } catch (e2) {}
             return false;
@@ -435,6 +472,10 @@ Page({
         this.clip = null;
         if (!token) return;
         token.cancelled = true;
+        if (token.timer) {
+            clearTimeout(token.timer);
+            token.timer = null;
+        }
         try { token.ctx.stop(); } catch (e) {}
         try { token.ctx.destroy(); } catch (e) {}
     },

@@ -43,6 +43,7 @@
 
         <view class="hw-parent-card" wx:if="{{needsParent}}">
             <text class="hw-parent-tip">{{parentTip}}</text>
+            <text class="hw-parent-hint" wx:if="{{dictHint}}">{{dictHint}}</text>
             <view class="row hw-parent-actions">
                 <button class="btn btn-soft btn-sm" bindtap="callParent" disabled="{{calledParent}}">{{calledParent ? '已经叫过家长啦' : '叫家长'}}</button>
                 <button class="btn btn-ghost btn-sm ml16" wx:if="{{parentWords.length}}" bindtap="toggleWords">{{revealWords ? '收起词表' : '把词给家长看'}}</button>

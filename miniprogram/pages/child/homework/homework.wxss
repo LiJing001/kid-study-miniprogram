@@ -219,6 +219,14 @@
     color: #7A5100;
 }
 
+.hw-parent-hint {
+    display: block;
+    margin-bottom: 16rpx;
+    font-size: 24rpx;
+    line-height: 1.6;
+    color: #8A6A2F;
+}
+
 .hw-parent-actions {
     flex-wrap: wrap;
 }
