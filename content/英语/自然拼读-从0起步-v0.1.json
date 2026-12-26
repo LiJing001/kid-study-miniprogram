@@ -1,0 +1,1567 @@
+{
+  "meta": {
+    "subject": "英语",
+    "route": "从 0 独立起步：字母音（26）→ 短元音 CVC 拼读（12 个词族 59 词）→ 高频词（40）→ 短句/绘本",
+    "textbook": "不依赖教材单元；校内沪教版（一起，2024，山西用）二上照常听课本音频，作平行输入",
+    "generated_at": "2026-12-26",
+    "daily_minutes": 30,
+    "weeks": 8,
+    "counts": {
+      "letter_sounds": 26,
+      "cvc_families": 12,
+      "cvc_words": 59,
+      "sight_words": 40
+    },
+    "status_rule": "全部 auto_ok（待英语专家/家长审核签字）；signed 前不进入孩子端。音频为下一步用审核后的发音录制/TTS 生成。",
+    "notes": [
+      "字母音（sound）优先于字母名（letter_name）；先学 /æ/ 再认 A 的名字 /eɪ/，避免把字母名当发音。",
+      "首版只教短元音 CVC，不混入 magic e（a_e/i_e/o_e/u_e）、字母组合（sh/ch/th）等进阶规则，放第二阶段。",
+      "CVC 词均为可拼读的规则词；高频词多为不规则词（the, said, you 等），用整词认读，不要求拼读。",
+      "发音按英式（z=/zed/，o=/ɒ/）；如学校老师用美式发音，以老师音频为准，二者均不判错。"
+    ]
+  },
+  "letter_sounds": [
+    {
+      "id": "YY-LS-01",
+      "letter": "A",
+      "lower": "a",
+      "letter_name": "/eɪ/",
+      "sound": "/æ/",
+      "guide": "嘴巴张大，嘴角向两边，短促有力（像半张嘴的“啊”）；不要读成字母名 A",
+      "keyword": "apple",
+      "keyword_cn": "苹果",
+      "keyword_emoji": "🍎",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-02",
+      "letter": "B",
+      "lower": "b",
+      "letter_name": "/biː/",
+      "sound": "/b/",
+      "guide": "双唇轻轻闭住再放开，短促“布”，声带振动；不要拖成“波——”",
+      "keyword": "ball",
+      "keyword_cn": "球",
+      "keyword_emoji": "⚽",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-03",
+      "letter": "C",
+      "lower": "c",
+      "letter_name": "/siː/",
+      "sound": "/k/",
+      "guide": "舌根抬起抵住软腭，突然放开送气，清音“克”，声带不振动",
+      "keyword": "cat",
+      "keyword_cn": "猫",
+      "keyword_emoji": "🐱",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-04",
+      "letter": "D",
+      "lower": "d",
+      "letter_name": "/diː/",
+      "sound": "/d/",
+      "guide": "舌尖抵住上齿龈再放开，短促“的”，声带振动",
+      "keyword": "dog",
+      "keyword_cn": "狗",
+      "keyword_emoji": "🐶",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-05",
+      "letter": "E",
+      "lower": "e",
+      "letter_name": "/iː/",
+      "sound": "/e/",
+      "guide": "嘴巴微张，上下齿之间约一根手指宽，短促“诶”",
+      "keyword": "egg",
+      "keyword_cn": "鸡蛋",
+      "keyword_emoji": "🥚",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-06",
+      "letter": "F",
+      "lower": "f",
+      "letter_name": "/ef/",
+      "sound": "/f/",
+      "guide": "上齿轻轻咬住下唇，吹气“夫”，声带不振动",
+      "keyword": "fish",
+      "keyword_cn": "鱼",
+      "keyword_emoji": "🐟",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-07",
+      "letter": "G",
+      "lower": "g",
+      "letter_name": "/dʒiː/",
+      "sound": "/ɡ/",
+      "guide": "舌根抬起放开，短促“哥”，声带振动；不要读成“居”",
+      "keyword": "goat",
+      "keyword_cn": "山羊",
+      "keyword_emoji": "🐐",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-08",
+      "letter": "H",
+      "lower": "h",
+      "letter_name": "/eɪtʃ/",
+      "sound": "/h/",
+      "guide": "嘴巴张开轻轻呵气“呵”，声带不振动，像给玻璃哈气",
+      "keyword": "hat",
+      "keyword_cn": "帽子",
+      "keyword_emoji": "🎩",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-09",
+      "letter": "I",
+      "lower": "i",
+      "letter_name": "/aɪ/",
+      "sound": "/ɪ/",
+      "guide": "嘴唇放松微张，短促轻快的“衣”，比中文“衣”更短更松",
+      "keyword": "insect",
+      "keyword_cn": "昆虫",
+      "keyword_emoji": "🐜",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-10",
+      "letter": "J",
+      "lower": "j",
+      "letter_name": "/dʒeɪ/",
+      "sound": "/dʒ/",
+      "guide": "舌叶抵住硬腭再放开，短促“知”，双唇略圆，声带振动",
+      "keyword": "jam",
+      "keyword_cn": "果酱",
+      "keyword_emoji": "🍯",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-11",
+      "letter": "K",
+      "lower": "k",
+      "letter_name": "/keɪ/",
+      "sound": "/k/",
+      "guide": "和 C 的字母音一样：舌根爆破送气，清音“克”",
+      "keyword": "kite",
+      "keyword_cn": "风筝",
+      "keyword_emoji": "🪁",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-12",
+      "letter": "L",
+      "lower": "l",
+      "letter_name": "/el/",
+      "sound": "/l/",
+      "guide": "舌尖抵住上齿龈，气流从舌头两侧出来，声带振动“勒”",
+      "keyword": "lion",
+      "keyword_cn": "狮子",
+      "keyword_emoji": "🦁",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-13",
+      "letter": "M",
+      "lower": "m",
+      "letter_name": "/em/",
+      "sound": "/m/",
+      "guide": "双唇闭住，气流从鼻子出来，轻轻哼“嗯”",
+      "keyword": "monkey",
+      "keyword_cn": "猴子",
+      "keyword_emoji": "🐵",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-14",
+      "letter": "N",
+      "lower": "n",
+      "letter_name": "/en/",
+      "sound": "/n/",
+      "guide": "舌尖抵住上齿龈，气流从鼻子出来“嗯”（舌尖的位置）",
+      "keyword": "nose",
+      "keyword_cn": "鼻子",
+      "keyword_emoji": "👃",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-15",
+      "letter": "O",
+      "lower": "o",
+      "letter_name": "/əʊ/",
+      "sound": "/ɒ/",
+      "guide": "嘴巴张大并收圆，短促的“奥”（英式短音，不拖长）",
+      "keyword": "octopus",
+      "keyword_cn": "章鱼",
+      "keyword_emoji": "🐙",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-16",
+      "letter": "P",
+      "lower": "p",
+      "letter_name": "/piː/",
+      "sound": "/p/",
+      "guide": "双唇闭住再突然放开送气，清音“泼”，声带不振动",
+      "keyword": "panda",
+      "keyword_cn": "熊猫",
+      "keyword_emoji": "🐼",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-17",
+      "letter": "Q",
+      "lower": "q",
+      "letter_name": "/kjuː/",
+      "sound": "/kw/",
+      "guide": "字母音是“夸”的起音：先发 k 再滑到 w（q 后面几乎总跟着 u）",
+      "keyword": "queen",
+      "keyword_cn": "女王",
+      "keyword_emoji": "👑",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-18",
+      "letter": "R",
+      "lower": "r",
+      "letter_name": "/ɑː/",
+      "sound": "/r/",
+      "guide": "舌尖向上卷但不碰上腭，双唇略收圆，声带振动“若”",
+      "keyword": "rabbit",
+      "keyword_cn": "兔子",
+      "keyword_emoji": "🐰",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-19",
+      "letter": "S",
+      "lower": "s",
+      "letter_name": "/es/",
+      "sound": "/s/",
+      "guide": "上下齿靠近，气流从齿缝挤出“嘶”，声带不振动",
+      "keyword": "sun",
+      "keyword_cn": "太阳",
+      "keyword_emoji": "☀️",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-20",
+      "letter": "T",
+      "lower": "t",
+      "letter_name": "/tiː/",
+      "sound": "/t/",
+      "guide": "舌尖抵住上齿龈再突然放开送气，清音“特”，声带不振动",
+      "keyword": "tiger",
+      "keyword_cn": "老虎",
+      "keyword_emoji": "🐯",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-21",
+      "letter": "U",
+      "lower": "u",
+      "letter_name": "/juː/",
+      "sound": "/ʌ/",
+      "guide": "嘴巴半张、舌头放平，短促的“阿”，比中文“阿”更短",
+      "keyword": "umbrella",
+      "keyword_cn": "雨伞",
+      "keyword_emoji": "☂️",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-22",
+      "letter": "V",
+      "lower": "v",
+      "letter_name": "/viː/",
+      "sound": "/v/",
+      "guide": "上齿轻咬下唇并振动声带（和 f 口型一样，区别是 v 要振动）",
+      "keyword": "van",
+      "keyword_cn": "面包车",
+      "keyword_emoji": "🚐",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-23",
+      "letter": "W",
+      "lower": "w",
+      "letter_name": "/ˈdʌbljuː/",
+      "sound": "/w/",
+      "guide": "双唇收圆向前突出再迅速放开，像“乌”的起音",
+      "keyword": "water",
+      "keyword_cn": "水",
+      "keyword_emoji": "💧",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-24",
+      "letter": "X",
+      "lower": "x",
+      "letter_name": "/eks/",
+      "sound": "/ks/",
+      "guide": "由 k 快速滑到 s，连成一个音；x 多在词尾（box / box）",
+      "keyword": "box",
+      "keyword_cn": "盒子",
+      "keyword_emoji": "📦",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-25",
+      "letter": "Y",
+      "lower": "y",
+      "letter_name": "/waɪ/",
+      "sound": "/j/",
+      "guide": "像“耶”的起音，短促轻滑（作辅音时在词首）",
+      "keyword": "yellow",
+      "keyword_cn": "黄色",
+      "keyword_emoji": "💛",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    },
+    {
+      "id": "YY-LS-26",
+      "letter": "Z",
+      "lower": "z",
+      "letter_name": "/zed/",
+      "sound": "/z/",
+      "guide": "像 s 但声带振动，像蜜蜂“嗡”的声母（英式字母名读 /zed/）",
+      "keyword": "zebra",
+      "keyword_cn": "斑马",
+      "keyword_emoji": "🦓",
+      "status": "auto_ok",
+      "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"
+    }
+  ],
+  "cvc_families": [
+    {
+      "rime": "-at",
+      "words": [
+        "cat",
+        "hat",
+        "bat",
+        "mat",
+        "rat"
+      ]
+    },
+    {
+      "rime": "-an",
+      "words": [
+        "can",
+        "fan",
+        "man",
+        "pan",
+        "van"
+      ]
+    },
+    {
+      "rime": "-ap",
+      "words": [
+        "cap",
+        "map",
+        "nap",
+        "tap",
+        "lap"
+      ]
+    },
+    {
+      "rime": "-ig",
+      "words": [
+        "big",
+        "dig",
+        "fig",
+        "pig",
+        "wig"
+      ]
+    },
+    {
+      "rime": "-it",
+      "words": [
+        "sit",
+        "hit",
+        "bit",
+        "fit",
+        "kit"
+      ]
+    },
+    {
+      "rime": "-in",
+      "words": [
+        "bin",
+        "fin",
+        "pin",
+        "tin",
+        "win"
+      ]
+    },
+    {
+      "rime": "-ot",
+      "words": [
+        "hot",
+        "pot",
+        "dot",
+        "not",
+        "lot"
+      ]
+    },
+    {
+      "rime": "-op",
+      "words": [
+        "hop",
+        "mop",
+        "top",
+        "pop",
+        "cop"
+      ]
+    },
+    {
+      "rime": "-un",
+      "words": [
+        "sun",
+        "run",
+        "fun",
+        "bun"
+      ]
+    },
+    {
+      "rime": "-ug",
+      "words": [
+        "bug",
+        "mug",
+        "rug",
+        "hug",
+        "dug"
+      ]
+    },
+    {
+      "rime": "-et",
+      "words": [
+        "net",
+        "pet",
+        "vet",
+        "wet",
+        "jet"
+      ]
+    },
+    {
+      "rime": "-en",
+      "words": [
+        "pen",
+        "ten",
+        "hen",
+        "men",
+        "den"
+      ]
+    }
+  ],
+  "cvc_words": [
+    {
+      "word": "cat",
+      "cn": "猫",
+      "emoji": "🐱",
+      "onset": "c",
+      "rime": "-at",
+      "status": "auto_ok",
+      "id": "YY-CVC-001"
+    },
+    {
+      "word": "hat",
+      "cn": "帽子",
+      "emoji": "🎩",
+      "onset": "h",
+      "rime": "-at",
+      "status": "auto_ok",
+      "id": "YY-CVC-002"
+    },
+    {
+      "word": "bat",
+      "cn": "蝙蝠",
+      "emoji": "🦇",
+      "onset": "b",
+      "rime": "-at",
+      "status": "auto_ok",
+      "id": "YY-CVC-003"
+    },
+    {
+      "word": "mat",
+      "cn": "垫子",
+      "emoji": "",
+      "onset": "m",
+      "rime": "-at",
+      "status": "auto_ok",
+      "id": "YY-CVC-004"
+    },
+    {
+      "word": "rat",
+      "cn": "老鼠",
+      "emoji": "🐀",
+      "onset": "r",
+      "rime": "-at",
+      "status": "auto_ok",
+      "id": "YY-CVC-005"
+    },
+    {
+      "word": "can",
+      "cn": "罐头",
+      "emoji": "🥫",
+      "onset": "c",
+      "rime": "-an",
+      "status": "auto_ok",
+      "id": "YY-CVC-006"
+    },
+    {
+      "word": "fan",
+      "cn": "扇子",
+      "emoji": "",
+      "onset": "f",
+      "rime": "-an",
+      "status": "auto_ok",
+      "id": "YY-CVC-007"
+    },
+    {
+      "word": "man",
+      "cn": "男人",
+      "emoji": "👨",
+      "onset": "m",
+      "rime": "-an",
+      "status": "auto_ok",
+      "id": "YY-CVC-008"
+    },
+    {
+      "word": "pan",
+      "cn": "平底锅",
+      "emoji": "🍳",
+      "onset": "p",
+      "rime": "-an",
+      "status": "auto_ok",
+      "id": "YY-CVC-009"
+    },
+    {
+      "word": "van",
+      "cn": "面包车",
+      "emoji": "🚐",
+      "onset": "v",
+      "rime": "-an",
+      "status": "auto_ok",
+      "id": "YY-CVC-010"
+    },
+    {
+      "word": "cap",
+      "cn": "鸭舌帽",
+      "emoji": "🧢",
+      "onset": "c",
+      "rime": "-ap",
+      "status": "auto_ok",
+      "id": "YY-CVC-011"
+    },
+    {
+      "word": "map",
+      "cn": "地图",
+      "emoji": "🗺️",
+      "onset": "m",
+      "rime": "-ap",
+      "status": "auto_ok",
+      "id": "YY-CVC-012"
+    },
+    {
+      "word": "nap",
+      "cn": "小睡",
+      "emoji": "😴",
+      "onset": "n",
+      "rime": "-ap",
+      "status": "auto_ok",
+      "id": "YY-CVC-013"
+    },
+    {
+      "word": "tap",
+      "cn": "水龙头",
+      "emoji": "🚰",
+      "onset": "t",
+      "rime": "-ap",
+      "status": "auto_ok",
+      "id": "YY-CVC-014"
+    },
+    {
+      "word": "lap",
+      "cn": "膝盖",
+      "emoji": "🦵",
+      "onset": "l",
+      "rime": "-ap",
+      "status": "auto_ok",
+      "id": "YY-CVC-015"
+    },
+    {
+      "word": "big",
+      "cn": "大的",
+      "emoji": "🐘",
+      "onset": "b",
+      "rime": "-ig",
+      "status": "auto_ok",
+      "id": "YY-CVC-016"
+    },
+    {
+      "word": "dig",
+      "cn": "挖",
+      "emoji": "⛏️",
+      "onset": "d",
+      "rime": "-ig",
+      "status": "auto_ok",
+      "id": "YY-CVC-017"
+    },
+    {
+      "word": "fig",
+      "cn": "无花果",
+      "emoji": "",
+      "onset": "f",
+      "rime": "-ig",
+      "status": "auto_ok",
+      "id": "YY-CVC-018"
+    },
+    {
+      "word": "pig",
+      "cn": "猪",
+      "emoji": "🐷",
+      "onset": "p",
+      "rime": "-ig",
+      "status": "auto_ok",
+      "id": "YY-CVC-019"
+    },
+    {
+      "word": "wig",
+      "cn": "假发",
+      "emoji": "",
+      "onset": "w",
+      "rime": "-ig",
+      "status": "auto_ok",
+      "id": "YY-CVC-020"
+    },
+    {
+      "word": "sit",
+      "cn": "坐",
+      "emoji": "🪑",
+      "onset": "s",
+      "rime": "-it",
+      "status": "auto_ok",
+      "id": "YY-CVC-021"
+    },
+    {
+      "word": "hit",
+      "cn": "击打",
+      "emoji": "⚾",
+      "onset": "h",
+      "rime": "-it",
+      "status": "auto_ok",
+      "id": "YY-CVC-022"
+    },
+    {
+      "word": "bit",
+      "cn": "一点儿",
+      "emoji": "",
+      "onset": "b",
+      "rime": "-it",
+      "status": "auto_ok",
+      "id": "YY-CVC-023"
+    },
+    {
+      "word": "fit",
+      "cn": "合适的",
+      "emoji": "",
+      "onset": "f",
+      "rime": "-it",
+      "status": "auto_ok",
+      "id": "YY-CVC-024"
+    },
+    {
+      "word": "kit",
+      "cn": "工具包",
+      "emoji": "🧰",
+      "onset": "k",
+      "rime": "-it",
+      "status": "auto_ok",
+      "id": "YY-CVC-025"
+    },
+    {
+      "word": "bin",
+      "cn": "垃圾桶",
+      "emoji": "🗑️",
+      "onset": "b",
+      "rime": "-in",
+      "status": "auto_ok",
+      "id": "YY-CVC-026"
+    },
+    {
+      "word": "fin",
+      "cn": "鱼鳍",
+      "emoji": "🐟",
+      "onset": "f",
+      "rime": "-in",
+      "status": "auto_ok",
+      "id": "YY-CVC-027"
+    },
+    {
+      "word": "pin",
+      "cn": "图钉",
+      "emoji": "📌",
+      "onset": "p",
+      "rime": "-in",
+      "status": "auto_ok",
+      "id": "YY-CVC-028"
+    },
+    {
+      "word": "tin",
+      "cn": "罐头",
+      "emoji": "🥫",
+      "onset": "t",
+      "rime": "-in",
+      "status": "auto_ok",
+      "id": "YY-CVC-029"
+    },
+    {
+      "word": "win",
+      "cn": "赢",
+      "emoji": "🏆",
+      "onset": "w",
+      "rime": "-in",
+      "status": "auto_ok",
+      "id": "YY-CVC-030"
+    },
+    {
+      "word": "hot",
+      "cn": "热的",
+      "emoji": "🔥",
+      "onset": "h",
+      "rime": "-ot",
+      "status": "auto_ok",
+      "id": "YY-CVC-031"
+    },
+    {
+      "word": "pot",
+      "cn": "锅",
+      "emoji": "🍲",
+      "onset": "p",
+      "rime": "-ot",
+      "status": "auto_ok",
+      "id": "YY-CVC-032"
+    },
+    {
+      "word": "dot",
+      "cn": "圆点",
+      "emoji": "⚫",
+      "onset": "d",
+      "rime": "-ot",
+      "status": "auto_ok",
+      "id": "YY-CVC-033"
+    },
+    {
+      "word": "not",
+      "cn": "不",
+      "emoji": "🚫",
+      "onset": "n",
+      "rime": "-ot",
+      "status": "auto_ok",
+      "id": "YY-CVC-034"
+    },
+    {
+      "word": "lot",
+      "cn": "许多",
+      "emoji": "",
+      "onset": "l",
+      "rime": "-ot",
+      "status": "auto_ok",
+      "id": "YY-CVC-035"
+    },
+    {
+      "word": "hop",
+      "cn": "单脚跳",
+      "emoji": "🐇",
+      "onset": "h",
+      "rime": "-op",
+      "status": "auto_ok",
+      "id": "YY-CVC-036"
+    },
+    {
+      "word": "mop",
+      "cn": "拖把",
+      "emoji": "🧹",
+      "onset": "m",
+      "rime": "-op",
+      "status": "auto_ok",
+      "id": "YY-CVC-037"
+    },
+    {
+      "word": "top",
+      "cn": "顶部",
+      "emoji": "🔝",
+      "onset": "t",
+      "rime": "-op",
+      "status": "auto_ok",
+      "id": "YY-CVC-038"
+    },
+    {
+      "word": "pop",
+      "cn": "砰（一声）",
+      "emoji": "🎈",
+      "onset": "p",
+      "rime": "-op",
+      "status": "auto_ok",
+      "id": "YY-CVC-039"
+    },
+    {
+      "word": "cop",
+      "cn": "警察",
+      "emoji": "👮",
+      "onset": "c",
+      "rime": "-op",
+      "status": "auto_ok",
+      "id": "YY-CVC-040"
+    },
+    {
+      "word": "sun",
+      "cn": "太阳",
+      "emoji": "☀️",
+      "onset": "s",
+      "rime": "-un",
+      "status": "auto_ok",
+      "id": "YY-CVC-041"
+    },
+    {
+      "word": "run",
+      "cn": "跑",
+      "emoji": "🏃",
+      "onset": "r",
+      "rime": "-un",
+      "status": "auto_ok",
+      "id": "YY-CVC-042"
+    },
+    {
+      "word": "fun",
+      "cn": "有趣",
+      "emoji": "🎉",
+      "onset": "f",
+      "rime": "-un",
+      "status": "auto_ok",
+      "id": "YY-CVC-043"
+    },
+    {
+      "word": "bun",
+      "cn": "小圆面包",
+      "emoji": "🥯",
+      "onset": "b",
+      "rime": "-un",
+      "status": "auto_ok",
+      "id": "YY-CVC-044"
+    },
+    {
+      "word": "bug",
+      "cn": "虫子",
+      "emoji": "🐛",
+      "onset": "b",
+      "rime": "-ug",
+      "status": "auto_ok",
+      "id": "YY-CVC-045"
+    },
+    {
+      "word": "mug",
+      "cn": "马克杯",
+      "emoji": "☕",
+      "onset": "m",
+      "rime": "-ug",
+      "status": "auto_ok",
+      "id": "YY-CVC-046"
+    },
+    {
+      "word": "rug",
+      "cn": "地毯",
+      "emoji": "🧶",
+      "onset": "r",
+      "rime": "-ug",
+      "status": "auto_ok",
+      "id": "YY-CVC-047"
+    },
+    {
+      "word": "hug",
+      "cn": "拥抱",
+      "emoji": "🤗",
+      "onset": "h",
+      "rime": "-ug",
+      "status": "auto_ok",
+      "id": "YY-CVC-048"
+    },
+    {
+      "word": "dug",
+      "cn": "挖（过去式）",
+      "emoji": "⛏️",
+      "onset": "d",
+      "rime": "-ug",
+      "status": "auto_ok",
+      "id": "YY-CVC-049"
+    },
+    {
+      "word": "net",
+      "cn": "网",
+      "emoji": "🥅",
+      "onset": "n",
+      "rime": "-et",
+      "status": "auto_ok",
+      "id": "YY-CVC-050"
+    },
+    {
+      "word": "pet",
+      "cn": "宠物",
+      "emoji": "🐶",
+      "onset": "p",
+      "rime": "-et",
+      "status": "auto_ok",
+      "id": "YY-CVC-051"
+    },
+    {
+      "word": "vet",
+      "cn": "兽医",
+      "emoji": "🩺",
+      "onset": "v",
+      "rime": "-et",
+      "status": "auto_ok",
+      "id": "YY-CVC-052"
+    },
+    {
+      "word": "wet",
+      "cn": "湿的",
+      "emoji": "💧",
+      "onset": "w",
+      "rime": "-et",
+      "status": "auto_ok",
+      "id": "YY-CVC-053"
+    },
+    {
+      "word": "jet",
+      "cn": "喷气式飞机",
+      "emoji": "✈️",
+      "onset": "j",
+      "rime": "-et",
+      "status": "auto_ok",
+      "id": "YY-CVC-054"
+    },
+    {
+      "word": "pen",
+      "cn": "钢笔",
+      "emoji": "🖊️",
+      "onset": "p",
+      "rime": "-en",
+      "status": "auto_ok",
+      "id": "YY-CVC-055"
+    },
+    {
+      "word": "ten",
+      "cn": "十",
+      "emoji": "🔟",
+      "onset": "t",
+      "rime": "-en",
+      "status": "auto_ok",
+      "id": "YY-CVC-056"
+    },
+    {
+      "word": "hen",
+      "cn": "母鸡",
+      "emoji": "🐔",
+      "onset": "h",
+      "rime": "-en",
+      "status": "auto_ok",
+      "id": "YY-CVC-057"
+    },
+    {
+      "word": "men",
+      "cn": "男人们",
+      "emoji": "👬",
+      "onset": "m",
+      "rime": "-en",
+      "status": "auto_ok",
+      "id": "YY-CVC-058"
+    },
+    {
+      "word": "den",
+      "cn": "洞穴",
+      "emoji": "🕳️",
+      "onset": "d",
+      "rime": "-en",
+      "status": "auto_ok",
+      "id": "YY-CVC-059"
+    }
+  ],
+  "sight_words": [
+    {
+      "word": "a",
+      "cn": "一个",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-001"
+    },
+    {
+      "word": "and",
+      "cn": "和",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-002"
+    },
+    {
+      "word": "away",
+      "cn": "离开",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-003"
+    },
+    {
+      "word": "big",
+      "cn": "大的",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-004"
+    },
+    {
+      "word": "blue",
+      "cn": "蓝色的",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-005"
+    },
+    {
+      "word": "can",
+      "cn": "能；会",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-006"
+    },
+    {
+      "word": "come",
+      "cn": "来",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-007"
+    },
+    {
+      "word": "down",
+      "cn": "向下",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-008"
+    },
+    {
+      "word": "find",
+      "cn": "找到",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-009"
+    },
+    {
+      "word": "for",
+      "cn": "给；为了",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-010"
+    },
+    {
+      "word": "funny",
+      "cn": "有趣的",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-011"
+    },
+    {
+      "word": "go",
+      "cn": "去",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-012"
+    },
+    {
+      "word": "help",
+      "cn": "帮助",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-013"
+    },
+    {
+      "word": "here",
+      "cn": "这里",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-014"
+    },
+    {
+      "word": "I",
+      "cn": "我",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-015"
+    },
+    {
+      "word": "in",
+      "cn": "在里面",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-016"
+    },
+    {
+      "word": "is",
+      "cn": "是",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-017"
+    },
+    {
+      "word": "it",
+      "cn": "它",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-018"
+    },
+    {
+      "word": "jump",
+      "cn": "跳",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-019"
+    },
+    {
+      "word": "little",
+      "cn": "小的",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-020"
+    },
+    {
+      "word": "look",
+      "cn": "看",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-021"
+    },
+    {
+      "word": "make",
+      "cn": "做",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-022"
+    },
+    {
+      "word": "me",
+      "cn": "我（宾格）",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-023"
+    },
+    {
+      "word": "my",
+      "cn": "我的",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-024"
+    },
+    {
+      "word": "not",
+      "cn": "不",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-025"
+    },
+    {
+      "word": "one",
+      "cn": "一",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-026"
+    },
+    {
+      "word": "play",
+      "cn": "玩",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-027"
+    },
+    {
+      "word": "red",
+      "cn": "红色的",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-028"
+    },
+    {
+      "word": "run",
+      "cn": "跑",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-029"
+    },
+    {
+      "word": "said",
+      "cn": "说（过去式）",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-030"
+    },
+    {
+      "word": "see",
+      "cn": "看见",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-031"
+    },
+    {
+      "word": "the",
+      "cn": "这/那（特指）",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-032"
+    },
+    {
+      "word": "three",
+      "cn": "三",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-033"
+    },
+    {
+      "word": "to",
+      "cn": "到；向",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-034"
+    },
+    {
+      "word": "two",
+      "cn": "二",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-035"
+    },
+    {
+      "word": "up",
+      "cn": "向上",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-036"
+    },
+    {
+      "word": "we",
+      "cn": "我们",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-037"
+    },
+    {
+      "word": "where",
+      "cn": "哪里",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-038"
+    },
+    {
+      "word": "yellow",
+      "cn": "黄色的",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-039"
+    },
+    {
+      "word": "you",
+      "cn": "你；你们",
+      "note": "整词认读，不按拼读规则拆",
+      "status": "auto_ok",
+      "id": "YY-SW-040"
+    }
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "focus": "字母音 A～G",
+      "items": [
+        "A /æ/ apple",
+        "B /b/ ball",
+        "C /k/ cat",
+        "D /d/ dog",
+        "E /e/ egg",
+        "F /f/ fish",
+        "G /ɡ/ goat"
+      ],
+      "families": [],
+      "sight": []
+    },
+    {
+      "week": 2,
+      "focus": "字母音 H～N",
+      "items": [
+        "H /h/ hat",
+        "I /ɪ/ insect",
+        "J /dʒ/ jam",
+        "K /k/ kite",
+        "L /l/ lion",
+        "M /m/ monkey",
+        "N /n/ nose"
+      ],
+      "families": [],
+      "sight": []
+    },
+    {
+      "week": 3,
+      "focus": "字母音 O～T",
+      "items": [
+        "O /ɒ/ octopus",
+        "P /p/ panda",
+        "Q /kw/ queen",
+        "R /r/ rabbit",
+        "S /s/ sun",
+        "T /t/ tiger"
+      ],
+      "families": [],
+      "sight": []
+    },
+    {
+      "week": 4,
+      "focus": "字母音 U～Z + 26 音复习",
+      "items": [
+        "U /ʌ/ umbrella",
+        "V /v/ van",
+        "W /w/ water",
+        "X /ks/ box",
+        "Y /j/ yellow",
+        "Z /z/ zebra"
+      ],
+      "families": [],
+      "sight": []
+    },
+    {
+      "week": 5,
+      "focus": "拼读词族 -at / -an / -ap",
+      "items": [],
+      "families": [
+        "-at",
+        "-an",
+        "-ap"
+      ],
+      "sight": [
+        [
+          "a",
+          "一个"
+        ],
+        [
+          "and",
+          "和"
+        ],
+        [
+          "away",
+          "离开"
+        ],
+        [
+          "big",
+          "大的"
+        ],
+        [
+          "blue",
+          "蓝色的"
+        ],
+        [
+          "can",
+          "能；会"
+        ],
+        [
+          "come",
+          "来"
+        ],
+        [
+          "down",
+          "向下"
+        ],
+        [
+          "find",
+          "找到"
+        ],
+        [
+          "for",
+          "给；为了"
+        ]
+      ]
+    },
+    {
+      "week": 6,
+      "focus": "拼读词族 -ig / -it / -in",
+      "items": [],
+      "families": [
+        "-ig",
+        "-it",
+        "-in"
+      ],
+      "sight": [
+        [
+          "funny",
+          "有趣的"
+        ],
+        [
+          "go",
+          "去"
+        ],
+        [
+          "help",
+          "帮助"
+        ],
+        [
+          "here",
+          "这里"
+        ],
+        [
+          "I",
+          "我"
+        ],
+        [
+          "in",
+          "在里面"
+        ],
+        [
+          "is",
+          "是"
+        ],
+        [
+          "it",
+          "它"
+        ],
+        [
+          "jump",
+          "跳"
+        ],
+        [
+          "little",
+          "小的"
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "focus": "拼读词族 -ot / -op / -un / -ug",
+      "items": [],
+      "families": [
+        "-ot",
+        "-op",
+        "-un",
+        "-ug"
+      ],
+      "sight": [
+        [
+          "look",
+          "看"
+        ],
+        [
+          "make",
+          "做"
+        ],
+        [
+          "me",
+          "我（宾格）"
+        ],
+        [
+          "my",
+          "我的"
+        ],
+        [
+          "not",
+          "不"
+        ],
+        [
+          "one",
+          "一"
+        ],
+        [
+          "play",
+          "玩"
+        ],
+        [
+          "red",
+          "红色的"
+        ],
+        [
+          "run",
+          "跑"
+        ],
+        [
+          "said",
+          "说（过去式）"
+        ]
+      ]
+    },
+    {
+      "week": 8,
+      "focus": "拼读词族 -et / -en + 高频词 30～40 + 拼读小展示",
+      "items": [],
+      "families": [
+        "-et",
+        "-en"
+      ],
+      "sight": [
+        [
+          "see",
+          "看见"
+        ],
+        [
+          "the",
+          "这/那（特指）"
+        ],
+        [
+          "three",
+          "三"
+        ],
+        [
+          "to",
+          "到；向"
+        ],
+        [
+          "two",
+          "二"
+        ],
+        [
+          "up",
+          "向上"
+        ],
+        [
+          "we",
+          "我们"
+        ],
+        [
+          "where",
+          "哪里"
+        ],
+        [
+          "yellow",
+          "黄色的"
+        ],
+        [
+          "you",
+          "你；你们"
+        ]
+      ]
+    }
+  ]
+}

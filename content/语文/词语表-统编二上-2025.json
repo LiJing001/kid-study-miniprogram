@@ -4,12 +4,21 @@
     "textbook": "统编版（人教版）二年级上册（2025年修订）",
     "source_pages": "p116-118",
     "imported_at": "2026-12-26",
-    "total_words": 237,
     "book_stated_total": 236,
-    "note": "依据家长拍摄的教材《词语表》逐词转录；页面边缘另有铅笔手写补充词（非印刷词表），未纳入本文件。转录共237个，与书页标注‘共236个词’差1个，需家长对照课本核对（疑似多计候选：第1课‘宽广’、第16课‘人们’、第17课‘消息’，以课本实际印刷为准）。",
-    "status_rule": "所有词条均为 needs_parent（待家长核对），核对签字前不进入孩子端"
+    "note": "印刷词表依据家长拍摄的教材《词语表》p116-118 逐词转录，共 236 词，与书页标注‘共236个词’一致（此前疑似多计的‘宽广’经复核为印刷词，保留；‘金桂’经复核为手写补充词，已移入手写列表）。页面铅笔手写补充词共 110 条，单独列在每课 handwritten 字段，未与印刷词表混计；其中 8 条字迹较模糊已标 verify=true，请家长核对。",
+    "status_rule": "所有词条均为 needs_parent（待家长核对），核对签字前不进入孩子端",
+    "printed_total": 236,
+    "handwritten_total": 110,
+    "total": 346,
+    "counts": {
+      "lessons": 27,
+      "printed": 236,
+      "handwritten": 110,
+      "total": 346
+    },
+    "printed_status": "印刷词表 needs_parent（待家长签字）；手写补充词同为 needs_parent"
   },
-  "hear_tip": "听写读词时使用‘词语+短句语境’防同音歧义；例如‘苹果，红红的苹果’。不读单字，不显示红叉。",
+  "hear_tip": "听写读词时使用‘词语+短句语境’防同音歧义；例如‘苹果，红红的苹果’。不读单字，不显示红叉。 手写补充词同样按「词语+语境短句」读，仅家长核对/签字后进入孩子端。",
   "lessons": [
     {
       "id": "YW-CB-1-1",
@@ -34,7 +43,18 @@
       ],
       "count": 12,
       "status": "needs_parent",
-      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "短小",
+          "verify": false
+        },
+        {
+          "word": "完成",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 2
     },
     {
       "id": "YW-CB-1-2",
@@ -60,7 +80,18 @@
       ],
       "count": 13,
       "status": "needs_parent",
-      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "上升",
+          "verify": false
+        },
+        {
+          "word": "连同",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 2
     },
     {
       "id": "YW-CB-1-3",
@@ -84,7 +115,18 @@
       ],
       "count": 11,
       "status": "needs_parent",
-      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "更加",
+          "verify": false
+        },
+        {
+          "word": "年轮",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 2
     },
     {
       "id": "YW-CB-2-识字1",
@@ -101,7 +143,30 @@
       ],
       "count": 4,
       "status": "needs_parent",
-      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "到处",
+          "verify": false
+        },
+        {
+          "word": "石块",
+          "verify": false
+        },
+        {
+          "word": "让座",
+          "verify": false
+        },
+        {
+          "word": "人群",
+          "verify": false
+        },
+        {
+          "word": "队员",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 5
     },
     {
       "id": "YW-CB-2-识字2",
@@ -115,12 +180,22 @@
         "树叶",
         "松柏",
         "化石",
-        "开花",
-        "金桂"
+        "开花"
       ],
-      "count": 6,
+      "count": 5,
       "status": "needs_parent",
-      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "金桂",
+          "verify": false
+        },
+        {
+          "word": "树之歌",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 2
     },
     {
       "id": "YW-CB-2-识字3",
@@ -140,7 +215,14 @@
       ],
       "count": 7,
       "status": "needs_parent",
-      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "午休",
+          "verify": true
+        }
+      ],
+      "handwritten_count": 1
     },
     {
       "id": "YW-CB-2-识字4",
@@ -160,7 +242,26 @@
       ],
       "count": 7,
       "status": "needs_parent",
-      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "大家",
+          "verify": false
+        },
+        {
+          "word": "肥肉",
+          "verify": true
+        },
+        {
+          "word": "五谷丰登",
+          "verify": false
+        },
+        {
+          "word": "过年",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 4
     },
     {
       "id": "YW-CB-3-4",
@@ -182,7 +283,30 @@
       ],
       "count": 9,
       "status": "needs_parent",
-      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "提问",
+          "verify": false
+        },
+        {
+          "word": "是吗",
+          "verify": false
+        },
+        {
+          "word": "圆形",
+          "verify": false
+        },
+        {
+          "word": "挂件",
+          "verify": false
+        },
+        {
+          "word": "对啊",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 5
     },
     {
       "id": "YW-CB-3-5",
@@ -205,7 +329,30 @@
       ],
       "count": 10,
       "status": "needs_parent",
-      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "玩笑",
+          "verify": false
+        },
+        {
+          "word": "总之",
+          "verify": false
+        },
+        {
+          "word": "交给",
+          "verify": false
+        },
+        {
+          "word": "乐曲",
+          "verify": false
+        },
+        {
+          "word": "香气",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 5
     },
     {
       "id": "YW-CB-3-6",
@@ -230,7 +377,86 @@
       ],
       "count": 12,
       "status": "needs_parent",
-      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "您好",
+          "verify": false
+        },
+        {
+          "word": "很多",
+          "verify": false
+        },
+        {
+          "word": "变化",
+          "verify": false
+        },
+        {
+          "word": "张开",
+          "verify": false
+        },
+        {
+          "word": "汉字",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 5
+    },
+    {
+      "id": "YW-CB-4-7",
+      "unit": 4,
+      "unit_type": "阅读",
+      "lesson_no": "7",
+      "title": "古诗二首",
+      "page": 117,
+      "words": [],
+      "count": 0,
+      "status": "needs_parent",
+      "source": "教材《词语表》p117 页边/页脚手写补充词（2026-12-26，家长拍照转录）",
+      "note": "本课为古诗二首，印刷《词语表》未列词语，仅有手写补充词",
+      "handwritten": [
+        {
+          "word": "依次",
+          "verify": false
+        },
+        {
+          "word": "尽头",
+          "verify": false
+        },
+        {
+          "word": "穿入",
+          "verify": false
+        },
+        {
+          "word": "云层",
+          "verify": false
+        },
+        {
+          "word": "照片",
+          "verify": false
+        },
+        {
+          "word": "火炉",
+          "verify": false
+        },
+        {
+          "word": "烟花",
+          "verify": false
+        },
+        {
+          "word": "山川",
+          "verify": false
+        },
+        {
+          "word": "直尺",
+          "verify": true
+        },
+        {
+          "word": "金银",
+          "verify": true
+        }
+      ],
+      "handwritten_count": 10
     },
     {
       "id": "YW-CB-4-8",
@@ -250,7 +476,18 @@
       ],
       "count": 7,
       "status": "needs_parent",
-      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "巨石",
+          "verify": false
+        },
+        {
+          "word": "座位",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 2
     },
     {
       "id": "YW-CB-4-9",
@@ -272,7 +509,46 @@
       ],
       "count": 9,
       "status": "needs_parent",
-      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "闪电",
+          "verify": false
+        },
+        {
+          "word": "形状",
+          "verify": false
+        },
+        {
+          "word": "江湖",
+          "verify": false
+        },
+        {
+          "word": "胜利",
+          "verify": false
+        },
+        {
+          "word": "海岛",
+          "verify": false
+        },
+        {
+          "word": "弯曲",
+          "verify": false
+        },
+        {
+          "word": "成就",
+          "verify": false
+        },
+        {
+          "word": "犬",
+          "verify": true
+        },
+        {
+          "word": "小猫",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 9
     },
     {
       "id": "YW-CB-4-10",
@@ -299,7 +575,18 @@
       ],
       "count": 14,
       "status": "needs_parent",
-      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "毛孔",
+          "verify": false
+        },
+        {
+          "word": "铁钉",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 2
     },
     {
       "id": "YW-CB-5-11",
@@ -319,7 +606,18 @@
       ],
       "count": 7,
       "status": "needs_parent",
-      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "可能",
+          "verify": false
+        },
+        {
+          "word": "相信",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 2
     },
     {
       "id": "YW-CB-5-12",
@@ -346,7 +644,26 @@
       ],
       "count": 14,
       "status": "needs_parent",
-      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "冰天雪地",
+          "verify": false
+        },
+        {
+          "word": "阵地",
+          "verify": false
+        },
+        {
+          "word": "做事",
+          "verify": false
+        },
+        {
+          "word": "冷冻",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 4
     },
     {
       "id": "YW-CB-5-13",
@@ -368,7 +685,30 @@
       ],
       "count": 9,
       "status": "needs_parent",
-      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "种田",
+          "verify": false
+        },
+        {
+          "word": "想法",
+          "verify": false
+        },
+        {
+          "word": "好吧",
+          "verify": false
+        },
+        {
+          "word": "第九",
+          "verify": true
+        },
+        {
+          "word": "一棵树",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 5
     },
     {
       "id": "YW-CB-6-14",
@@ -387,7 +727,22 @@
       ],
       "count": 6,
       "status": "needs_parent",
-      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "高楼",
+          "verify": false
+        },
+        {
+          "word": "穿衣",
+          "verify": false
+        },
+        {
+          "word": "电视",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 3
     },
     {
       "id": "YW-CB-6-15",
@@ -410,7 +765,18 @@
       ],
       "count": 10,
       "status": "needs_parent",
-      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "每次",
+          "verify": false
+        },
+        {
+          "word": "穿戴",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 2
     },
     {
       "id": "YW-CB-6-16",
@@ -433,7 +799,26 @@
       ],
       "count": 10,
       "status": "needs_parent",
-      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "开心",
+          "verify": false
+        },
+        {
+          "word": "裤子",
+          "verify": false
+        },
+        {
+          "word": "口令",
+          "verify": false
+        },
+        {
+          "word": "一串",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 4
     },
     {
       "id": "YW-CB-6-17",
@@ -453,7 +838,78 @@
       ],
       "count": 7,
       "status": "needs_parent",
-      "source": "教材《词语表》p118 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p118 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "反对",
+          "verify": false
+        },
+        {
+          "word": "农村",
+          "verify": false
+        },
+        {
+          "word": "被动",
+          "verify": false
+        },
+        {
+          "word": "声音",
+          "verify": false
+        },
+        {
+          "word": "岁月",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 5
+    },
+    {
+      "id": "YW-CB-7-18",
+      "unit": 7,
+      "unit_type": "阅读",
+      "lesson_no": "18",
+      "title": "古诗二首",
+      "page": 118,
+      "words": [],
+      "count": 0,
+      "status": "needs_parent",
+      "source": "教材《词语表》p118 页边/页脚手写补充词（2026-12-26，家长拍照转录）",
+      "note": "本课为古诗二首，印刷《词语表》未列词语，仅有手写补充词",
+      "handwritten": [
+        {
+          "word": "绝对",
+          "verify": false
+        },
+        {
+          "word": "灭亡",
+          "verify": false
+        },
+        {
+          "word": "孤舟",
+          "verify": false
+        },
+        {
+          "word": "孤独",
+          "verify": false
+        },
+        {
+          "word": "阴天",
+          "verify": false
+        },
+        {
+          "word": "似乎",
+          "verify": false
+        },
+        {
+          "word": "田野",
+          "verify": false
+        },
+        {
+          "word": "高低",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 8
     },
     {
       "id": "YW-CB-7-19",
@@ -479,7 +935,18 @@
       ],
       "count": 13,
       "status": "needs_parent",
-      "source": "教材《词语表》p118 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p118 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "小猫",
+          "verify": false
+        },
+        {
+          "word": "应该",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 2
     },
     {
       "id": "YW-CB-7-20",
@@ -504,7 +971,26 @@
       ],
       "count": 12,
       "status": "needs_parent",
-      "source": "教材《词语表》p118 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p118 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "不要",
+          "verify": false
+        },
+        {
+          "word": "记得",
+          "verify": false
+        },
+        {
+          "word": "关闭",
+          "verify": false
+        },
+        {
+          "word": "谁家",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 4
     },
     {
       "id": "YW-CB-8-21",
@@ -527,7 +1013,34 @@
       ],
       "count": 10,
       "status": "needs_parent",
-      "source": "教材《词语表》p118 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p118 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "拿来",
+          "verify": false
+        },
+        {
+          "word": "极小",
+          "verify": false
+        },
+        {
+          "word": "送给",
+          "verify": false
+        },
+        {
+          "word": "拉手",
+          "verify": false
+        },
+        {
+          "word": "收到",
+          "verify": false
+        },
+        {
+          "word": "直接",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 6
     },
     {
       "id": "YW-CB-8-22",
@@ -546,7 +1059,38 @@
       ],
       "count": 6,
       "status": "needs_parent",
-      "source": "教材《词语表》p118 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p118 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "纸船",
+          "verify": false
+        },
+        {
+          "word": "抓住",
+          "verify": false
+        },
+        {
+          "word": "光线",
+          "verify": false
+        },
+        {
+          "word": "地洞",
+          "verify": true
+        },
+        {
+          "word": "接受",
+          "verify": false
+        },
+        {
+          "word": "句号",
+          "verify": false
+        },
+        {
+          "word": "哭声",
+          "verify": false
+        }
+      ],
+      "handwritten_count": 7
     },
     {
       "id": "YW-CB-8-23",
@@ -571,7 +1115,18 @@
       ],
       "count": 12,
       "status": "needs_parent",
-      "source": "教材《词语表》p118 家长拍照转录（2026-12-26）"
+      "source": "教材《词语表》p118 家长拍照转录（2026-12-26）",
+      "handwritten": [
+        {
+          "word": "跳远",
+          "verify": false
+        },
+        {
+          "word": "是呢",
+          "verify": true
+        }
+      ],
+      "handwritten_count": 2
     }
   ]
 }

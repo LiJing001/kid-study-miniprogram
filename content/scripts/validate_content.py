@@ -1,51 +1,159 @@
 # -*- coding: utf-8 -*-
-"""内容自检：字数、答案、范围、台账行数。运行：python3 content/scripts/validate_content.py"""
+"""内容自检：语文词表（印刷+手写）、数学题库、英语自然拼读、审核台账。
+运行：python3 content/scripts/validate_content.py
+"""
 import json, csv, sys
 from pathlib import Path
+from collections import Counter
+
 ROOT = Path(__file__).resolve().parents[2]
 ok = True
+
+
 def check(cond, msg):
     global ok
     print(("PASS " if cond else "FAIL ") + msg)
-    if not cond: ok = False
+    if not cond:
+        ok = False
 
-# 语文
-cn = json.load(open(ROOT/"content/语文/词语表-统编二上-2025.json", encoding="utf-8"))
-total = sum(l["count"] for l in cn["lessons"])
-check(total == sum(len(l["words"]) for l in cn["lessons"]) == cn["meta"]["total_words"], f"语文词数一致：{total}")
-check(all(l["count"] == len(l["words"]) for l in cn["lessons"]), "每课 count 与 words 长度一致")
-bad = [l["id"] for l in cn["lessons"] if any(len(w)<1 for w in l["words"])]
-check(not bad, f"无明显空词条（异常：{bad}）")
-check(all(l["status"]=="needs_parent" for l in cn["lessons"]), "语文全部 needs_parent，未直接放行")
-check(any(w in sum((l["words"] for l in cn["lessons"]), []) for w in ["妈妈","四海为家"]), "抽查词条存在")
-check("年轮" not in sum((l["words"] for l in cn["lessons"]), []), "手写补充词‘年轮’未混入印刷词表")
 
-# 数学
-m = json.load(open(ROOT/"content/数学/数学题-口算与应用题-v0.1.json", encoding="utf-8"))
+# ---------------- 语文 ----------------
+cn = json.load(open(ROOT / "content/语文/词语表-统编二上-2025.json", encoding="utf-8"))
+ls = cn["lessons"]
+printed = sum(len(l["words"]) for l in ls)
+hand = sum(l["handwritten_count"] for l in ls)
+check(len(ls) == 27, f"语文课次 27（含第7、18课古诗二首）：实际 {len(ls)}")
+check(printed == cn["meta"]["printed_total"] == 236, f"印刷词表 236 词（与书页标注 236 一致）：{printed}")
+check(hand == cn["meta"]["handwritten_total"] == 110, f"手写补充词 110 条：{hand}")
+check(all(l["count"] == len(l["words"]) and l["handwritten_count"] == len(l["handwritten"]) for l in ls), "各课 count 与列表长度一致")
+check(cn["meta"]["book_stated_total"] == 236, "书页标注 236 已记录")
+words_all = [w for l in ls for w in l["words"]]
+hand_all = [h["word"] for l in ls for h in l["handwritten"]]
+check("宽广" in words_all and "金桂" not in words_all, "宽广 归印刷；金桂 归手写补充")
+check("金桂" in hand_all and "年轮" in hand_all and "五谷丰登" in hand_all and "孤舟" in hand_all, "手写补充词抽查存在（金桂/年轮/五谷丰登/孤舟）")
+check(len(set(words_all)) == 236, "印刷词表 236 词无重复")
+check(all(len(w) >= 1 for w in words_all + hand_all), "词条无空串")
+check(all(l["status"] == "needs_parent" for l in ls), "语文 27 课次全部 needs_parent（未直接放行）")
+for no in ("7", "18"):
+    l = next(x for x in ls if x["lesson_no"] == no)
+    check(l["words"] == [] and l["handwritten_count"] > 0 and l["title"] == "古诗二首", f"第{no}课古诗二首仅手写补充词")
+vflag = [h["word"] for l in ls for h in l["handwritten"] if h["verify"]]
+check(len(vflag) == 8, f"低置信手写词 8 条已标 verify（{ '、'.join(vflag) }）")
+# 同课印刷词与手写词不重
+dup_same = [(l["lesson_no"], w) for l in ls for w in l["handwritten"] if w["word"] in l["words"]]
+check(not dup_same, f"同课手写词不与印刷词重复（异常：{dup_same[:3]}）")
+
+# ---------------- 数学 ----------------
+m = json.load(open(ROOT / "content/数学/数学题库-苏教二上-v0.2.json", encoding="utf-8"))
+cnt = m["meta"]["counts"]
+check((len(m["oral"]), len(m["word"]), len(m["three_digit"]), len(m["remainder"]), len(m["picture"])) == (120, 30, 30, 30, 20),
+      "数学题量：口算120 应用题30 三位数30 有余数30 图文20")
+check(cnt["total"] == 230 and cnt["signed"] == 150 and cnt["auto_ok"] == 80, f"数学计数：总230 signed150 auto_ok80（实际 {cnt}）")
+
 errs = []
 for q in m["oral"]:
-    if q["op"]=="加" and not (q["a"]+q["b"]==q["answer"] and q["answer"]<=100): errs.append(q["id"])
-    if q["op"]=="减" and not (q["a"]-q["b"]==q["answer"] and q["answer"]>0): errs.append(q["id"])
-    if q["op"]=="乘" and not (q["a"]*q["b"]==q["answer"] and 2<=q["a"]<=9 and 2<=q["b"]<=9): errs.append(q["id"])
-    if q["op"]=="除" and not (q["a"]//q["b"]==q["answer"] and q["a"]%q["b"]==0): errs.append(q["id"])
-check(not errs, f"口算 120 题答案与范围全部通过（异常：{errs[:5]}）")
-check(len(m["oral"])==120 and len(m["word"])==30, f"题量：口算{len(m['oral'])} 应用题{len(m['word'])}")
-check(len({q['prompt'] for q in m['oral']})==120, "口算题干无重复")
-check(len({q['prompt'] for q in m['word']})==30, "应用题题干无重复")
-check(all(q["status"]=="auto_ok" for q in m["oral"]+m["word"]), "数学全部 auto_ok 待家长签字")
+    okq = {
+        "加": q["a"] + q["b"] == q["answer"] <= 100,
+        "减": q["a"] - q["b"] == q["answer"] > 0,
+        "乘": q["a"] * q["b"] == q["answer"] and 2 <= q["a"] <= 9 and 2 <= q["b"] <= 9,
+        "除": q["a"] // q["b"] == q["answer"] and q["a"] % q["b"] == 0,
+    }[q["op"]]
+    if not okq:
+        errs.append(q["id"])
+check(not errs, f"口算 120 题答案/范围通过（异常 {errs[:3]}）")
 
-# 英语
-e = json.load(open(ROOT/"content/英语/字母认读-A-Z-v0.1.json", encoding="utf-8"))
-letters = [x["upper"] for x in e["letters"]]
-check(letters==[chr(c) for c in range(65,91)], "英语 A-Z 26 字母齐全有序")
-check(all(len(x["example_word"])>0 for x in e["letters"]), "字母示例词非空")
-check(all("Unit" not in json.dumps(x, ensure_ascii=False) for x in e["letters"]), "未混入未核对教材单元词")
+sw_errs = []
+for q in m["three_digit"]:
+    c = q["check"]; st = q["subtype"]
+    okq = True
+    if st == "数的组成": okq = c["h"] * 100 + c["t"] * 10 + c["u"] == c["n"] and q["answer"] == str(c["n"])
+    elif st == "数位": okq = (c["n"] // 100, c["n"] // 10 % 10, c["n"] % 10) == (c["h"], c["t"], c["u"]) and q["answer"] == f"{c['h']},{c['t']},{c['u']}"
+    elif st in ("写数", "读数"): okq = c["cn"] and (q["answer"] == str(c["n"]) if st == "写数" else q["answer"] == c["cn"])
+    elif st == "比较大小":
+        exp = "＞" if c["a"] > c["b"] else ("＜" if c["a"] < c["b"] else "＝")
+        okq = q["answer"] == c["sym"] == exp
+    elif st == "相邻数": okq = q["answer"] == f"{c['n'] - 1},{c['n'] + 1}"
+    elif st == "找规律":
+        s = c["seq"]; okq = s[2] == s[1] + c["s"] and s[3] == s[2] + c["s"] and q["answer"] == str(s[2])
+    if not okq:
+        sw_errs.append(q["id"])
+check(not sw_errs, f"三位数 30 题校验通过（异常 {sw_errs[:3]}）")
 
-# 台账
-rows = list(csv.reader(open(ROOT/"content/审核台账.csv", encoding="utf-8-sig")))
+ys_errs = []
+for q in m["remainder"]:
+    c = q["check"]; st = q["subtype"]
+    okq = True
+    if st == "有余数除法计算": okq = c["a"] == c["b"] * c["q"] + c["r"] and 0 < c["r"] < c["b"] and q["answer"] == f"{c['q']}……{c['r']}"
+    elif st == "求被除数": okq = c["a"] == c["b"] * c["q"] + c["r"] and q["answer"] == str(c["a"])
+    elif st == "求除数": okq = c["a"] == c["b"] * c["q"] + c["r"] and 0 < c["r"] < c["b"] and q["answer"] == str(c["b"])
+    elif st == "余数最大": okq = c["rmax"] == c["b"] - 1 and c["a"] == c["b"] * c["q"] + c["rmax"] and q["answer"] == f"{c['rmax']},{c['a']}"
+    elif st == "有余数·周期":
+        shapes = c["pattern"]; okq = q["answer"] == shapes[(c["a"] - 1) % 3] == shapes[c["index"]]
+    else:
+        okq = c["a"] == c["b"] * c["q"] + c["r"] and 0 <= c["r"] < c["b"]
+        if "need" in c: okq = okq and c["need"] == c["q"] + 1
+    if not okq:
+        ys_errs.append(q["id"])
+check(not ys_errs, f"有余数除法 30 题校验通过（异常 {ys_errs[:3]}）")
+
+tw_errs = []
+for q in m["picture"]:
+    c = q["check"]; rows = q["figure"]["rows"]; st = q["subtype"]
+    okq = True
+    if st == "看图列式·乘加":
+        okq = c["groups"] * c["per"] + c["extra"] == c["ans"] == q["answer"] and [len(r.replace(" ", "")) for r in rows] == [c["groups"] * c["per"], c["extra"]]
+    elif st == "看图列式·乘减":
+        okq = c["groups"] * c["per"] - c["less"] == c["ans"] == q["answer"] and len(rows[0].replace(" ", "")) == c["groups"] * c["per"]
+    elif st == "看图平均分":
+        okq = c["n"] == c["groups"] * c["per"] == len(rows[0].replace(" ", "")) and q["answer"] == c["per"]
+    elif st == "看图有余数":
+        okq = c["n"] == c["g"] * c["q"] + c["r"] and 0 < c["r"] < c["g"] and q["answer"] == f"{c['q']}组，还剩{c['r']}个" and len(rows[0]) == c["n"]
+    elif st == "看图比多少":
+        okq = [len(r) for r in rows] == [c["a"], c["b"]] and abs(c["a"] - c["b"]) == c["ans"] == q["answer"]
+    if not okq:
+        tw_errs.append(q["id"])
+check(not tw_errs, f"图文题 20 题校验通过（图示数量与题干一致；异常 {tw_errs[:3]}）")
+
+all_math = m["oral"] + m["word"] + m["three_digit"] + m["remainder"] + m["picture"]
+check(len({q["id"] for q in all_math}) == 230 and len({q["prompt"] for q in all_math}) == 230, "数学 230 题 ID 与题干均唯一")
+check(all(q["status"] == "signed" for q in m["oral"] + m["word"]), "原 150 题（口算+应用题）已 signed")
+check(all(q["status"] == "auto_ok" for q in m["three_digit"] + m["remainder"] + m["picture"]), "新增 80 题 auto_ok 待家长签字")
+check(all(q.get("signed_by") == "家长" and q.get("signed_at") == "2026-12-26" for q in m["oral"] + m["word"]), "150 题签字人与日期已记录")
+
+# ---------------- 英语 ----------------
+ea = json.load(open(ROOT / "content/英语/字母认读-A-Z-v0.1.json", encoding="utf-8"))
+check([x["upper"] for x in ea["letters"]] == [chr(c) for c in range(65, 91)], "字母认读 A-Z 26 条齐全")
+ph = json.load(open(ROOT / "content/英语/自然拼读-从0起步-v0.1.json", encoding="utf-8"))
+check(len(ph["letter_sounds"]) == 26 and [x["letter"] for x in ph["letter_sounds"]] == [chr(c) for c in range(65, 91)], "字母音 26 条 A-Z 齐全")
+check(all(x["sound"].startswith("/") and x["keyword"] and x["guide"] for x in ph["letter_sounds"]), "字母音均含音标、例词、口型提示")
+check(len(ph["cvc_words"]) == 59 and len(ph["cvc_families"]) == 12, "CVC 12 词族 59 词")
+check(len({x["word"] for x in ph["cvc_words"]}) == 59, "CVC 词无重复")
+check(all(x["onset"] + x["rime"][1:] == x["word"] and len(x["onset"]) >= 1 and x["onset"][-1] not in "aeiou" for x in ph["cvc_words"]), "每个 CVC 词 = onset + rime，且 onset 以辅音结尾")
+fam_words = {f["rime"]: f["words"] for f in ph["cvc_families"]}
+check(all(fam_words[x["rime"]] and x["word"] in fam_words[x["rime"]] for x in ph["cvc_words"]), "CVC 词族映射一致")
+check(len(ph["sight_words"]) == 40 and len({x["word"] for x in ph["sight_words"]}) == 40, "高频词 40 个无重复")
+wk = ph["weeks"]
+check([w["week"] for w in wk] == list(range(1, 9)), "8 周计划完整")
+check(sum(len(w["families"]) for w in wk[4:]) == 12 and all(len(w["sight"]) == 10 for w in wk[4:]), "第 5～8 周覆盖 12 词族、40 高频词")
+check(all(x["status"] == "auto_ok" for x in ph["letter_sounds"] + ph["cvc_words"] + ph["sight_words"]), "英语内容全部 auto_ok（待签字）")
+
+# ---------------- 台账 ----------------
+rows = list(csv.reader(open(ROOT / "content/审核台账.csv", encoding="utf-8-sig")))
 hdr, data = rows[0], [r for r in rows[1:] if any(r)]
-check(len(data)==201, f"台账记录 201 条（实际 {len(data)}）")
-check(all(len(r)==15 for r in data), "台账每行 15 列")
-check(not any(r[10]=="signed" for r in data), "暂无 signed，符合审核签字前不入孩子端")
+check(len(hdr) == 15 and all(len(r) == 15 for r in data), "台账 15 列")
+check(len(data) == 433, f"台账 433 条（实际 {len(data)}）")
+st = Counter(r[10] for r in data)
+check(st == {"needs_parent": 52, "signed": 150, "auto_ok": 231}, f"台账状态分布：{dict(st)}")
+check(all(r[10] in ("draft", "auto_ok", "needs_parent", "rejected", "signed") for r in data), "台账状态取值合法")
+ids_ledger = {r[0] for r in data}
+ids_content = set()
+ids_content |= {l["id"] for l in ls if l["words"]} | {l["id"] + "-HW" for l in ls if l["handwritten"]}
+ids_content |= {q["id"] for q in all_math}
+ids_content |= {x["id"] for x in ea["letters"]} | {x["id"] for x in ph["letter_sounds"] + ph["cvc_words"] + ph["sight_words"]}
+check(ids_ledger == ids_content and len(ids_ledger) == 433, "台账题号与内容 JSON 一一对应")
+check(all(r[11] == "2026-12-26" for r in data), "编写日期完整")
+check(all((r[12] == "家长" and r[13] == "2026-12-26") if r[10] == "signed" else r[12] == "" for r in data), "仅 signed 行有审核人/审核日期")
+check(not any(r[10] == "signed" for r in data if r[1] in ("语文", "英语")), "语文/英语尚无 signed，未直接进孩子端")
+
 print("\nRESULT:", "ALL PASS" if ok else "FAILED")
 sys.exit(0 if ok else 1)

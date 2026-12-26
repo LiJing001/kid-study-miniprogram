@@ -7,10 +7,15 @@
     "counts": {
       "口算": 120,
       "应用题": 30,
-      "total": 150
+      "三位数": 30,
+      "有余数除法": 30,
+      "图文题": 20,
+      "total": 230,
+      "signed": 150,
+      "auto_ok": 80
     },
-    "scope_note": "按家长说明的范围生成：100以内加减法口算及应用题、表内乘除法口算及应用题；未生成三位数、有余数除法等未确认单元题目。",
-    "status_rule": "全部 auto_ok（程序生成+自动验算），需家长逐条审核签字（signed）后才进入孩子端。"
+    "scope_note": "按家长 2026-12-26 确认范围生成：100 以内加减口算及应用题、表内乘除法口算及应用题、认识三位数、有余数的除法、图文题。未生成：算盘、七巧板、方向、人民币购物等需实物/图示配套的内容。",
+    "status_rule": "原有 150 题（口算 120 + 应用题 30）已由家长签字 status=signed；新增 80 题（三位数 30 + 有余数除法 30 + 图文题 20）status=auto_ok，待家长审核签字后才进入孩子端。"
   },
   "oral": [
     {
@@ -23,7 +28,11 @@
       "difficulty": "不进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-001"
     },
     {
@@ -36,7 +45,11 @@
       "difficulty": "不进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-002"
     },
     {
@@ -49,7 +62,11 @@
       "difficulty": "不进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-003"
     },
     {
@@ -62,7 +79,11 @@
       "difficulty": "不进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-004"
     },
     {
@@ -75,7 +96,11 @@
       "difficulty": "不进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-005"
     },
     {
@@ -88,7 +113,11 @@
       "difficulty": "不进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-006"
     },
     {
@@ -101,7 +130,11 @@
       "difficulty": "不进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-007"
     },
     {
@@ -114,7 +147,11 @@
       "difficulty": "不进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-008"
     },
     {
@@ -127,7 +164,11 @@
       "difficulty": "不进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-009"
     },
     {
@@ -140,7 +181,11 @@
       "difficulty": "不进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-010"
     },
     {
@@ -153,7 +198,11 @@
       "difficulty": "不进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-011"
     },
     {
@@ -166,7 +215,11 @@
       "difficulty": "不进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-012"
     },
     {
@@ -179,7 +232,11 @@
       "difficulty": "不进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-013"
     },
     {
@@ -192,7 +249,11 @@
       "difficulty": "不进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-014"
     },
     {
@@ -205,7 +266,11 @@
       "difficulty": "不进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-015"
     },
     {
@@ -218,7 +283,11 @@
       "difficulty": "进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-016"
     },
     {
@@ -231,7 +300,11 @@
       "difficulty": "进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-017"
     },
     {
@@ -244,7 +317,11 @@
       "difficulty": "进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-018"
     },
     {
@@ -257,7 +334,11 @@
       "difficulty": "进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-019"
     },
     {
@@ -270,7 +351,11 @@
       "difficulty": "进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-020"
     },
     {
@@ -283,7 +368,11 @@
       "difficulty": "进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-021"
     },
     {
@@ -296,7 +385,11 @@
       "difficulty": "进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-022"
     },
     {
@@ -309,7 +402,11 @@
       "difficulty": "进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-023"
     },
     {
@@ -322,7 +419,11 @@
       "difficulty": "进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-024"
     },
     {
@@ -335,7 +436,11 @@
       "difficulty": "进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-025"
     },
     {
@@ -348,7 +453,11 @@
       "difficulty": "进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-026"
     },
     {
@@ -361,7 +470,11 @@
       "difficulty": "进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-027"
     },
     {
@@ -374,7 +487,11 @@
       "difficulty": "进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-028"
     },
     {
@@ -387,7 +504,11 @@
       "difficulty": "进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-029"
     },
     {
@@ -400,7 +521,11 @@
       "difficulty": "进位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-030"
     },
     {
@@ -413,7 +538,11 @@
       "difficulty": "不退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-031"
     },
     {
@@ -426,7 +555,11 @@
       "difficulty": "不退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-032"
     },
     {
@@ -439,7 +572,11 @@
       "difficulty": "不退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-033"
     },
     {
@@ -452,7 +589,11 @@
       "difficulty": "不退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-034"
     },
     {
@@ -465,7 +606,11 @@
       "difficulty": "不退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-035"
     },
     {
@@ -478,7 +623,11 @@
       "difficulty": "不退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-036"
     },
     {
@@ -491,7 +640,11 @@
       "difficulty": "不退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-037"
     },
     {
@@ -504,7 +657,11 @@
       "difficulty": "不退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-038"
     },
     {
@@ -517,7 +674,11 @@
       "difficulty": "不退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-039"
     },
     {
@@ -530,7 +691,11 @@
       "difficulty": "不退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-040"
     },
     {
@@ -543,7 +708,11 @@
       "difficulty": "不退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-041"
     },
     {
@@ -556,7 +725,11 @@
       "difficulty": "不退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-042"
     },
     {
@@ -569,7 +742,11 @@
       "difficulty": "不退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-043"
     },
     {
@@ -582,7 +759,11 @@
       "difficulty": "不退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-044"
     },
     {
@@ -595,7 +776,11 @@
       "difficulty": "不退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-045"
     },
     {
@@ -608,7 +793,11 @@
       "difficulty": "退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-046"
     },
     {
@@ -621,7 +810,11 @@
       "difficulty": "退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-047"
     },
     {
@@ -634,7 +827,11 @@
       "difficulty": "退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-048"
     },
     {
@@ -647,7 +844,11 @@
       "difficulty": "退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-049"
     },
     {
@@ -660,7 +861,11 @@
       "difficulty": "退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-050"
     },
     {
@@ -673,7 +878,11 @@
       "difficulty": "退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-051"
     },
     {
@@ -686,7 +895,11 @@
       "difficulty": "退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-052"
     },
     {
@@ -699,7 +912,11 @@
       "difficulty": "退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-053"
     },
     {
@@ -712,7 +929,11 @@
       "difficulty": "退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-054"
     },
     {
@@ -725,7 +946,11 @@
       "difficulty": "退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-055"
     },
     {
@@ -738,7 +963,11 @@
       "difficulty": "退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-056"
     },
     {
@@ -751,7 +980,11 @@
       "difficulty": "退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-057"
     },
     {
@@ -764,7 +997,11 @@
       "difficulty": "退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-058"
     },
     {
@@ -777,7 +1014,11 @@
       "difficulty": "退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-059"
     },
     {
@@ -790,7 +1031,11 @@
       "difficulty": "退位",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加、减两位数",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-060"
     },
     {
@@ -803,7 +1048,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-061"
     },
     {
@@ -816,7 +1065,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-062"
     },
     {
@@ -829,7 +1082,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-063"
     },
     {
@@ -842,7 +1099,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-064"
     },
     {
@@ -855,7 +1116,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-065"
     },
     {
@@ -868,7 +1133,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-066"
     },
     {
@@ -881,7 +1150,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-067"
     },
     {
@@ -894,7 +1167,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-068"
     },
     {
@@ -907,7 +1184,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-069"
     },
     {
@@ -920,7 +1201,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-070"
     },
     {
@@ -933,7 +1218,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-071"
     },
     {
@@ -946,7 +1235,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-072"
     },
     {
@@ -959,7 +1252,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-073"
     },
     {
@@ -972,7 +1269,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-074"
     },
     {
@@ -985,7 +1286,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-075"
     },
     {
@@ -998,7 +1303,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-076"
     },
     {
@@ -1011,7 +1320,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-077"
     },
     {
@@ -1024,7 +1337,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-078"
     },
     {
@@ -1037,7 +1354,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-079"
     },
     {
@@ -1050,7 +1371,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-080"
     },
     {
@@ -1063,7 +1388,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-081"
     },
     {
@@ -1076,7 +1405,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-082"
     },
     {
@@ -1089,7 +1422,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-083"
     },
     {
@@ -1102,7 +1439,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-084"
     },
     {
@@ -1115,7 +1456,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-085"
     },
     {
@@ -1128,7 +1473,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-086"
     },
     {
@@ -1141,7 +1490,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-087"
     },
     {
@@ -1154,7 +1507,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-088"
     },
     {
@@ -1167,7 +1524,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-089"
     },
     {
@@ -1180,7 +1541,11 @@
       "difficulty": "表内乘法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 1～9 的表内乘除法",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-090"
     },
     {
@@ -1193,7 +1558,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-091"
     },
     {
@@ -1206,7 +1575,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-092"
     },
     {
@@ -1219,7 +1592,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-093"
     },
     {
@@ -1232,7 +1609,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-094"
     },
     {
@@ -1245,7 +1626,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-095"
     },
     {
@@ -1258,7 +1643,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-096"
     },
     {
@@ -1271,7 +1660,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-097"
     },
     {
@@ -1284,7 +1677,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-098"
     },
     {
@@ -1297,7 +1694,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-099"
     },
     {
@@ -1310,7 +1711,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-100"
     },
     {
@@ -1323,7 +1728,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-101"
     },
     {
@@ -1336,7 +1745,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-102"
     },
     {
@@ -1349,7 +1762,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-103"
     },
     {
@@ -1362,7 +1779,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-104"
     },
     {
@@ -1375,7 +1796,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-105"
     },
     {
@@ -1388,7 +1813,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-106"
     },
     {
@@ -1401,7 +1830,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-107"
     },
     {
@@ -1414,7 +1847,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-108"
     },
     {
@@ -1427,7 +1864,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-109"
     },
     {
@@ -1440,7 +1881,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-110"
     },
     {
@@ -1453,7 +1898,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-111"
     },
     {
@@ -1466,7 +1915,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-112"
     },
     {
@@ -1479,7 +1932,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-113"
     },
     {
@@ -1492,7 +1949,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-114"
     },
     {
@@ -1505,7 +1966,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-115"
     },
     {
@@ -1518,7 +1983,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-116"
     },
     {
@@ -1531,7 +2000,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-117"
     },
     {
@@ -1544,7 +2017,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-118"
     },
     {
@@ -1557,7 +2034,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-119"
     },
     {
@@ -1570,7 +2051,11 @@
       "difficulty": "表内除法",
       "unit": "第一、二、三单元 表内乘除法",
       "basis": "苏教版二上（2025修订）第一～三单元 用乘法口诀求商",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-KS-120"
     }
   ],
@@ -1583,7 +2068,11 @@
       "hint": "先找每盒几个",
       "unit": "第一、二、三单元 表内乘法",
       "basis": "苏教版二上（2025修订）表内乘法（求几个相同加数的和）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-001"
     },
     {
@@ -1594,7 +2083,11 @@
       "hint": "先找每盒几个",
       "unit": "第一、二、三单元 表内乘法",
       "basis": "苏教版二上（2025修订）表内乘法（求几个相同加数的和）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-002"
     },
     {
@@ -1605,7 +2098,11 @@
       "hint": "先找每盒几个",
       "unit": "第一、二、三单元 表内乘法",
       "basis": "苏教版二上（2025修订）表内乘法（求几个相同加数的和）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-003"
     },
     {
@@ -1616,7 +2113,11 @@
       "hint": "先找每盒几个",
       "unit": "第一、二、三单元 表内乘法",
       "basis": "苏教版二上（2025修订）表内乘法（求几个相同加数的和）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-004"
     },
     {
@@ -1627,7 +2128,11 @@
       "hint": "先找每盒几个",
       "unit": "第一、二、三单元 表内乘法",
       "basis": "苏教版二上（2025修订）表内乘法（求几个相同加数的和）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-005"
     },
     {
@@ -1638,7 +2143,11 @@
       "hint": "先找每盒几个",
       "unit": "第一、二、三单元 表内乘法",
       "basis": "苏教版二上（2025修订）表内乘法（求几个相同加数的和）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-006"
     },
     {
@@ -1649,7 +2158,11 @@
       "hint": "先找每盒几个",
       "unit": "第一、二、三单元 表内乘法",
       "basis": "苏教版二上（2025修订）表内乘法（求几个相同加数的和）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-007"
     },
     {
@@ -1660,7 +2173,11 @@
       "hint": "先找每盒几个",
       "unit": "第一、二、三单元 表内乘法",
       "basis": "苏教版二上（2025修订）表内乘法（求几个相同加数的和）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-008"
     },
     {
@@ -1671,7 +2188,11 @@
       "hint": "平均分用除法",
       "unit": "第一、二、三单元 表内除法",
       "basis": "苏教版二上（2025修订）表内除法（平均分）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-009"
     },
     {
@@ -1682,7 +2203,11 @@
       "hint": "平均分用除法",
       "unit": "第一、二、三单元 表内除法",
       "basis": "苏教版二上（2025修订）表内除法（平均分）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-010"
     },
     {
@@ -1693,7 +2218,11 @@
       "hint": "平均分用除法",
       "unit": "第一、二、三单元 表内除法",
       "basis": "苏教版二上（2025修订）表内除法（平均分）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-011"
     },
     {
@@ -1704,7 +2233,11 @@
       "hint": "平均分用除法",
       "unit": "第一、二、三单元 表内除法",
       "basis": "苏教版二上（2025修订）表内除法（平均分）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-012"
     },
     {
@@ -1715,7 +2248,11 @@
       "hint": "平均分用除法",
       "unit": "第一、二、三单元 表内除法",
       "basis": "苏教版二上（2025修订）表内除法（平均分）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-013"
     },
     {
@@ -1726,7 +2263,11 @@
       "hint": "平均分用除法",
       "unit": "第一、二、三单元 表内除法",
       "basis": "苏教版二上（2025修订）表内除法（平均分）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-014"
     },
     {
@@ -1737,7 +2278,11 @@
       "hint": "平均分用除法",
       "unit": "第一、二、三单元 表内除法",
       "basis": "苏教版二上（2025修订）表内除法（平均分）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-015"
     },
     {
@@ -1748,7 +2293,11 @@
       "hint": "把两部分合起来",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加两位数（进位加）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-016"
     },
     {
@@ -1759,7 +2308,11 @@
       "hint": "把两部分合起来",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加两位数（进位加）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-017"
     },
     {
@@ -1770,7 +2323,11 @@
       "hint": "把两部分合起来",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加两位数（进位加）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-018"
     },
     {
@@ -1781,7 +2338,11 @@
       "hint": "把两部分合起来",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加两位数（进位加）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-019"
     },
     {
@@ -1792,7 +2353,11 @@
       "hint": "把两部分合起来",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加两位数（进位加）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-020"
     },
     {
@@ -1803,7 +2368,11 @@
       "hint": "把两部分合起来",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加两位数（进位加）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-021"
     },
     {
@@ -1814,7 +2383,11 @@
       "hint": "把两部分合起来",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加两位数（进位加）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-022"
     },
     {
@@ -1825,7 +2398,11 @@
       "hint": "把两部分合起来",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数加两位数（进位加）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-023"
     },
     {
@@ -1836,7 +2413,11 @@
       "hint": "从总数里去掉一部分",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数减两位数（退位减）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-024"
     },
     {
@@ -1847,7 +2428,11 @@
       "hint": "从总数里去掉一部分",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数减两位数（退位减）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-025"
     },
     {
@@ -1858,7 +2443,11 @@
       "hint": "从总数里去掉一部分",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数减两位数（退位减）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-026"
     },
     {
@@ -1869,7 +2458,11 @@
       "hint": "从总数里去掉一部分",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数减两位数（退位减）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-027"
     },
     {
@@ -1880,7 +2473,11 @@
       "hint": "从总数里去掉一部分",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数减两位数（退位减）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-028"
     },
     {
@@ -1891,7 +2488,11 @@
       "hint": "从总数里去掉一部分",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数减两位数（退位减）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-029"
     },
     {
@@ -1902,8 +2503,1636 @@
       "hint": "从总数里去掉一部分",
       "unit": "第五单元 两位数加、减两位数",
       "basis": "苏教版二上（2025修订）第五单元 两位数减两位数（退位减）",
-      "status": "auto_ok",
+      "source": "程序生成+自动验算",
+      "status": "signed",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「数学同意签字」",
       "id": "SX-YY-030"
+    }
+  ],
+  "three_digit": [
+    {
+      "type": "三位数",
+      "subtype": "数的组成",
+      "prompt": "由 3 个百、0 个十和 5 个一组成的数是（ ）。",
+      "answer": "305",
+      "check": {
+        "n": 305,
+        "h": 3,
+        "t": 0,
+        "u": 5
+      },
+      "hint": "百位上是几个百，十位上是几个十，个位上是几个一",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-001"
+    },
+    {
+      "type": "三位数",
+      "subtype": "数的组成",
+      "prompt": "由 6 个百、4 个十和 8 个一组成的数是（ ）。",
+      "answer": "648",
+      "check": {
+        "n": 648,
+        "h": 6,
+        "t": 4,
+        "u": 8
+      },
+      "hint": "百位上是几个百，十位上是几个十，个位上是几个一",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-002"
+    },
+    {
+      "type": "三位数",
+      "subtype": "数的组成",
+      "prompt": "由 9 个百、7 个十和 0 个一组成的数是（ ）。",
+      "answer": "970",
+      "check": {
+        "n": 970,
+        "h": 9,
+        "t": 7,
+        "u": 0
+      },
+      "hint": "百位上是几个百，十位上是几个十，个位上是几个一",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-003"
+    },
+    {
+      "type": "三位数",
+      "subtype": "数的组成",
+      "prompt": "由 5 个百、2 个十和 6 个一组成的数是（ ）。",
+      "answer": "526",
+      "check": {
+        "n": 526,
+        "h": 5,
+        "t": 2,
+        "u": 6
+      },
+      "hint": "百位上是几个百，十位上是几个十，个位上是几个一",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-004"
+    },
+    {
+      "type": "三位数",
+      "subtype": "数位",
+      "prompt": "472 的百位上是（ ），十位上是（ ），个位上是（ ）。",
+      "answer": "4,7,2",
+      "check": {
+        "n": 472,
+        "h": 4,
+        "t": 7,
+        "u": 2
+      },
+      "hint": "从右边起：第一位是个位，第二位是十位，第三位是百位",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-005"
+    },
+    {
+      "type": "三位数",
+      "subtype": "数位",
+      "prompt": "308 的百位上是（ ），十位上是（ ），个位上是（ ）。",
+      "answer": "3,0,8",
+      "check": {
+        "n": 308,
+        "h": 3,
+        "t": 0,
+        "u": 8
+      },
+      "hint": "从右边起：第一位是个位，第二位是十位，第三位是百位",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-006"
+    },
+    {
+      "type": "三位数",
+      "subtype": "数位",
+      "prompt": "960 的百位上是（ ），十位上是（ ），个位上是（ ）。",
+      "answer": "9,6,0",
+      "check": {
+        "n": 960,
+        "h": 9,
+        "t": 6,
+        "u": 0
+      },
+      "hint": "从右边起：第一位是个位，第二位是十位，第三位是百位",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-007"
+    },
+    {
+      "type": "三位数",
+      "subtype": "数位",
+      "prompt": "815 的百位上是（ ），十位上是（ ），个位上是（ ）。",
+      "answer": "8,1,5",
+      "check": {
+        "n": 815,
+        "h": 8,
+        "t": 1,
+        "u": 5
+      },
+      "hint": "从右边起：第一位是个位，第二位是十位，第三位是百位",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-008"
+    },
+    {
+      "type": "三位数",
+      "subtype": "写数",
+      "prompt": "六百零五 写作（ ）。",
+      "answer": "605",
+      "check": {
+        "n": 605,
+        "cn": "六百零五"
+      },
+      "hint": "几百写百位，几十写十位，几个写个位；哪一位上一个也没有就写 0",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-009"
+    },
+    {
+      "type": "三位数",
+      "subtype": "写数",
+      "prompt": "三百八十 写作（ ）。",
+      "answer": "380",
+      "check": {
+        "n": 380,
+        "cn": "三百八十"
+      },
+      "hint": "几百写百位，几十写十位，几个写个位；哪一位上一个也没有就写 0",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-010"
+    },
+    {
+      "type": "三位数",
+      "subtype": "写数",
+      "prompt": "四百五十 写作（ ）。",
+      "answer": "450",
+      "check": {
+        "n": 450,
+        "cn": "四百五十"
+      },
+      "hint": "几百写百位，几十写十位，几个写个位；哪一位上一个也没有就写 0",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-011"
+    },
+    {
+      "type": "三位数",
+      "subtype": "写数",
+      "prompt": "七百零九 写作（ ）。",
+      "answer": "709",
+      "check": {
+        "n": 709,
+        "cn": "七百零九"
+      },
+      "hint": "几百写百位，几十写十位，几个写个位；哪一位上一个也没有就写 0",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-012"
+    },
+    {
+      "type": "三位数",
+      "subtype": "读数",
+      "prompt": "506 读作（ ）。",
+      "answer": "五百零六",
+      "check": {
+        "n": 506,
+        "cn": "五百零六"
+      },
+      "hint": "百位读几百；中间有 0 读“零”；末尾的 0 不读",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-013"
+    },
+    {
+      "type": "三位数",
+      "subtype": "读数",
+      "prompt": "290 读作（ ）。",
+      "answer": "二百九十",
+      "check": {
+        "n": 290,
+        "cn": "二百九十"
+      },
+      "hint": "百位读几百；中间有 0 读“零”；末尾的 0 不读",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-014"
+    },
+    {
+      "type": "三位数",
+      "subtype": "读数",
+      "prompt": "720 读作（ ）。",
+      "answer": "七百二十",
+      "check": {
+        "n": 720,
+        "cn": "七百二十"
+      },
+      "hint": "百位读几百；中间有 0 读“零”；末尾的 0 不读",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-015"
+    },
+    {
+      "type": "三位数",
+      "subtype": "读数",
+      "prompt": "843 读作（ ）。",
+      "answer": "八百四十三",
+      "check": {
+        "n": 843,
+        "cn": "八百四十三"
+      },
+      "hint": "百位读几百；中间有 0 读“零”；末尾的 0 不读",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-016"
+    },
+    {
+      "type": "三位数",
+      "subtype": "比较大小",
+      "prompt": "在○里填“＞”“＜”或“＝”：456 ○ 465",
+      "answer": "＜",
+      "check": {
+        "a": 456,
+        "b": 465,
+        "sym": "＜"
+      },
+      "hint": "先比百位，百位相同再比十位，十位相同再比个位",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-017"
+    },
+    {
+      "type": "三位数",
+      "subtype": "比较大小",
+      "prompt": "在○里填“＞”“＜”或“＝”：708 ○ 780",
+      "answer": "＜",
+      "check": {
+        "a": 708,
+        "b": 780,
+        "sym": "＜"
+      },
+      "hint": "先比百位，百位相同再比十位，十位相同再比个位",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-018"
+    },
+    {
+      "type": "三位数",
+      "subtype": "比较大小",
+      "prompt": "在○里填“＞”“＜”或“＝”：999 ○ 909",
+      "answer": "＞",
+      "check": {
+        "a": 999,
+        "b": 909,
+        "sym": "＞"
+      },
+      "hint": "先比百位，百位相同再比十位，十位相同再比个位",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-019"
+    },
+    {
+      "type": "三位数",
+      "subtype": "比较大小",
+      "prompt": "在○里填“＞”“＜”或“＝”：350 ○ 305",
+      "answer": "＞",
+      "check": {
+        "a": 350,
+        "b": 305,
+        "sym": "＞"
+      },
+      "hint": "先比百位，百位相同再比十位，十位相同再比个位",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-020"
+    },
+    {
+      "type": "三位数",
+      "subtype": "比较大小",
+      "prompt": "在○里填“＞”“＜”或“＝”：620 ○ 598",
+      "answer": "＞",
+      "check": {
+        "a": 620,
+        "b": 598,
+        "sym": "＞"
+      },
+      "hint": "先比百位，百位相同再比十位，十位相同再比个位",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-021"
+    },
+    {
+      "type": "三位数",
+      "subtype": "比较大小",
+      "prompt": "在○里填“＞”“＜”或“＝”：877 ○ 878",
+      "answer": "＜",
+      "check": {
+        "a": 877,
+        "b": 878,
+        "sym": "＜"
+      },
+      "hint": "先比百位，百位相同再比十位，十位相同再比个位",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-022"
+    },
+    {
+      "type": "三位数",
+      "subtype": "比较大小",
+      "prompt": "在○里填“＞”“＜”或“＝”：1000 ○ 999",
+      "answer": "＞",
+      "check": {
+        "a": 1000,
+        "b": 999,
+        "sym": "＞"
+      },
+      "hint": "先比百位，百位相同再比十位，十位相同再比个位",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-023"
+    },
+    {
+      "type": "三位数",
+      "subtype": "比较大小",
+      "prompt": "在○里填“＞”“＜”或“＝”：560 ○ 560",
+      "answer": "＝",
+      "check": {
+        "a": 560,
+        "b": 560,
+        "sym": "＝"
+      },
+      "hint": "先比百位，百位相同再比十位，十位相同再比个位",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-024"
+    },
+    {
+      "type": "三位数",
+      "subtype": "相邻数",
+      "prompt": "与 300 相邻的两个数是（ ）和（ ）。",
+      "answer": "299,301",
+      "check": {
+        "n": 300
+      },
+      "hint": "相邻就是比 300 少 1 和多 1",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-025"
+    },
+    {
+      "type": "三位数",
+      "subtype": "相邻数",
+      "prompt": "与 459 相邻的两个数是（ ）和（ ）。",
+      "answer": "458,460",
+      "check": {
+        "n": 459
+      },
+      "hint": "相邻就是比 459 少 1 和多 1",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-026"
+    },
+    {
+      "type": "三位数",
+      "subtype": "相邻数",
+      "prompt": "与 810 相邻的两个数是（ ）和（ ）。",
+      "answer": "809,811",
+      "check": {
+        "n": 810
+      },
+      "hint": "相邻就是比 810 少 1 和多 1",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-027"
+    },
+    {
+      "type": "三位数",
+      "subtype": "找规律",
+      "prompt": "按规律填数：298，299，（ ），301。",
+      "answer": "300",
+      "check": {
+        "seq": [
+          298,
+          299,
+          300,
+          301
+        ],
+        "s": 1,
+        "blank_index": 2
+      },
+      "hint": "后一个数比前一个数多 1",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-028"
+    },
+    {
+      "type": "三位数",
+      "subtype": "找规律",
+      "prompt": "按规律填数：450，460，（ ），480。",
+      "answer": "470",
+      "check": {
+        "seq": [
+          450,
+          460,
+          470,
+          480
+        ],
+        "s": 10,
+        "blank_index": 2
+      },
+      "hint": "后一个数比前一个数多 10",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-029"
+    },
+    {
+      "type": "三位数",
+      "subtype": "找规律",
+      "prompt": "按规律填数：600，700，（ ），900。",
+      "answer": "800",
+      "check": {
+        "seq": [
+          600,
+          700,
+          800,
+          900
+        ],
+        "s": 100,
+        "blank_index": 2
+      },
+      "hint": "后一个数比前一个数多 100",
+      "unit": "第四单元 认识三位数",
+      "basis": "苏教版二上（2025修订）第四单元 认识三位数（1000 以内数的认识）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-SW-030"
+    }
+  ],
+  "remainder": [
+    {
+      "type": "有余数除法",
+      "subtype": "有余数除法计算",
+      "kind": "计算",
+      "prompt": "17 ÷ 5 = （ ）……（ ）",
+      "answer": "3……2",
+      "check": {
+        "a": 17,
+        "b": 5,
+        "q": 3,
+        "r": 2
+      },
+      "hint": "想：5 乘几最接近 17 又不超过 17",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-001"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数除法计算",
+      "kind": "计算",
+      "prompt": "23 ÷ 4 = （ ）……（ ）",
+      "answer": "5……3",
+      "check": {
+        "a": 23,
+        "b": 4,
+        "q": 5,
+        "r": 3
+      },
+      "hint": "想：4 乘几最接近 23 又不超过 23",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-002"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数除法计算",
+      "kind": "计算",
+      "prompt": "38 ÷ 6 = （ ）……（ ）",
+      "answer": "6……2",
+      "check": {
+        "a": 38,
+        "b": 6,
+        "q": 6,
+        "r": 2
+      },
+      "hint": "想：6 乘几最接近 38 又不超过 38",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-003"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数除法计算",
+      "kind": "计算",
+      "prompt": "29 ÷ 7 = （ ）……（ ）",
+      "answer": "4……1",
+      "check": {
+        "a": 29,
+        "b": 7,
+        "q": 4,
+        "r": 1
+      },
+      "hint": "想：7 乘几最接近 29 又不超过 29",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-004"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数除法计算",
+      "kind": "计算",
+      "prompt": "44 ÷ 9 = （ ）……（ ）",
+      "answer": "4……8",
+      "check": {
+        "a": 44,
+        "b": 9,
+        "q": 4,
+        "r": 8
+      },
+      "hint": "想：9 乘几最接近 44 又不超过 44",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-005"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数除法计算",
+      "kind": "计算",
+      "prompt": "31 ÷ 8 = （ ）……（ ）",
+      "answer": "3……7",
+      "check": {
+        "a": 31,
+        "b": 8,
+        "q": 3,
+        "r": 7
+      },
+      "hint": "想：8 乘几最接近 31 又不超过 31",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-006"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数除法计算",
+      "kind": "计算",
+      "prompt": "50 ÷ 7 = （ ）……（ ）",
+      "answer": "7……1",
+      "check": {
+        "a": 50,
+        "b": 7,
+        "q": 7,
+        "r": 1
+      },
+      "hint": "想：7 乘几最接近 50 又不超过 50",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-007"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数除法计算",
+      "kind": "计算",
+      "prompt": "26 ÷ 3 = （ ）……（ ）",
+      "answer": "8……2",
+      "check": {
+        "a": 26,
+        "b": 3,
+        "q": 8,
+        "r": 2
+      },
+      "hint": "想：3 乘几最接近 26 又不超过 26",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-008"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数除法计算",
+      "kind": "计算",
+      "prompt": "35 ÷ 6 = （ ）……（ ）",
+      "answer": "5……5",
+      "check": {
+        "a": 35,
+        "b": 6,
+        "q": 5,
+        "r": 5
+      },
+      "hint": "想：6 乘几最接近 35 又不超过 35",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-009"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数除法计算",
+      "kind": "计算",
+      "prompt": "53 ÷ 8 = （ ）……（ ）",
+      "answer": "6……5",
+      "check": {
+        "a": 53,
+        "b": 8,
+        "q": 6,
+        "r": 5
+      },
+      "hint": "想：8 乘几最接近 53 又不超过 53",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-010"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数除法计算",
+      "kind": "计算",
+      "prompt": "47 ÷ 9 = （ ）……（ ）",
+      "answer": "5……2",
+      "check": {
+        "a": 47,
+        "b": 9,
+        "q": 5,
+        "r": 2
+      },
+      "hint": "想：9 乘几最接近 47 又不超过 47",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-011"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数除法计算",
+      "kind": "计算",
+      "prompt": "65 ÷ 7 = （ ）……（ ）",
+      "answer": "9……2",
+      "check": {
+        "a": 65,
+        "b": 7,
+        "q": 9,
+        "r": 2
+      },
+      "hint": "想：7 乘几最接近 65 又不超过 65",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-012"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "求被除数",
+      "kind": "填空",
+      "prompt": "（ ）÷ 6 = 4 …… 3",
+      "answer": "27",
+      "check": {
+        "a": 27,
+        "b": 6,
+        "q": 4,
+        "r": 3
+      },
+      "hint": "被除数 = 除数 × 商 + 余数",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-013"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "求被除数",
+      "kind": "填空",
+      "prompt": "（ ）÷ 7 = 5 …… 2",
+      "answer": "37",
+      "check": {
+        "a": 37,
+        "b": 7,
+        "q": 5,
+        "r": 2
+      },
+      "hint": "被除数 = 除数 × 商 + 余数",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-014"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "求被除数",
+      "kind": "填空",
+      "prompt": "（ ）÷ 8 = 6 …… 5",
+      "answer": "53",
+      "check": {
+        "a": 53,
+        "b": 8,
+        "q": 6,
+        "r": 5
+      },
+      "hint": "被除数 = 除数 × 商 + 余数",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-015"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "求被除数",
+      "kind": "填空",
+      "prompt": "（ ）÷ 9 = 3 …… 4",
+      "answer": "31",
+      "check": {
+        "a": 31,
+        "b": 9,
+        "q": 3,
+        "r": 4
+      },
+      "hint": "被除数 = 除数 × 商 + 余数",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-016"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "求除数",
+      "kind": "填空",
+      "prompt": "38 ÷ （ ） = 5 …… 3",
+      "answer": "7",
+      "check": {
+        "a": 38,
+        "b": 7,
+        "q": 5,
+        "r": 3
+      },
+      "hint": "除数 = （被除数 − 余数）÷ 商",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-017"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "求除数",
+      "kind": "填空",
+      "prompt": "46 ÷ （ ） = 6 …… 4",
+      "answer": "7",
+      "check": {
+        "a": 46,
+        "b": 7,
+        "q": 6,
+        "r": 4
+      },
+      "hint": "除数 = （被除数 − 余数）÷ 商",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-018"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "求除数",
+      "kind": "填空",
+      "prompt": "58 ÷ （ ） = 7 …… 2",
+      "answer": "8",
+      "check": {
+        "a": 58,
+        "b": 8,
+        "q": 7,
+        "r": 2
+      },
+      "hint": "除数 = （被除数 − 余数）÷ 商",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-019"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "余数最大",
+      "kind": "填空",
+      "prompt": "在 □ ÷ 5 = 4 …… △ 中，余数最大是（ ），这时被除数是（ ）。",
+      "answer": "4,24",
+      "check": {
+        "b": 5,
+        "q": 4,
+        "rmax": 4,
+        "a": 24
+      },
+      "hint": "余数一定比除数小，最大余数比除数少 1",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-020"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "余数最大",
+      "kind": "填空",
+      "prompt": "在 □ ÷ 8 = 3 …… △ 中，余数最大是（ ），这时被除数是（ ）。",
+      "answer": "7,31",
+      "check": {
+        "b": 8,
+        "q": 3,
+        "rmax": 7,
+        "a": 31
+      },
+      "hint": "余数一定比除数小，最大余数比除数少 1",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-021"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "余数最大",
+      "kind": "填空",
+      "prompt": "在 □ ÷ 9 = 2 …… △ 中，余数最大是（ ），这时被除数是（ ）。",
+      "answer": "8,26",
+      "check": {
+        "b": 9,
+        "q": 2,
+        "rmax": 8,
+        "a": 26
+      },
+      "hint": "余数一定比除数小，最大余数比除数少 1",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-022"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数·装盘",
+      "kind": "应用题",
+      "prompt": "有 26 个苹果，每 6 个装一盘，可以装几盘，还剩几个？",
+      "answer": "4盘，还剩2个",
+      "check": {
+        "a": 26,
+        "b": 6,
+        "q": 4,
+        "r": 2
+      },
+      "hint": "先想：6 乘几最接近 26",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-023"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数·平均分",
+      "kind": "应用题",
+      "prompt": "老师有 25 支铅笔，平均分给 7 个小朋友，每人分几支，还剩几支？",
+      "answer": "每人3支，还剩4支",
+      "check": {
+        "a": 25,
+        "b": 7,
+        "q": 3,
+        "r": 4
+      },
+      "hint": "平均分用除法，商是每人分到的支数",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-024"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数·进一法",
+      "kind": "应用题",
+      "prompt": "有 31 名同学去划船，每条船最多坐 7 人，至少需要几条船？",
+      "answer": "5条",
+      "check": {
+        "a": 31,
+        "b": 7,
+        "q": 4,
+        "r": 3,
+        "need": 5
+      },
+      "hint": "剩下的同学也要坐一条船，所以商再加 1",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-025"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数·进一法",
+      "kind": "应用题",
+      "prompt": "有 43 名同学去划船，每条船最多坐 8 人，至少需要几条船？",
+      "answer": "6条",
+      "check": {
+        "a": 43,
+        "b": 8,
+        "q": 5,
+        "r": 3,
+        "need": 6
+      },
+      "hint": "剩下的同学也要坐一条船，所以商再加 1",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-026"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数·进一法",
+      "kind": "应用题",
+      "prompt": "有 39 本书，每个书架放 9 本，至少需要几个书架？",
+      "answer": "5个",
+      "check": {
+        "a": 39,
+        "b": 9,
+        "q": 4,
+        "r": 3,
+        "need": 5
+      },
+      "hint": "剩下的书也要再放一个书架，商加 1",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-027"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数·去尾法",
+      "kind": "应用题",
+      "prompt": "有 27 米彩带，每 4 米做一根跳绳，最多可以做几根，还剩几米？",
+      "answer": "6根，还剩3米",
+      "check": {
+        "a": 27,
+        "b": 4,
+        "q": 6,
+        "r": 3
+      },
+      "hint": "不够 4 米就做不成一根，只取商",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-028"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数·周期",
+      "kind": "应用题",
+      "prompt": "按 △○□ 的顺序排列，第 25 个图形是什么？",
+      "answer": "△",
+      "check": {
+        "a": 25,
+        "pattern": [
+          "△",
+          "○",
+          "□"
+        ],
+        "index": 0
+      },
+      "hint": "每 3 个图形一组，看 25 ÷ 3 的余数",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-029"
+    },
+    {
+      "type": "有余数除法",
+      "subtype": "有余数·平均分",
+      "kind": "应用题",
+      "prompt": "有 29 个桃子，平均放在 8 个盘子里，每盘放几个，还剩几个？",
+      "answer": "每盘3个，还剩5个",
+      "check": {
+        "a": 29,
+        "b": 8,
+        "q": 3,
+        "r": 5
+      },
+      "hint": "平均分用除法，商是每盘个数",
+      "unit": "第六单元 有余数的除法",
+      "basis": "苏教版二上（2025修订）第六单元 有余数的除法（余数一定比除数小）",
+      "source": "程序生成+自动校验",
+      "status": "auto_ok",
+      "id": "SX-YS-030"
+    }
+  ],
+  "picture": [
+    {
+      "type": "图文题",
+      "subtype": "看图列式·乘加",
+      "prompt": "每盘有 4 个🍎，有 3 盘，盘外还有 2 个，一共有多少个？",
+      "answer": 14,
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🍎",
+        "rows": [
+          "🍎🍎🍎🍎 🍎🍎🍎🍎 🍎🍎🍎🍎",
+          "🍎🍎"
+        ],
+        "alt": "3 组🍎，每组 4 个，另外还有 2 个"
+      },
+      "check": {
+        "groups": 3,
+        "per": 4,
+        "extra": 2,
+        "ans": 14
+      },
+      "hint": "先算几盘一共多少个，再加上盘外的",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-001"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图列式·乘加",
+      "prompt": "每盘有 5 个🍬，有 2 盘，盘外还有 3 个，一共有多少个？",
+      "answer": 13,
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🍬",
+        "rows": [
+          "🍬🍬🍬🍬🍬 🍬🍬🍬🍬🍬",
+          "🍬🍬🍬"
+        ],
+        "alt": "2 组🍬，每组 5 个，另外还有 3 个"
+      },
+      "check": {
+        "groups": 2,
+        "per": 5,
+        "extra": 3,
+        "ans": 13
+      },
+      "hint": "先算几盘一共多少个，再加上盘外的",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-002"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图列式·乘加",
+      "prompt": "每盘有 3 个⭐，有 4 盘，盘外还有 1 个，一共有多少个？",
+      "answer": 13,
+      "figure": {
+        "kind": "emoji",
+        "emoji": "⭐",
+        "rows": [
+          "⭐⭐⭐ ⭐⭐⭐ ⭐⭐⭐ ⭐⭐⭐",
+          "⭐"
+        ],
+        "alt": "4 组⭐，每组 3 个，另外还有 1 个"
+      },
+      "check": {
+        "groups": 4,
+        "per": 3,
+        "extra": 1,
+        "ans": 13
+      },
+      "hint": "先算几盘一共多少个，再加上盘外的",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-003"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图列式·乘减",
+      "prompt": "每袋有 5 个🍭，有 3 袋，拿走 2 个，还剩多少个？",
+      "answer": 13,
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🍭",
+        "rows": [
+          "🍭🍭🍭🍭🍭 🍭🍭🍭🍭🍭 🍭🍭🍭🍭🍭"
+        ],
+        "alt": "3 组🍭，每组 5 个，一共 15 个"
+      },
+      "check": {
+        "groups": 3,
+        "per": 5,
+        "less": 2,
+        "ans": 13
+      },
+      "hint": "先算一共有多少个，再减去拿走的",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-004"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图列式·乘减",
+      "prompt": "每袋有 4 个🍊，有 4 袋，拿走 3 个，还剩多少个？",
+      "answer": 13,
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🍊",
+        "rows": [
+          "🍊🍊🍊🍊 🍊🍊🍊🍊 🍊🍊🍊🍊 🍊🍊🍊🍊"
+        ],
+        "alt": "4 组🍊，每组 4 个，一共 16 个"
+      },
+      "check": {
+        "groups": 4,
+        "per": 4,
+        "less": 3,
+        "ans": 13
+      },
+      "hint": "先算一共有多少个，再减去拿走的",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-005"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图平均分",
+      "prompt": "有 12 个⭐，平均分成 4 组，每组有多少个？",
+      "answer": 3,
+      "figure": {
+        "kind": "emoji",
+        "emoji": "⭐",
+        "rows": [
+          "⭐⭐⭐ ⭐⭐⭐ ⭐⭐⭐ ⭐⭐⭐"
+        ],
+        "alt": "12 个⭐，平均分成 4 组"
+      },
+      "check": {
+        "n": 12,
+        "groups": 4,
+        "per": 3
+      },
+      "hint": "平均分用除法；看图，每组分到同样多",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-006"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图平均分",
+      "prompt": "有 12 个🍪，平均分成 3 组，每组有多少个？",
+      "answer": 4,
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🍪",
+        "rows": [
+          "🍪🍪🍪🍪 🍪🍪🍪🍪 🍪🍪🍪🍪"
+        ],
+        "alt": "12 个🍪，平均分成 3 组"
+      },
+      "check": {
+        "n": 12,
+        "groups": 3,
+        "per": 4
+      },
+      "hint": "平均分用除法；看图，每组分到同样多",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-007"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图平均分",
+      "prompt": "有 10 个🐟，平均分成 5 组，每组有多少个？",
+      "answer": 2,
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🐟",
+        "rows": [
+          "🐟🐟 🐟🐟 🐟🐟 🐟🐟 🐟🐟"
+        ],
+        "alt": "10 个🐟，平均分成 5 组"
+      },
+      "check": {
+        "n": 10,
+        "groups": 5,
+        "per": 2
+      },
+      "hint": "平均分用除法；看图，每组分到同样多",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-008"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图平均分",
+      "prompt": "有 10 个🌸，平均分成 2 组，每组有多少个？",
+      "answer": 5,
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🌸",
+        "rows": [
+          "🌸🌸🌸🌸🌸 🌸🌸🌸🌸🌸"
+        ],
+        "alt": "10 个🌸，平均分成 2 组"
+      },
+      "check": {
+        "n": 10,
+        "groups": 2,
+        "per": 5
+      },
+      "hint": "平均分用除法；看图，每组分到同样多",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-009"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图平均分",
+      "prompt": "有 18 个🟠，平均分成 3 组，每组有多少个？",
+      "answer": 6,
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🟠",
+        "rows": [
+          "🟠🟠🟠🟠🟠🟠 🟠🟠🟠🟠🟠🟠 🟠🟠🟠🟠🟠🟠"
+        ],
+        "alt": "18 个🟠，平均分成 3 组"
+      },
+      "check": {
+        "n": 18,
+        "groups": 3,
+        "per": 6
+      },
+      "hint": "平均分用除法；看图，每组分到同样多",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-010"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图有余数",
+      "prompt": "有 14 个🔺，每 4 个圈一组，可以圈成几组，还剩几个？",
+      "answer": "3组，还剩2个",
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🔺",
+        "rows": [
+          "🔺🔺🔺🔺🔺🔺🔺🔺🔺🔺🔺🔺🔺🔺"
+        ],
+        "alt": "14 个🔺（还没有分组）"
+      },
+      "check": {
+        "n": 14,
+        "g": 4,
+        "q": 3,
+        "r": 2
+      },
+      "hint": "每 g 个一组，看里面有几个 g，剩下的不够一组",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-011"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图有余数",
+      "prompt": "有 13 个🔵，每 5 个圈一组，可以圈成几组，还剩几个？",
+      "answer": "2组，还剩3个",
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🔵",
+        "rows": [
+          "🔵🔵🔵🔵🔵🔵🔵🔵🔵🔵🔵🔵🔵"
+        ],
+        "alt": "13 个🔵（还没有分组）"
+      },
+      "check": {
+        "n": 13,
+        "g": 5,
+        "q": 2,
+        "r": 3
+      },
+      "hint": "每 g 个一组，看里面有几个 g，剩下的不够一组",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-012"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图有余数",
+      "prompt": "有 13 个🍑，每 3 个圈一组，可以圈成几组，还剩几个？",
+      "answer": "4组，还剩1个",
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🍑",
+        "rows": [
+          "🍑🍑🍑🍑🍑🍑🍑🍑🍑🍑🍑🍑🍑"
+        ],
+        "alt": "13 个🍑（还没有分组）"
+      },
+      "check": {
+        "n": 13,
+        "g": 3,
+        "q": 4,
+        "r": 1
+      },
+      "hint": "每 g 个一组，看里面有几个 g，剩下的不够一组",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-013"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图有余数",
+      "prompt": "有 16 个🌟，每 6 个圈一组，可以圈成几组，还剩几个？",
+      "answer": "2组，还剩4个",
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🌟",
+        "rows": [
+          "🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟"
+        ],
+        "alt": "16 个🌟（还没有分组）"
+      },
+      "check": {
+        "n": 16,
+        "g": 6,
+        "q": 2,
+        "r": 4
+      },
+      "hint": "每 g 个一组，看里面有几个 g，剩下的不够一组",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-014"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图有余数",
+      "prompt": "有 23 个🐰，每 4 个圈一组，可以圈成几组，还剩几个？",
+      "answer": "5组，还剩3个",
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🐰",
+        "rows": [
+          "🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰"
+        ],
+        "alt": "23 个🐰（还没有分组）"
+      },
+      "check": {
+        "n": 23,
+        "g": 4,
+        "q": 5,
+        "r": 3
+      },
+      "hint": "每 g 个一组，看里面有几个 g，剩下的不够一组",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-015"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图比多少",
+      "prompt": "第一行有 8 个🌻，第二行有 13 个🌻，第二行比第一行多多少个？",
+      "answer": 5,
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🌻",
+        "rows": [
+          "🌻🌻🌻🌻🌻🌻🌻🌻",
+          "🌻🌻🌻🌻🌻🌻🌻🌻🌻🌻🌻🌻🌻"
+        ],
+        "alt": "第一行 8 个🌻，第二行 13 个🌻"
+      },
+      "check": {
+        "a": 8,
+        "b": 13,
+        "ans": 5,
+        "rel": "more"
+      },
+      "hint": "用多的个数减去少的个数",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-016"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图比多少",
+      "prompt": "第一行有 12 个🍄，第二行有 7 个🍄，第二行比第一行少多少个？",
+      "answer": 5,
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🍄",
+        "rows": [
+          "🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄",
+          "🍄🍄🍄🍄🍄🍄🍄"
+        ],
+        "alt": "第一行 12 个🍄，第二行 7 个🍄"
+      },
+      "check": {
+        "a": 12,
+        "b": 7,
+        "ans": 5,
+        "rel": "less"
+      },
+      "hint": "用多的个数减去少的个数",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-017"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图比多少",
+      "prompt": "第一行有 9 个🐤，第二行有 15 个🐤，第二行比第一行多多少个？",
+      "answer": 6,
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🐤",
+        "rows": [
+          "🐤🐤🐤🐤🐤🐤🐤🐤🐤",
+          "🐤🐤🐤🐤🐤🐤🐤🐤🐤🐤🐤🐤🐤🐤🐤"
+        ],
+        "alt": "第一行 9 个🐤，第二行 15 个🐤"
+      },
+      "check": {
+        "a": 9,
+        "b": 15,
+        "ans": 6,
+        "rel": "more"
+      },
+      "hint": "用多的个数减去少的个数",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-018"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图比多少",
+      "prompt": "第一行有 14 个🍓，第二行有 6 个🍓，第二行比第一行少多少个？",
+      "answer": 8,
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🍓",
+        "rows": [
+          "🍓🍓🍓🍓🍓🍓🍓🍓🍓🍓🍓🍓🍓🍓",
+          "🍓🍓🍓🍓🍓🍓"
+        ],
+        "alt": "第一行 14 个🍓，第二行 6 个🍓"
+      },
+      "check": {
+        "a": 14,
+        "b": 6,
+        "ans": 8,
+        "rel": "less"
+      },
+      "hint": "用多的个数减去少的个数",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-019"
+    },
+    {
+      "type": "图文题",
+      "subtype": "看图比多少",
+      "prompt": "第一行有 11 个🐞，第二行有 11 个🐞，两行相差多少个？",
+      "answer": 0,
+      "figure": {
+        "kind": "emoji",
+        "emoji": "🐞",
+        "rows": [
+          "🐞🐞🐞🐞🐞🐞🐞🐞🐞🐞🐞",
+          "🐞🐞🐞🐞🐞🐞🐞🐞🐞🐞🐞"
+        ],
+        "alt": "第一行 11 个🐞，第二行 11 个🐞"
+      },
+      "check": {
+        "a": 11,
+        "b": 11,
+        "ans": 0,
+        "rel": "equal"
+      },
+      "hint": "同样多，相差 0 个",
+      "unit": "综合（表内乘除、有余数、100 以内加减）",
+      "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
+      "source": "程序生成+自动校验（emoji 图示）",
+      "status": "auto_ok",
+      "id": "SX-TW-020"
     }
   ]
 }
