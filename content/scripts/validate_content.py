@@ -2,7 +2,7 @@
 """内容自检：语文词表（印刷+手写）、数学题库、英语自然拼读、审核台账。
 运行：python3 content/scripts/validate_content.py
 """
-import json, csv, sys
+import json, csv, sys, re
 from pathlib import Path
 from collections import Counter
 
@@ -46,6 +46,33 @@ check(len(vflag) == 7, f"低置信手写词 7 条仍标 verify 留痕（{ '、'.
 # 同课印刷词与手写词不重
 dup_same = [(l["lesson_no"], w) for l in ls for w in l["handwritten"] if w["word"] in l["words"]]
 check(not dup_same, f"同课手写词不与印刷词重复（异常：{dup_same[:3]}）")
+
+# ---------------- 语文·识字表 ----------------
+sz = json.load(open(ROOT / "content/语文/识字表-统编二上-2025.json", encoding="utf-8"))
+gs = sz["groups"]
+zc = [c for g in gs for c in g["characters"]]
+secs = Counter(g["section"] for g in gs)
+check(len(gs) == 35 and secs == {"阅读": 23, "识字": 4, "语文园地": 8}, f"识字表 35 组（阅读23/识字4/语文园地8）：{dict(secs)}")
+check(len(zc) == sz["meta"]["printed_total"] == 482, f"识字表印刷 482 字：{len(zc)}")
+polys = [c for c in zc if c.get("polyphone")]
+check(len(polys) == sz["meta"]["polyphone_total"] == 22, f"蓝色多音字 22 个（不计入）：{len(polys)}")
+check(len(zc) - len(polys) == sz["meta"]["count_total"] == sz["meta"]["book_stated_total"] == 460, "识字表 460 生字与书页标注「共460个生字」一致（482 - 22）")
+check(all(g["count"] == len(g["characters"]) and g["polyphone_count"] == sum(1 for c in g["characters"] if c.get("polyphone")) for g in gs), "识字表各组 count/polyphone_count 与列表一致")
+check([c["id"] for c in zc] == [f"YW-SZ-{i:03d}" for i in range(1, 483)], "识字表 482 条 ID 按书页顺序连续唯一")
+check(all(len(c["char"]) == 1 and "\u4e00" <= c["char"] <= "\u9fff" for c in zc), "识字表每条形为一个汉字")
+py_re = re.compile(r"^[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüńňǹ]+$")
+check(all(py_re.match(c["pinyin"]) for c in zc), "识字表拼音字符与声调标注合法")
+check(len({(c["char"], c["pinyin"]) for c in zc}) == 482, "识字表（字, 拼音）482 个均不重复")
+dupchars = sorted(ch for ch, n in Counter(c["char"] for c in zc).items() if n > 1)
+check(dupchars == sorted(["号", "铺", "盛", "似", "冲"]), f"同字异音 5 字按课本重复列出：{'、'.join(dupchars)}")
+POLY = {"教": "jiāo", "没": "mò", "种": "zhǒng", "为": "wéi", "得": "dé", "行": "háng", "场": "cháng",
+        "转": "zhuàn", "都": "dū", "好": "hǎo", "干": "gān", "分": "fēn", "更": "gèng", "号": "háo",
+        "当": "dàng", "斗": "dòu", "觉": "jué", "铺": "pū", "盛": "chéng", "似": "sì", "朝": "cháo", "冲": "chòng"}
+check({c["char"]: c["pinyin"] for c in polys} == POLY, "22 个多音字读音与课本标注一致（教jiāo/没mò/种zhǒng/为wéi/…/冲chòng）")
+check(any(c["char"] == "订" and c["pinyin"] == "dìng" for c in zc) and any(c["char"] == "钉" and c["pinyin"] == "dìng" for c in zc), "订（语文园地四）与钉（第10课）已放大核对，均记 dìng")
+check(any(c["char"] == "似" and c["pinyin"] == "shì" for c in zc) and any(c["char"] == "似" and c["pinyin"] == "sì" and c.get("polyphone") for c in zc), "似：第17课 shì（非多音字）/ 第18课 sì*（蓝字）")
+check(all(g["status"] == "needs_parent" for g in gs), "识字表 35 组全部 needs_parent（待家长核对拼音/字形后签字）")
+check(sz["meta"]["transcribed_at"] == "2026-12-26" and "p108-112" in sz["meta"]["pages"], "识字表转录日期与页码已记录")
 
 # ---------------- 数学 ----------------
 m = json.load(open(ROOT / "content/数学/数学题库-苏教二上-v0.2.json", encoding="utf-8"))
@@ -147,19 +174,23 @@ check("默认执行" in ph["meta"]["sign"]["defaults_adopted"], "英语签字 4 
 rows = list(csv.reader(open(ROOT / "content/审核台账.csv", encoding="utf-8-sig")))
 hdr, data = rows[0], [r for r in rows[1:] if any(r)]
 check(len(hdr) == 15 and all(len(r) == 15 for r in data), "台账 15 列")
-check(len(data) == 433, f"台账 433 条（实际 {len(data)}）")
+check(len(data) == 915, f"台账 915 条（词语表/手写 52 + 识字表 482 + 数学 230 + 英语 151）：实际 {len(data)}")
 st = Counter(r[10] for r in data)
-check(st == {"signed": 433}, f"台账状态分布：{dict(st)}")
+check(st == {"signed": 433, "needs_parent": 482}, f"台账状态分布（识字表 482 待签、其余 433 已签）：{dict(st)}")
 check(all(r[10] in ("draft", "auto_ok", "needs_parent", "rejected", "signed") for r in data), "台账状态取值合法")
 ids_ledger = {r[0] for r in data}
 ids_content = set()
 ids_content |= {l["id"] for l in ls if l["words"]} | {l["id"] + "-HW" for l in ls if l["handwritten"]}
 ids_content |= {q["id"] for q in all_math}
+ids_content |= {c["id"] for c in zc}
 ids_content |= {x["id"] for x in ea["letters"]} | {x["id"] for x in ph["letter_sounds"] + ph["cvc_words"] + ph["sight_words"]}
-check(ids_ledger == ids_content and len(ids_ledger) == 433, "台账题号与内容 JSON 一一对应")
+check(ids_ledger == ids_content and len(ids_ledger) == 915, "台账题号与内容 JSON 一一对应（915 条）")
 check(all(r[11] == "2026-12-26" for r in data), "编写日期完整")
-check(all(r[12] == "家长" and r[13] == "2026-12-26" for r in data), "全部 433 行审核人为家长、审核日期 2026-12-26")
-check(all(r[10] == "signed" for r in data), "全部 433 条 signed，可进入孩子端")
+check(all(r[12] == "家长" and r[13] == "2026-12-26" for r in data if r[10] == "signed"), "已签 433 行审核人为家长、审核日期 2026-12-26")
+check(all(r[12] == "" and r[13] == "" for r in data if r[10] == "needs_parent"), "识字表 482 行未签，审核人/审核日期留空")
+check(sum(1 for r in data if r[10] == "signed") == 433, "已签 433 条（词语表52+数学230+英语151）可进入孩子端")
+_szrows = [r for r in data if r[5].startswith("识字表")]
+check(len(_szrows) == 482 and sum(1 for r in _szrows if r[5] == "识字表·生字认读") == 460 and sum(1 for r in _szrows if r[5] == "识字表·多音字(蓝字不计数)") == 22, "台账识字表 482 行：生字认读 460 + 多音字 22")
 _hw9 = [r for r in data if r[0] == "YW-CB-4-9-HW"]
 check(len(_hw9) == 1 and "犬" in _hw9[0][14] and "不存在" in _hw9[0][14] and "8 个" in _hw9[0][14], "台账第9课手写行已记录删除「犬」并按 8 个计")
 _hw = sum(1 for r in data if r[1] == "语文" and r[5] == "手写补充词听写")

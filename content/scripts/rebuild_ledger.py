@@ -38,6 +38,22 @@ for l in cn["lessons"]:
                      f"教材《词语表》p{l['page']} 页边/页脚手写补充（家长拍照）", "家长拍照转录", l["status"], DATE,
                      CN_SIGN["signed_by"], CN_SIGN["signed_at"], note])
 
+# ---------- 语文·识字表 ----------
+sz = json.load(open(CONTENT / "语文/识字表-统编二上-2025.json", encoding="utf-8"))
+for g in sz["groups"]:
+    unit = f"第{g['unit']}单元"
+    lesson = (f"{g['lesson_no']} {g['title']}" if g["lesson_no"] else g["title"])
+    for c in g["characters"]:
+        poly = bool(c.get("polyphone"))
+        typ = "识字表·多音字(蓝字不计数)" if poly else "识字表·生字认读"
+        note = (f"蓝色多音字，课本读 {c['pinyin']}，不计入 460 生字总数" if poly
+                else f"书页顺序第 {int(c['id'][-3:])} 字（计入 460）")
+        signed = g["status"] == "signed"
+        rows.append([c["id"], "语文", "二年级上册", unit, lesson, typ,
+                     f"《{g['title']}》识字表 p{g['page']}：{c['char']}", c["pinyin"],
+                     "教材《识字表》p108-112；课标 识字与写字", "家长拍照转录", g["status"], DATE,
+                     "家长" if signed else "", DATE if signed else "", note])
+
 # ---------- 数学 ----------
 m = json.load(open(CONTENT / "数学/数学题库-苏教二上-v0.2.json", encoding="utf-8"))
 def add_math(q, typ):
