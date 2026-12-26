@@ -99,6 +99,6 @@
   1. **语文**：手写补充词全部纳入但**单列**。印刷词表复核后为 **236 词**，与书页「共 236 个词」一致（「宽广」属印刷词保留；「金桂」属手写补充已移出）；27 个课次（新增第 7、18 课古诗二首，印刷为空、仅手写词）；手写补充共 **110 条**，页脚「22.」3 词归第 22 课；其中 8 条低置信（午休/肥肉/直尺/金银/犬/第九/地洞/是呢）标 `verify`，待家长核对；全部 `needs_parent`。
   2. **数学**：原 150 题（口算 120 + 应用题 30）**已签字 `signed`**（审核人：家长，2026-12-26）；新增 **三位数 30 + 有余数除法 30 + 图文题 20 = 80 题**，状态 `auto_ok` 待家长签字；库存 **230 题**，文件 `content/数学/数学题库-苏教二上-v0.2.json`。未生成算盘、七巧板、方向、人民币购物。
   3. **英语**：放弃按教材单元路线，改为**从 0 独立 · 自然拼读**：8 周（1～4 周 26 字母音；5～8 周 12 个 CVC 词族 59 词 + 40 高频词）；首版只教短元音 CVC，不混入 magic e/字母组合；听写仍为家长开启的可选模块（第 5 周起、每周 2 次、每次 3～5 个已过关 CVC 词，不考高频词拼写、不判错）；口音暂按英式；音频待生成；7 个词缺配图。文件 `content/英语/自然拼读-从0起步-v0.1.json`（151 条含字母认读，全部 `auto_ok`）。
-  4. **GitHub**：私有仓库 `https://github.com/LiJing001/kid-study-miniprogram` 已建好（含远端初始 README）；推送在本次提交后执行，后续每次变更按 `[docs]` `[content]` `[audit]` `[feat]` 提交并推送。
+  4. **GitHub**：私有仓库 `https://github.com/LiJing001/kid-study-miniprogram` 已建好（含远端初始 README，已合并且保留本项目 README）。**远端尚未推送**：GitHub 连接器只读（`push_files` 返回 403）、本机无 HTTPS 凭据也无 SSH 公钥（`git push` 报 `could not read Username`）。待家长提供该仓库 PAT（Contents 读写）或添加 SSH 公钥后执行 `git push -u origin main`；之后按 `[docs]` `[content]` `[audit]` `[feat]` 提交并推送。
 - 影响：PRD 升至 v0.4；`05-英语学习方案-v0.2.md`；`06-内容大纲与审核台账-v0.3.md`；章程 v1.2；核对清单 v0.2；审核台账重建为 **433 条**（needs_parent 52、signed 150、auto_ok 231）。
 - 备注：本机直连 GitHub 需绕开系统代理（`env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u all_proxy git ...`），经代理 tunnel 返回 502。
