@@ -332,3 +332,17 @@
 - 影响：`miniprogram/utils/{store,planner}.js`、`miniprogram/app.js`、`miniprogram/pages/child/{today,homework,focus}/*`、`miniprogram/pages/parent/{plan,board,overview,confirm}/*`、`miniprogram/scripts/test-regressions.js`（新增）、`README.md`、`miniprogram/README.md`。
 - 测试轮观察到但**未修改**（记录待定）：解析器边界——`数学：口算本第15页，30道；练习册第8页` 会拆出低置信「30道」并多 1 个澄清问题；`复习第1-2单元` / `第一至二单元` 只取到第 2 单元；`复习第1,2单元` 落 generic；`1.抄写…2.听写…` 无空格编号不拆分；群消息「各位家长，今天语文作业：」被识别成 1 条低置信学习项。语音音频未重新生成（部分可能仍念旧措辞「今天」）。
 - 未覆盖 / 风险：无微信开发者工具与真机，页面排版、语音听感、静音开关、`input.parseNow` 的 120ms 异步完整路径、`preview` 行为均未实测；主包余量约 6 KB，任何新增资源前须先腾空间；真机/预览需按规格 §10 人工走查。
+
+## ADR-031 词语表第2单元识字4《田家四季歌》：「五谷丰登」→「五谷」并增补「初次」
+- 日期：2026-12-26 晚｜状态：**已执行**
+- 触发：家长「词语表第二单元，第4课“五谷丰登”改为“五谷”，增加词语“初次”」。核对：第2单元第4课即识字4《田家四季歌》（`YW-CB-2-识字4`），「五谷丰登」原在该课手写补充词（大家、肥肉、五谷丰登、过年）中；两项改动同在该课。
+- 决策：
+  1. **内容 JSON（`content/语文/词语表-统编二上-2025.json`）**：该课 `handwritten` 改为 大家、肥肉（verify 保留）、五谷、过年、初次（5 条，`handwritten_count=5`）；`meta` 手写 109 → 110、合计 345 → 346、`counts` 同步；`note` / `sign.sign_note` / `sign.scope` / `sign.correction` 追加本次更正留痕（印刷词 236 不变）。
+  2. **审核台账**：`rebuild_ledger.py` 重生成 `content/审核台账.csv`（行数不变仍 1165 行 / 433 signed / 732 needs_parent；第 15 行 `YW-CB-2-识字4-HW` 变为「手写补充词 5 个…大家、肥肉、五谷、过年、初次」）。
+  3. **小程序底表**：`build_mp_data.py` 重建 `miniprogram/data/zh-tables.js`（words 346 = 236 + 110；第4课手写 5 词）与 `catalog.js`（chinese.words.total 346）；断言同步为 346/110。
+  4. **听写音频整批重建**：词序变化 → `build_dict_audio.py --force` 全量重生成（341 词 + 2 提示音 = 343 个 mp3，808.2 KB，avg 2413 B，engine=edge:zh-CN-XiaoxiaoNeural:word=-8%:prompt=-10%:mp3@24k）；`data/dict-audio.js` 更新（五谷 → 0076.mp3、初次 → 0078.mp3，五谷丰登已无索引）；新词音频解码非静音（0076 peak 15592、0078 peak 13477），最长文件仍在看门狗内。
+  5. **内容校验 / 测试**：`validate_content.py` 断言改为手写 110 / 合计 346，抽查 五谷、初次、五谷丰登 已不在、第4课手写 5 词；`test-planner.js` 数据底表 346/110、第一二单元查表 78（59 印刷 + 19 手写）、离线音频 341 词 / 343 文件。
+  6. **文档同步**：`README.md`、`miniprogram/README.md`、`docs/03-PRD-功能架构-v0.8.md`、`docs/06-内容大纲与审核台账-v0.7.md`、`docs/07-个性化任务-功能规格-v1.1.md`、`content/内容进度与核对清单-v0.6.md` 的词数（346/110、341 词 343 文件 808 KB）与主包字节数同步。
+- 验证：`check-project.js` ALL PASS（14 页 / 20 JSON / 15 WXSS / 196 事件 / 693 class）；`test-planner.js` 22/22；`smoke-pages.js` 10/10；`test-dictation.js` 17/17；`test-voice.js` 19/19；`test-regressions.js` 12/12；`validate_content.py` ALL PASS；主包 2,092,154 B（1.995 MiB，余量约 5 KB）。
+- 影响：`content/语文/词语表-统编二上-2025.json`、`content/审核台账.csv`、`content/内容进度与核对清单-v0.6.md`、`content/scripts/{validate_content,build_mp_data}.py`、`miniprogram/data/{zh-tables,catalog,dict-audio}.js`、`miniprogram/audio/dict/*`（343 个 mp3）、`miniprogram/scripts/test-planner.js`、`README.md`、`miniprogram/README.md`、`docs/*`。
+- 未覆盖 / 风险：无真机试听，新增/重生成的 343 个词音频只做了格式、时长（afinfo）与解码非静音检查，未逐词人工试听（多音字「五谷」「初次」为常见读音，神经语音合成）；主包余量降至约 5 KB，后续再加资源前必须先腾空间。

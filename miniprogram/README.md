@@ -32,10 +32,10 @@
 ```
 miniprogram/
   app.js / app.json / app.wxss / project.config.json / sitemap.json / package.json
-  data/zh-tables.js      由 content/ 生成的三张字表（识字 482 / 写字 250 / 词语 345）
+  data/zh-tables.js      由 content/ 生成的三张字表（识字 482 / 写字 250 / 词语 346）
   data/catalog.js        三科数量与审核台账口径（totals 1165 = 433 signed + 732 needs_parent）
-  data/dict-audio.js     听写播报索引：340 个词 → 音频文件名（srcFor / promptSrc）
-  audio/dict/            听写播报离线音频（340 词 0001～0340.mp3 + p-again / p-end 提示音，MP3 24 kbps 单声道 24 kHz，约 807 KB）
+  data/dict-audio.js     听写播报索引：341 个词 → 音频文件名（srcFor / promptSrc）
+  audio/dict/            听写播报离线音频（341 词 0001～0341.mp3 + p-again / p-end 提示音，MP3 24 kbps 单声道 24 kHz，约 808 KB）
   data/voice-audio.js    孩子端鼓励语音索引：33 个语音点 → 音频文件 / 原文（srcFor / textFor）
   audio/voice/           鼓励语音离线音频（33 条 <key>.mp3，MP3 24 kbps 单声道 24 kHz，约 279 KB）
   utils/date.js          本地日期时间工具（ymd / shortLabel / weekStart / nowParts…）
@@ -63,8 +63,8 @@ pip3 install --target .workbuddy/tools/py edge-tts lameenc
 
 # 听写播报离线音频 + 词→音频索引（增量；引擎/语速/码率变了会自动全部重建；旧 .m4a 一并清掉）
 python3 content/scripts/build_dict_audio.py
-# OK words=340 made=342 skipped=0 removed=1 audio=807.0KB (avg 2416B) engine=edge:zh-CN-XiaoxiaoNeural:word=-8%:prompt=-10%:mp3@24k
-# （2026-12-26 晚第 3 课手写词「年轮」更正为「年轻」后整批 --force 重建：341→340 词、343→342 文件）
+# OK words=341 made=343 skipped=0 removed=0 audio=808.2KB (avg 2413B) engine=edge:zh-CN-XiaoxiaoNeural:word=-8%:prompt=-10%:mp3@24k
+# （2026-12-26 晚第 3 课「年轮」→「年轻」后整批 --force 重建为 340 词 342 文件；第 2 单元识字4「五谷丰登」→「五谷」+ 增补「初次」后再次 --force 重建：341 词 343 文件）
 # （--engine say 可退回 macOS 自带 Ting-Ting，仅应急用，音色机械）
 
 # 孩子端鼓励语音离线音频 + 语音索引（改文案后重跑；--force 全部重生成；自动清掉不用的旧音频）
@@ -101,14 +101,14 @@ python3 content/scripts/build_voice_audio.py
 | 命令 | 结果 |
 |---|---|
 | `node miniprogram/scripts/check-project.js` | **ALL PASS**：14 页四件套齐全；20 个 JSON 可解析；15 个 WXSS 引用有效；196 处事件绑定都有对应方法；693 个静态 class 都有定义；WXML 无 `?.` `??` `=>` 函数调用、无白名单外标签、`wx:for` 都有 `wx:key`；**页面禁止 `wx.showModal`，用了 `ui.ask` 的页面必须接好弹层（弹层 class、`confirmBox`、`confirmOk` / `confirmCancel` / `noop`）**；**孩子端语音：33 个语音点音频齐全且 ≥400B、文案过禁用词、页面里 `voice.say` / `speak` 的字面量都是存在的语音点、每个语音点都有页面在用**；孩子端禁用词命中 0 |
-| `node miniprogram/scripts/test-planner.js` | **22/22 通过**：底数、预处理打码、三类分拣、raw_quote 定位、查表 128/65/77、16:20 与 21:00 均全部排今天、听写（至少 1 词即可）、换词、打印张数、可选准备、日期不可选（无改期函数）、commit、低置信 1 问 + 12 模板、模板占额度、示例 A、禁用词、旧数据统一今天、改动保留、最小必做、词表不限数量（抄写 20 词 5 组 / 听写 20 词 4 组 / 1 词 1 步 / 清空才不出步）、**听写播报（带词表 `program_read` + 340 词离线音频文件齐全）** |
+| `node miniprogram/scripts/test-planner.js` | **22/22 通过**：底数、预处理打码、三类分拣、raw_quote 定位、查表 128/65/78、16:20 与 21:00 均全部排今天、听写（至少 1 词即可）、换词、打印张数、可选准备、日期不可选（无改期函数）、commit、低置信 1 问 + 12 模板、模板占额度、示例 A、禁用词、旧数据统一今天、改动保留、最小必做、词表不限数量（抄写 20 词 5 组 / 听写 20 词 4 组 / 1 词 1 步 / 清空才不出步）、**听写播报（带词表 `program_read` + 340 词离线音频文件齐全）** |
 | `node miniprogram/scripts/smoke-pages.js` | **10/10 通过**（Node 模拟 `wx`；`showModal` 只记录不回调，结束时断言页面调用 0 次）：确认页构建视图（7 步全排任务列表、无日期字段、摘要「共 7 步…都排进任务列表」）/ 切听写（4 词 1 步、清空才消失并提示）/ 换词 + 全选超 12 词 + 全不选 / 无日期选择 + 移除一步（重算不丢）+ 最小必做（走页内确认框：确认前不改、确认后生效）/ 加入计划写入 / 任务板按任务列出（4 个任务 8 步、无日期选择、无 days 分组）+清原话+移除步骤+删整条（取消不改、确认才删）/ **计划页删除任务（弹层 → 取消保留 → 确认后从存储与列表消失 → 删空回空态）** / 内容签字与撤回 / 工具改档案+改口令+导出+清空（两次确认）/ `ui.ask / ok / cancel` 基础行为（取消后再确认不触发、连点只执行一次） |
 | `node miniprogram/scripts/test-dictation.js` | **17/17 通过**（Node 模拟 `wx.createInnerAudioContext`）：听写进入写作业模式不显示家长读词卡 / 点开始先播 `dict_start` 开始鼓励 → 读第一遍 → 20 秒 → 提示音 + 第二遍 → 18 秒 → 下一词（含 `wx.setInnerAudioOption` 静音开关、`volume = 1` 断言）/ 5 词读完进「全部读完啦」+ 结尾提示音 + `dict_done` 结束鼓励（失败不退回）/ 「再听一遍」提示音失败接着读词不降级 / 「重播这个词」按轮次重计时 / 「上一个 / 下一个」手动切词（未开始只改位置、到头不越界、切换后重新读词并给 20 秒）/ 「暂停一下」留当前页不跳转、停计时与播报，继续听写接着读当前词 / 离开暂停 + 继续 / 休息自动暂停、回来接着播 / 开始鼓励失败不卡住、词失败退回家长读词卡并显示词表 / 非听写步骤不显示播报卡且切换步骤清音频 / 任务页已完成听写步骤与分组带 `review=1`、未完成不带 / 孩子端任务页（全部步骤不按日期列出、进度文案「共 N 步」、「学习计划」、做完按钮「这部分做好啦」；旧数据排到明天 / 没写日期的读取时统一回到今天，写作业页也按全部步骤列出、可直接开始做）/ 重新听写单组（暂停继续、20/18 秒、读完回回听、不改状态不发星不记时长、不播 `dict_done`）/ 重新听写整组多步（一组读完停下一组「开始听写」、最后一组读完回回听、「先不听了」中途退出停播报） / 已完成听写再次点开进回听（播这一步自己的词不播小结、自动往下读、点词/上一个/下一个/从头听一遍）/ 音频空壳看门狗超时后退回家长读词并显示排查提示 |
 | `node miniprogram/scripts/test-voice.js` | **19/19 通过**（Node 模拟 `wx.createInnerAudioContext`）：播放器 7 条（按语音点播 `audio/voice/xxx.mp3`、音量 1、关静音开关、播完释放 / 新语音顶掉旧语音 / `stop` 后事件不再生效 / 未知语音点与无音频能力静默返回 / 报错即释放 / 看门狗超时释放后下一句照常 / `onDone` 播完或报错回调一次、被停掉或被顶替不回调）/ 写作业 6 条（开始鼓励按第一步 / 下一步 / 最后一步 / 要家长帮忙分情况；我做好了 → 下一步 → 最后一步 → 今日小结；12 分钟步骤 5 分钟、10 分钟、结束前 1 分钟、到点各一次，再 2 分钟重新提醒；6 分钟重合只说收尾、5 分钟步骤第 4 分钟收尾 + 到点询问；休息 / 回来 / 放一放 / 暂停一下（留当前页不跳转、继续做说「回来啦」）；听写：进入说开始鼓励 → 点开始先说 `dict_start` 说完由词音频接管 → 听写中叫家长先暂停听写）/ 专注 4 条（进入问时长、选 10 / 15 分钟、开始 / 暂停 / 继续 / 先停一下；10 分钟与 15 分钟各节点的 5 / 10 分钟鼓励、结束前 1 分钟、到点、再 2 分钟、做完；离开超 1 分钟回来的确认框两个选择）/ 冷静角 1 条 / 星星 1 条 |
 | `node miniprogram/scripts/test-regressions.js` | **12/12 通过**（2026-12-26 测试轮回归，ADR-030）：清空数据连草稿（`store.DRAFT_KEY` 真正删除）/ `cleanupTeacherTasks` 返回清除条数与 7 天边界 / 四页 onShow 稳态（`moved=0`）下 10 天前老师原话仍真正从存储清掉、3 天前保留 / 仅日程提醒的消息可加入（只写 reminders、不生成 plans、清草稿、toast「已加入日程提醒」、回计划页），正常消息仍跳任务板 / 听写全部读完 `stage=done` 与播报失败 `broken` 后：到点 → 休息 → 「这一步先停一下」→ 「继续做」恢复计时且不重播、可「我做好了」；听写 `stage=paused` 仍走「继续听写」从当前词接着播 / 专注段连点两次 `finish()` 只发 1 星 1 条 session、「再来一段」正常 / 专注段回来确认框未选再次切后台不偷跑计时、选「先停一下」后 `running=false` 且 `timer=null`、选「继续」恢复 / 计划页已完成步骤不占额度、加模板不误弹「会排得有点满」，未完成 75+60>90 才提示 / `planner.computeCapacity().plannedToday` 不含已完成步骤 |
 | `node --check` 全部 `.js` | 通过 |
-| 音频文件可解码检查 | 342 个听写 `.mp3` + 33 个语音 `.mp3`（MP3 24 kbps 单声道 24 kHz）全部 `afconvert` 解码回 PCM 通过且非静音（375/375 peak ≥ 800、无缺失/无多余；最长听写音频 `p-end` 3.79 秒、最长鼓励语音 4.30 秒 < 7 秒看门狗） |
-| 主包体积 | 2,090,913 字节（1.994 MiB）< 2 MiB 上限（含 `node_modules` 548 KB；`README.md` / `package-lock.json` 已加进 `project.config.json` 的 `packOptions.ignore` 不计入；**余量仅约 6 KB**，再加音频/大文件前需先腾空间） |
+| 音频文件可解码检查 | 343 个听写 `.mp3` + 33 个语音 `.mp3`（MP3 24 kbps 单声道 24 kHz）全部 `afconvert` 解码回 PCM 通过且非静音（375/375 peak ≥ 800、无缺失/无多余；最长听写音频 `p-end` 3.79 秒、最长鼓励语音 4.30 秒 < 7 秒看门狗） |
+| 主包体积 | 2,092,154 字节（1.995 MiB）< 2 MiB 上限（含 `node_modules` 548 KB；`README.md` / `package-lock.json` 已加进 `project.config.json` 的 `packOptions.ignore` 不计入；**余量仅约 5 KB**，再加音频/大文件前需先腾空间） |
 | `python3 content/scripts/validate_content.py` | **ALL PASS**（内容台账未改动，回归） |
 
 ## 统计接入
@@ -127,7 +127,7 @@ python3 content/scripts/build_voice_audio.py
 - 未接云端、未接微信登录；换设备或删除小程序数据不跟随（可「导出数据」复制备份）。
 - 语音识别、拍照 OCR、英语示范音频、pypinyin 静态题、错题「再见面」盒均未做（按 1A / M1.5 首版范围）。听写播报与 33 条鼓励语音用的是**神经语音合成的离线音频**（Edge 神经语音 `zh-CN-XiaoxiaoNeural`；生成时需要联网安装/调用 edge-tts，生成后音频随包离线播放；非真人录音），未在真机试听；个别多音字可能读错（改文案/语速后重跑脚本即可换）。
 - 孩子端语音交互只在 Node 模拟里走通（`test-voice.js` 19/19）；真机出声、静音开关、与听写播报切换、开始鼓励说完再读词的间隔体感、回听自动连播均未实测。
-- 主包余量仅约 6 KB；新增音频或大文件前需先压缩/删减（或改分包）。
+- 主包余量仅约 5 KB；新增音频或大文件前需先压缩/删减（或改分包）。
 - 内容页本机签字只写本机，与 `content/` 台账文件的「签字」是两条路径，需要家长另行告知以更新台账。
 - 奖励清单固定 4 项（各 3 星），暂不支持家长增删；专注段默认 10 / 15 分钟两档。
 - `catalog.js` 中数学 / 英语内容只展示数量与结构，尚未在小程序内做练习或英语音频播放。

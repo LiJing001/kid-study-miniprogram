@@ -187,7 +187,7 @@ def main():
     assert zh["chars"]["total"] == 482, zh["chars"]["total"]
     assert zh["chars"]["shengzi"] == 460 and zh["chars"]["poly"] == 22
     assert zh["writeChars"]["total"] == 250
-    assert zh["words"]["total"] == 345 and zh["words"]["printed"] == 236 and zh["words"]["handwritten"] == 109
+    assert zh["words"]["total"] == 346 and zh["words"]["printed"] == 236 and zh["words"]["handwritten"] == 110
     cat = build_catalog()
     assert cat["math"]["total"] == 230 and cat["math"]["signed"] == 230
     assert cat["english"]["total"] == 151 and cat["english"]["signed"] == 151

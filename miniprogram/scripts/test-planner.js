@@ -27,14 +27,16 @@ function check(name, fn) {
 }
 
 // 0. 数据底表
-check('数据底表：识字 482（生字 460+蓝字 22）/ 写字 250 / 词语 345（印刷 236+手写 109）', function () {
+check('数据底表：识字 482（生字 460+蓝字 22）/ 写字 250 / 词语 346（印刷 236+手写 110）', function () {
     assert.strictEqual(zlib.TABLES.chars.total, 482);
     assert.strictEqual(zlib.TABLES.chars.shengzi, 460);
     assert.strictEqual(zlib.TABLES.chars.poly, 22);
     assert.strictEqual(zlib.TABLES.writeChars.total, 250);
-    assert.strictEqual(zlib.TABLES.words.total, 345);
+    assert.strictEqual(zlib.TABLES.words.total, 346);
     assert.strictEqual(zlib.TABLES.words.printed, 236);
-    assert.strictEqual(zlib.TABLES.words.handwritten, 109);
+    assert.strictEqual(zlib.TABLES.words.handwritten, 110);
+    const _l4 = zlib.TABLES.words.lessons.filter(function (l) { return l.id === 'YW-CB-2-识字4'; })[0];
+    assert.deepStrictEqual(_l4.handwritten, ['大家', '肥肉', '五谷', '过年', '初次']);
 });
 
 // 1. 预处理
@@ -86,16 +88,16 @@ check('每条 raw_quote 都可在预处理后原文逐字定位；不产生澄�
 });
 
 // 3. 范围查表
-check('查表：第一、二单元 识字 128（121+7）/ 写字 65 / 词语 77（59 印刷+18 手写）', function () {
+check('查表：第一、二单元 识字 128（121+7）/ 写字 65 / 词语 78（59 印刷+19 手写）', function () {
     const st = store.defaultState();
     const r = zlib.lookupScope({ kind: 'unit', units: [1, 2] }, st.contentSign);
     assert.strictEqual(r.counts.chars.total, 128);
     assert.strictEqual(r.counts.chars.shengzi, 121);
     assert.strictEqual(r.counts.chars.poly, 7);
     assert.strictEqual(r.counts.writeChars.total, 65);
-    assert.strictEqual(r.counts.words.total, 77);
+    assert.strictEqual(r.counts.words.total, 78);
     assert.strictEqual(r.counts.words.printed, 59);
-    assert.strictEqual(r.counts.words.handwritten, 18);
+    assert.strictEqual(r.counts.words.handwritten, 19);
     assert.strictEqual(r.status.chars, 'needs_parent');
     assert.strictEqual(r.status.writeChars, 'needs_parent');
     assert.strictEqual(r.status.words, 'signed');
@@ -517,14 +519,14 @@ check('听写播报：有词表的听写步骤 verify_mode=program_read + 引导
         zlib.wordsInUnits([u]).forEach(function (w) { all.push(w.word); });
     });
     const uniq = all.filter(function (w, i) { return all.indexOf(w) === i; });
-    assert.strictEqual(uniq.length, 340);
+    assert.strictEqual(uniq.length, 341);
     uniq.forEach(function (w) {
         const src = dictAudio.srcFor(w);
         assert.ok(src, '缺音频索引：' + w);
         assert.ok(fs.existsSync(path.join(__dirname, '..', src)), '缺音频文件：' + w + ' → ' + src);
     });
     assert.ok(dictAudio.promptSrc('again') && dictAudio.promptSrc('end'));
-    assert.strictEqual(fs.readdirSync(path.join(__dirname, '..', 'audio', 'dict')).filter(function (f) { return /\.mp3$/.test(f); }).length, 342);
+    assert.strictEqual(fs.readdirSync(path.join(__dirname, '..', 'audio', 'dict')).filter(function (f) { return /\.mp3$/.test(f); }).length, 343);
 });
 
 const failed = checks.filter(function (c) { return !c.ok; });
