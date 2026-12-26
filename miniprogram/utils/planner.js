@@ -130,8 +130,8 @@ function buildItemSteps(item, draft, profile) {
                 push({
                     title_child: '听写' + label + ' 挑的易错词 第 ' + (i + 1) + ' 组（' + g.length + ' 个）',
                     est_min: 6,
-                    guide: '请家长读词，一个词读一遍，再补一句短句；写完自己看一眼',
-                    verify_mode: 'parent_read',
+                    guide: '听小步星球播报的词，写到本子上；每个词会读两遍，写完自己看一眼',
+                    verify_mode: 'program_read',
                     source_option: '听写',
                     task_kind: 'dictation',
                     words: g,
@@ -200,8 +200,8 @@ function buildItemSteps(item, draft, profile) {
                 push({
                     title_child: '听写' + (label ? label + ' ' : '') + '词语 第 ' + (i + 1) + ' 组（' + g.length + ' 个）',
                     est_min: 6,
-                    guide: '请家长读词，一个词读一遍，再补一句短句；写完自己看一眼',
-                    verify_mode: 'parent_read',
+                    guide: '听小步星球播报的词，写到本子上；每个词会读两遍，写完自己看一眼',
+                    verify_mode: 'program_read',
                     task_kind: 'dictation',
                     words: g,
                 });

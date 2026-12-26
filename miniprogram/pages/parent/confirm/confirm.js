@@ -7,7 +7,7 @@ const zlib = require('../../../utils/zlibrary.js');
 const SUBJECT_CLASS = { 语文: 'tag-green', 数学: 'tag-blue', 英语: 'tag-amber', 其他: 'tag-gray' };
 const KIND_LABEL = { study: '学习项', parent_prep: '家长准备项', event: '日程提醒' };
 const KIND_CLASS = { study: 'tag-green', parent_prep: 'tag-amber', event: 'tag-blue' };
-const VERIFY_LABEL = { parent_read: '家长读词', parent_confirm: '家长看过', parent_sign: '家长签字', self: '' };
+const VERIFY_LABEL = { program_read: '程序播报', parent_read: '家长读词', parent_confirm: '家长看过', parent_sign: '家长签字', self: '' };
 
 function emptyPanel() {
     return { show: false, mode: '', title: '', hint: '', groups: [], selectedCount: 0, min: 0, max: 0, itemUid: '' };
@@ -211,7 +211,7 @@ Page({
                 isOptional: !!s.is_optional,
                 needsPrint: !!s.needs_print,
                 sourceOption: s.source_option || '',
-                wordsText: s.verify_mode === 'parent_read' && s.words && s.words.length ? '家长读：' + s.words.join('、') : '',
+                wordsText: s.words && s.words.length && (s.verify_mode === 'program_read' || s.verify_mode === 'parent_read') ? (s.verify_mode === 'program_read' ? '程序播报：' : '家长读：') + s.words.join('、') : '',
             };
         });
 
@@ -370,7 +370,7 @@ Page({
             show: true,
             mode: 'dict',
             title: '选听写的词',
-            hint: '从已签字的词语表里选词，想听写几个就勾几个，不限数量；听写时家长读词（一个词读一遍，再补一句短句）。',
+            hint: '从已签字的词语表里选词，想听写几个就勾几个，不限数量；听写时由小步星球播报词语（每个词读两遍，中间留时间写）。',
             groups: [
                 {
                     label: zlib.scopeLabel(scope) + ' 词语',

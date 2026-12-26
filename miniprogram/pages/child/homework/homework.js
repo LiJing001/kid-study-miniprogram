@@ -1,13 +1,26 @@
 // 孩子端 · 写作业模式（全屏整页，2A：孩子自己点「我做好了」，不等家长）
+// 听写步骤：程序用本机离线音频逐词播报（读一遍 → 留时间写 → 再读一遍），播不出来时退回家长读词
 const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
 const fb = require('../../../utils/feedback.js');
+const dictAudio = require('../../../data/dict-audio.js');
 
 const VERIFY_TIPS = {
     parent_read: '这一步要请爸爸妈妈来读词',
     parent_confirm: '做完请爸爸妈妈看一眼',
     parent_sign: '写完请爸爸妈妈签个字',
 };
+
+const DICT_FIRST_WAIT = 10;   // 第一遍读完留给写的时间（秒）
+const DICT_SECOND_WAIT = 8;   // 第二遍读完留给检查的时间（秒）
+const DICT_PLAYING = ['first', 'write1', 'again', 'write2'];
+
+function emptyDict() {
+    return {
+        show: false, total: 0, index: 0, stage: 'idle', label: '',
+        stageTitle: '', stageText: '', countText: '', pips: [], btnText: '', canReplay: false,
+    };
+}
 
 Page({
     data: {
@@ -29,6 +42,8 @@ Page({
         calledParent: false,
         askedMore: false,
         resting: false,
+        isDictation: false,
+        dict: emptyDict(),
         feedback: { heading: '', body: '', stars: 0, nextLabel: '' },
         summary: { totalMin: 0, starsEarned: 0, doneLines: [], starsText: '' },
     },
@@ -43,6 +58,14 @@ Page({
         this.finished = false;
         this.ready = false;
         this.currentIdx = -1;
+        this.clip = null;
+        this.dictTimer = null;
+        this.dictWords = [];
+        this.dictIndex = 0;
+        this.dictRound = 1;
+        this.dictLeft = 0;
+        this.dictBroken = false;
+        this.dictResumeAfterRest = false;
         this.runtime = { startAt: Date.now(), pauses: 0, calledParent: 0, activeSeconds: 0, doneCount: 0, stars: 0, estBank: 0 };
         this.init();
     },
@@ -54,10 +77,13 @@ Page({
     },
 
     onHide() {
+        this.pauseDict();
         this.stopTimer();
     },
 
     onUnload() {
+        this.stopDictTimer();
+        this.stopClip();
         this.stopTimer();
         if (this.feedbackTimer) {
             clearTimeout(this.feedbackTimer);
@@ -112,6 +138,8 @@ Page({
 
     beginStep(idx) {
         this.stopTimer();
+        this.stopDictTimer();
+        this.stopClip();
         if (this.feedbackTimer) {
             clearTimeout(this.feedbackTimer);
             this.feedbackTimer = null;
@@ -134,6 +162,21 @@ Page({
             cls: s.status === 'done' ? 'done' : (i === idx ? 'cur' : ''),
         }));
 
+        // 听写步骤：有词表且为程序播报模式 → 走播报流程
+        const isDict = step.task_kind === 'dictation' && step.verify_mode === 'program_read' && !!(step.words && step.words.length);
+        this.dictWords = isDict ? step.words.slice() : [];
+        this.dictIndex = 0;
+        this.dictRound = 1;
+        this.dictLeft = 0;
+        this.dictBroken = false;
+        this.dictResumeAfterRest = false;
+        const dict = isDict
+            ? this.composeDict({
+                stage: 'idle', stageTitle: '听写播报', countdown: 0, canReplay: false, btnText: '开始听写',
+                stageText: '准备好了就开始。小步星球会把词一个一个读给你听，每个词读两遍，中间留时间给你写。',
+            })
+            : emptyDict();
+
         this.setData({
             mode: 'work',
             stepNo: idx + 1,
@@ -152,9 +195,251 @@ Page({
             calledParent: false,
             askedMore: false,
             resting: false,
+            isDictation: isDict,
+            dict: dict,
         });
         this.startTimer();
     },
+
+    // ---------- 听写播报（离线音频：逐词读两遍） ----------
+
+    composeDict(patch) {
+        const prev = (this.data && this.data.dict) || emptyDict();
+        const d = Object.assign({}, prev, { show: true, total: this.dictWords.length }, patch || {});
+        const total = this.dictWords.length;
+        const active = DICT_PLAYING.indexOf(d.stage) >= 0;
+        d.index = this.dictIndex;
+        d.label = total ? '第 ' + Math.min(this.dictIndex + 1, total) + ' / ' + total + ' 个词' : '';
+        d.countText = d.countdown > 0 ? '还有 ' + d.countdown + ' 秒' : '';
+        if (!d.stageTitle) d.stageTitle = d.stage === 'done' ? '全部读完啦' : (d.stage === 'idle' ? '听写播报' : d.label);
+        const pips = [];
+        for (let i = 0; i < total; i++) {
+            let cls = '';
+            if (d.stage === 'done' || i < this.dictIndex) cls = 'done';
+            else if (i === this.dictIndex && active) cls = 'cur';
+            pips.push({ i: i, cls: cls });
+        }
+        d.pips = pips;
+        return d;
+    },
+
+    setDict(patch) {
+        if (!this.dictWords || !this.dictWords.length) return;
+        this.setData({ dict: this.composeDict(patch) });
+    },
+
+    isDictPlaying() {
+        return this.data.mode === 'work' && DICT_PLAYING.indexOf(this.data.dict.stage) >= 0;
+    },
+
+    startDictation() {
+        if (!this.data.isDictation || this.data.mode !== 'work' || this.dictBroken) return;
+        const stage = this.data.dict.stage;
+        if (stage === 'idle' || stage === 'paused') this.playWord();
+    },
+
+    // 播当前词的第一遍
+    playWord() {
+        if (!this.data.isDictation || this.data.mode !== 'work' || this.dictBroken) return;
+        this.stopDictTimer();
+        this.dictRound = 1;
+        this.dictLeft = 0;
+        const word = this.dictWords[this.dictIndex];
+        const src = dictAudio.srcFor(word);
+        if (!src) {
+            this.breakDict();
+            return;
+        }
+        this.setDict({
+            stage: 'first', stageTitle: '', countdown: 0, canReplay: true, btnText: '',
+            stageText: '听一听，记住这个词，然后写在本子上。',
+        });
+        if (!this.playClip(src, () => this.startWrite(1))) this.breakDict();
+    },
+
+    // 读完留时间写：round 1 → 10 秒后读第二遍；round 2 → 8 秒后轮到下一个词
+    startWrite(round) {
+        if (this.dictBroken || this.data.mode !== 'work') return;
+        const sec = round === 1 ? DICT_FIRST_WAIT : DICT_SECOND_WAIT;
+        this.dictRound = round;
+        this.dictLeft = sec;
+        this.setDict({
+            stage: round === 1 ? 'write1' : 'write2',
+            stageTitle: '',
+            countdown: sec,
+            canReplay: true,
+            btnText: '',
+            stageText: round === 1 ? '写一写，等会儿再读一遍。' : '写好了就看一眼，下一个马上来。',
+        });
+        this.stopDictTimer();
+        this.dictTimer = setInterval(() => {
+            this.tickDict();
+        }, 1000);
+    },
+
+    tickDict() {
+        if (this.data.mode !== 'work' || this.dictBroken) {
+            this.stopDictTimer();
+            return;
+        }
+        this.dictLeft -= 1;
+        if (this.dictLeft > 0) {
+            this.setDict({ countdown: this.dictLeft });
+            return;
+        }
+        this.stopDictTimer();
+        if (this.dictRound === 1) this.playAgain();
+        else this.nextWord();
+    },
+
+    // 提示音「再听一遍」+ 再读一遍这个词
+    playAgain() {
+        if (this.dictBroken || this.data.mode !== 'work') return;
+        const wordSrc = dictAudio.srcFor(this.dictWords[this.dictIndex]);
+        const promptSrc = dictAudio.promptSrc('again');
+        this.setDict({
+            stage: 'again', stageTitle: '', countdown: 0, canReplay: true, btnText: '',
+            stageText: '再听一遍。',
+        });
+        const afterPrompt = () => {
+            if (!this.playClip(wordSrc, () => this.startWrite(2))) this.breakDict();
+        };
+        if (promptSrc) {
+            if (!this.playClip(promptSrc, afterPrompt)) this.breakDict();
+        } else {
+            afterPrompt();
+        }
+    },
+
+    nextWord() {
+        this.dictIndex += 1;
+        if (this.dictIndex >= this.dictWords.length) {
+            this.finishDictation();
+            return;
+        }
+        this.playWord();
+    },
+
+    finishDictation() {
+        this.stopDictTimer();
+        this.setDict({
+            stage: 'done', stageTitle: '全部读完啦', countdown: 0, canReplay: false, btnText: '',
+            stageText: '检查一下有没有漏掉的，再看看每个字写全了没有，然后点「我做好了」。',
+        });
+        const endSrc = dictAudio.promptSrc('end');
+        if (endSrc) this.playClip(endSrc, () => {}, { silent: true });
+    },
+
+    // 重播当前词：读完后按当前轮次继续计时（round 1 重写 10 秒 / round 2 重等 8 秒）
+    replayWord() {
+        if (!this.data.isDictation || this.dictBroken || this.data.mode !== 'work') return;
+        const stage = this.data.dict.stage;
+        if (DICT_PLAYING.indexOf(stage) < 0) return;
+        const round = (stage === 'write2' || stage === 'again') ? 2 : 1;
+        this.stopDictTimer();
+        this.stopClip();
+        const wordSrc = dictAudio.srcFor(this.dictWords[this.dictIndex]);
+        this.dictRound = round;
+        this.dictLeft = 0;
+        this.setDict({
+            stage: 'first', stageTitle: '', countdown: 0, canReplay: true, btnText: '',
+            stageText: '再听一遍这个词，听完接着写。',
+        });
+        if (!this.playClip(wordSrc, () => this.startWrite(round))) this.breakDict();
+    },
+
+    // 离开页面 / 去休息 / 冷静角：暂停播报，回来点「继续听写」从当前这个词接着听
+    pauseDict() {
+        if (!this.data.isDictation || this.data.mode !== 'work') return;
+        const stage = this.data.dict.stage;
+        if (DICT_PLAYING.indexOf(stage) < 0) return;
+        this.stopDictTimer();
+        this.stopClip();
+        this.setDict({
+            stage: 'paused', stageTitle: '听写暂停了', countdown: 0, canReplay: false, btnText: '继续听写',
+            stageText: '回来啦就点「继续听写」，从刚才这个词接着听。',
+        });
+    },
+
+    // 音频播不出来（缺文件 / 环境不支持 / 播放出错）→ 退回家长读词
+    breakDict() {
+        this.stopDictTimer();
+        this.stopClip();
+        this.dictBroken = true;
+        const step = this.steps[this.currentIdx] || {};
+        this.setDict({
+            stage: 'broken', stageTitle: '播报没声音', countdown: 0, canReplay: false, btnText: '',
+            stageText: '这一步播报不了，请爸爸妈妈来读词。',
+        });
+        this.setData({
+            needsParent: true,
+            parentTip: '播报没声音，请爸爸妈妈来读词：读一个，等孩子写完，再读下一个',
+            revealWords: true,
+            parentWords: (step.words || []).slice(),
+        });
+    },
+
+    stopDictTimer() {
+        if (this.dictTimer) {
+            clearInterval(this.dictTimer);
+            this.dictTimer = null;
+        }
+    },
+
+    // 播放一个音频片段；结束回调只触发一次；被 stopClip 取消后不再回调
+    // opts.silent：播不出来也不退回家长读词（用于收尾提示音，词已经全部播完）
+    playClip(src, onDone, opts) {
+        const silent = !!(opts && opts.silent);
+        this.stopClip();
+        if (!src || typeof wx.createInnerAudioContext !== 'function') return false;
+        let ctx;
+        try {
+            ctx = wx.createInnerAudioContext();
+        } catch (e) {
+            return false;
+        }
+        const self = this;
+        const token = { cancelled: false, ctx: ctx };
+        let settled = false;
+        this.clip = token;
+        const settle = function (ok) {
+            if (settled || token.cancelled) return;
+            settled = true;
+            if (self.clip === token) self.clip = null;
+            try { ctx.stop(); } catch (e) {}
+            try { ctx.destroy(); } catch (e) {}
+            if (ok) {
+                try { onDone(); } catch (e) { console.error(e); }
+            } else if (!silent) {
+                self.breakDict();
+            }
+        };
+        try {
+            ctx.obeyMuteSwitch = false;
+            ctx.autoplay = false;
+            ctx.src = src;
+            if (typeof ctx.onEnded === 'function') ctx.onEnded(function () { settle(true); });
+            if (typeof ctx.onError === 'function') ctx.onError(function () { settle(false); });
+            ctx.play();
+        } catch (e) {
+            token.cancelled = true;
+            this.clip = null;
+            try { ctx.destroy(); } catch (e2) {}
+            return false;
+        }
+        return true;
+    },
+
+    stopClip() {
+        const token = this.clip;
+        this.clip = null;
+        if (!token) return;
+        token.cancelled = true;
+        try { token.ctx.stop(); } catch (e) {}
+        try { token.ctx.destroy(); } catch (e) {}
+    },
+
+    // ---------- 计时与流程 ----------
 
     startTimer() {
         if (this.running) return;
@@ -194,6 +479,10 @@ Page({
 
     restNow() {
         this.stopTimer();
+        if (this.isDictPlaying()) {
+            this.dictResumeAfterRest = true;
+            this.pauseDict();
+        }
         this.setData({ askedMore: false, resting: true });
     },
 
@@ -201,10 +490,17 @@ Page({
         if (this.elapsed >= this.targetSec) this.targetSec = this.elapsed + 120;
         this.setData({ resting: false });
         this.startTimer();
+        if (this.dictResumeAfterRest) {
+            this.dictResumeAfterRest = false;
+            if (this.data.dict.stage === 'paused') this.playWord();
+        }
     },
 
     doneStep() {
         if (this.data.mode !== 'work' || this.data.resting) return;
+        this.stopDictTimer();
+        this.stopClip();
+        this.dictResumeAfterRest = false;
         this.stopTimer();
         const idx = this.currentIdx;
         const step = this.steps[idx];
@@ -272,6 +568,8 @@ Page({
     },
 
     skipStep() {
+        this.stopDictTimer();
+        this.stopClip();
         let next = -1;
         for (let i = this.currentIdx + 1; i < this.steps.length; i++) {
             if (this.steps[i].status !== 'done') {
@@ -310,6 +608,8 @@ Page({
 
     pauseAndLeave() {
         this.stopTimer();
+        this.stopDictTimer();
+        this.stopClip();
         this.runtime.pauses += 1;
         this.recordSession(true);
         this.recorded = true;
@@ -354,6 +654,8 @@ Page({
 
     showSummary() {
         this.stopTimer();
+        this.stopDictTimer();
+        this.stopClip();
         this.finished = true;
         const doneSteps = this.steps.filter((s) => s.status === 'done');
         const doneLines = doneSteps.map((s) => s.title_child + '（约 ' + (s.actual_min || s.est_min) + ' 分钟）');

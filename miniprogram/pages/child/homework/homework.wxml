@@ -25,6 +25,22 @@
         </view>
         <text class="hw-guide" wx:if="{{guide}}">{{guide}}</text>
 
+        <view class="hw-dict-card" wx:if="{{isDictation && dict.stage !== 'broken'}}">
+            <view class="hw-dict-head">
+                <text class="hw-dict-title">{{dict.stageTitle}}</text>
+                <text class="hw-dict-label" wx:if="{{dict.stage !== 'idle' && dict.stage !== 'paused'}}">{{dict.label}}</text>
+            </view>
+            <view class="dots hw-dict-pips" wx:if="{{dict.total > 1}}">
+                <view class="dot-item {{p.cls}}" wx:for="{{dict.pips}}" wx:key="i"></view>
+            </view>
+            <text class="hw-dict-text">{{dict.stageText}}</text>
+            <text class="hw-dict-count" wx:if="{{dict.countText}}">{{dict.countText}}</text>
+            <view class="hw-dict-actions" wx:if="{{dict.btnText || dict.canReplay}}">
+                <button class="btn btn-primary btn-lg grow" wx:if="{{dict.btnText}}" bindtap="startDictation">{{dict.btnText}}</button>
+                <button class="btn btn-soft btn-sm" wx:if="{{dict.canReplay}}" bindtap="replayWord">重播这个词</button>
+            </view>
+        </view>
+
         <view class="hw-parent-card" wx:if="{{needsParent}}">
             <text class="hw-parent-tip">{{parentTip}}</text>
             <view class="row hw-parent-actions">

@@ -126,7 +126,7 @@ step('确认页：构建视图（3 学习项 + 1 家长准备 + 2 提醒 + 6 步
     assert.ok(page.data.summaryNote.indexOf('其余 1 步顺延到明天') >= 0, page.data.summaryNote);
 });
 
-step('确认页：切到听写 → 2 步听写（家长读词）；留 4 个词仍 1 步、清空选词才消失并给提示', function () {
+step('确认页：切到听写 → 2 步听写（程序播报）；留 4 个词仍 1 步、清空选词才消失并给提示', function () {
     resetDraft();
     const page = loadPage('pages/parent/confirm/confirm.js');
     page.onLoad({});
@@ -134,9 +134,9 @@ step('确认页：切到听写 → 2 步听写（家长读词）；留 4 个词�
     page.switchChoice(tap({ mode: '听写' }));
     assert.strictEqual(page.data.choice, '听写');
     assert.strictEqual(page.data.canCommit, true);
-    let dictSteps = page.data.steps.filter(function (s) { return s.verifyLabel === '家长读词'; });
+    let dictSteps = page.data.steps.filter(function (s) { return s.verifyLabel === '程序播报'; });
     assert.strictEqual(dictSteps.length, 2);
-    assert.ok(dictSteps[0].wordsText.indexOf('家长读：') === 0);
+    assert.ok(dictSteps[0].wordsText.indexOf('程序播报：') === 0, dictSteps[0].wordsText);
     assert.strictEqual(page.data.hasCopyWords, false);
 
     // 打开选词面板，取消到只剩 4 个词
@@ -149,14 +149,14 @@ step('确认页：切到听写 → 2 步听写（家长读词）；留 4 个词�
     for (let i = 0; i < needDrop; i++) page.toggleWord(tap({ word: checked[i].word, unit: '' }));
     assert.strictEqual(page.data.wordPanel.selectedCount, 4);
     // 词表不限数量：只剩 4 个词也生成 1 步听写（4 个词）
-    dictSteps = page.data.steps.filter(function (s) { return s.verifyLabel === '家长读词'; });
+    dictSteps = page.data.steps.filter(function (s) { return s.verifyLabel === '程序播报'; });
     assert.strictEqual(dictSteps.length, 1, '4 个词应生成 1 步听写');
     assert.strictEqual(dictSteps[0].wordsText.split('、').length, 4);
     // 再把剩下 4 个也取消 → 清空选词才不出听写步骤，并给提示
     const rest = page.data.wordPanel.groups[0].words.filter(function (w) { return w.checked; });
     rest.forEach(function (w) { page.toggleWord(tap({ word: w.word, unit: '' })); });
     assert.strictEqual(page.data.wordPanel.selectedCount, 0);
-    assert.strictEqual(page.data.steps.filter(function (s) { return s.verifyLabel === '家长读词'; }).length, 0, '清空选词后不生成听写步骤');
+    assert.strictEqual(page.data.steps.filter(function (s) { return s.verifyLabel === '程序播报'; }).length, 0, '清空选词后不生成听写步骤');
     assert.ok(page.data.gapNote.indexOf('至少 1 个') >= 0, page.data.gapNote);
 
     // 切回抄写

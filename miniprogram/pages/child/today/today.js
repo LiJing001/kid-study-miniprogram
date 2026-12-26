@@ -3,7 +3,7 @@ const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
 
 const SUBJECT_CLASS = { 语文: 'tag-green', 数学: 'tag-blue', 英语: 'tag-amber', 其他: 'tag-gray' };
-const VERIFY_LABEL = { parent_read: '要请家长读词', parent_confirm: '请家长看过', parent_sign: '请家长签字' };
+const VERIFY_LABEL = { program_read: '程序播报', parent_read: '要请家长读词', parent_confirm: '请家长看过', parent_sign: '请家长签字' };
 
 Page({
     data: {

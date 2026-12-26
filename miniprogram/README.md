@@ -14,7 +14,7 @@
 |---|---|---|
 | 入口 | `pages/index/index` | 首次设家长口令；选身份进入 |
 | 孩子端 | `pages/child/today/today` | 今日任务（按 plan 聚合），未完成的排前；日程提醒；底部 3 项导航（今日 / 星星 / 我的） |
-| 孩子端 | `pages/child/homework/homework` | 写作业模式整页（F-P24）：一次一步、大沙漏不响铃、到点问「再 2 分钟 / 休息一下」、「我做好了」→ 1 屏过程反馈 2.4 秒自动进下一步；家长读词/看过/签字小卡；「我需要冷静一下」「先停一下」 |
+| 孩子端 | `pages/child/homework/homework` | 写作业模式整页（F-P24）：一次一步、大沙漏不响铃、到点问「再 2 分钟 / 休息一下」、「我做好了」→ 1 屏过程反馈 2.4 秒自动进下一步；**听写步骤：听写播报卡（程序逐词读两遍，带倒计时、「重播这个词」、暂停/继续；播不出来退回家长读词卡）**；家长看过/签字小卡；「我需要冷静一下」「先停一下」 |
 | 孩子端 | `pages/child/focus/focus` | 专注段 10 / 15 分钟，进度条，到点问「还想再做一会儿吗」；回来晚了温和询问 |
 | 孩子端 | `pages/child/calm/calm` | 冷静角四步：命名情绪 → 呼吸（3 轮，吸 4 拍呼 6 拍）→ 5 件小事 → 回去继续 / 找爸爸妈妈；不扣星 |
 | 孩子端 | `pages/child/stars/stars` | 我的星星：最近 3 件做得好的事、奖励兑换（发起后等家长确认）、星星流水 |
@@ -34,6 +34,8 @@ miniprogram/
   app.js / app.json / app.wxss / project.config.json / sitemap.json / package.json
   data/zh-tables.js      由 content/ 生成的三张字表（识字 482 / 写字 250 / 词语 345）
   data/catalog.js        三科数量与审核台账口径（totals 1165 = 433 signed + 732 needs_parent）
+  data/dict-audio.js     听写播报索引：341 个词 → 音频文件名（srcFor / promptSrc）
+  audio/dict/            听写播报离线音频（341 词 0001～0341.m4a + p-again / p-end 提示音，AAC，约 883 KB）
   utils/date.js          本地日期时间工具（ymd / shortLabel / weekStart / nowParts…）
   utils/text.js          预处理：去署名、@提醒、emoji 序号；先证件号后手机号打码；禁用词表
   utils/zlibrary.js      只读查表：tableStatus / wordsInUnits / lookupScope / unitOverview
@@ -50,12 +52,17 @@ miniprogram/
 ```bash
 python3 content/scripts/build_mp_data.py
 # OK {'total': 1165, 'signed': 433, 'needs_parent': 732}
+
+# 听写播报离线音频 + 词→音频索引（增量；词语表变了再跑，会清掉不再用的旧音频）
+python3 content/scripts/build_dict_audio.py
+# OK words=341 made=343 skipped=0 removed=0 audio=883.1KB (avg 2636B)
 ```
 
 ## 关键口径（与规格 v1.1 / PRD v0.8 对应）
 
 - **本地规则解析（替代云端大模型）**：同一输入 → 同一输出。先预处理（去打码顺序：18 位证件号 → 11 位手机号），再按条/分句，输出 `study` / `parent_prep` / `event` 三类；每项带 `raw_quote` 可在清理后原文中逐字定位；低置信最多 1 个澄清问题；拆不出给 12 类模板。
-- **规则拆步（语文 / 数学 / 英语）**：抄写默认每单元 8 词、4 词一组（8 分钟/步，写字慢 1.3 倍）；听写每组 5 词 × 6 分钟、`verify_mode=parent_read`；朗读材料每单元 1 步 10 分钟；打印练习每张 12 分钟且 `needs_print`；口算每 8 题一段 4 分钟（最多 5 段）；英语跟读在英语零基础时前置 1 分钟热身。
+- **规则拆步（语文 / 数学 / 英语）**：抄写默认每单元 8 词、4 词一组（8 分钟/步，写字慢 1.3 倍）；听写每组 5 词 × 6 分钟、带词表时 `verify_mode=program_read`（无词表的模板听写仍 `parent_read`）；朗读材料每单元 1 步 10 分钟；打印练习每张 12 分钟且 `needs_print`；口算每 8 题一段 4 分钟（最多 5 段）；英语跟读在英语零基础时前置 1 分钟热身。
+- **听写播报（2026-12-26 晚，ADR-020）**：`program_read` 的听写步骤在写作业模式里由程序播报——`dict.stage` 依次 `idle → first（读第一遍）→ write1（10 秒）→ again（「再听一遍」提示音 + 读第二遍）→ write2（8 秒）→ 下一词`，最后一个词读完进 `done` 并播结尾提示音；可随时「重播这个词」（读完按当前轮次重新计时）；`onHide` / 「休息一下」自动暂停（`paused`），回来点「继续听写」或休息结束从当前词接着听；音频加载/播放失败或环境无 `InnerAudioContext` → `broken` 并显示家长读词卡与原词表；收尾提示音失败不影响「已读完」。音频 `obeyMuteSwitch = false`（静音键下也出声）；音频文件由 `content/scripts/build_dict_audio.py` 用 macOS `Ting-Ting` 离线合成（AAC 16 kbps 单声道，逐词裁掉首尾静音、去掉 m4a 的 `free` 填充并修正 `stco` 偏移），语音为程序合成、非真人录音，多音字个别可能读错（待家长试听后反馈）。
 - **词语表选词不限数量**（2026-12-26 晚修订）：抄写 / 听写都从已签词语表自由勾选（面板带「全选 / 全不选」），**勾至少 1 个词即生成步骤，清空才不出步并给提示**；4 词一组 / 5 词一组只是步长，不是数量上限；`copy` / `dictation` 模板同样不设 12 / 10 上限。「只留最小必做」是显式按钮（抄写每单元 4 词 / 听写 5 词 / 朗读只读第 1 单元 / 打印 1 张）。
 - **容量与排期**：每日上限默认 60（周末 90）；今日额度 = 上限 − 今日已排 − 若今日尚无英语则预留英语 30；`now ≥ 20:30` 默认从明天起排；放不下的后续步骤全部顺延明天；可选准备（如「复习动作和稿子」10 分钟）默认不勾，勾了排在日程前一天并锁日期。
 - **家长改动在重算中保留**：手动改的日期（`dateLocks`）、移除的步骤（`removedKeys`）、「只留最小必做」（抄写每单元 1 组 4 词 / 听写 5 词 1 步 / 朗读只读第 1 单元 / 打印 1 张）在换词、切换抄写↔听写、增删步骤后都不丢。
@@ -69,10 +76,12 @@ python3 content/scripts/build_mp_data.py
 
 | 命令 | 结果 |
 |---|---|
-| `node miniprogram/scripts/check-project.js` | **ALL PASS**：14 页四件套齐全；20 个 JSON 可解析；15 个 WXSS 引用有效；149 处事件绑定都有对应方法；631 个静态 class 都有定义；WXML 无 `?.` `??` `=>` 函数调用、无白名单外标签、`wx:for` 都有 `wx:key`；`confirmText / cancelText` 全部 ≤ 4 字；孩子端禁用词命中 0 |
-| `node miniprogram/scripts/test-planner.js` | **21/21 通过**：底数、预处理打码、三类分拣、raw_quote 定位、查表 128/65/77、16:20 与 21:00 排期、听写（至少 1 词即可）、换词、打印张数、可选准备、改期、commit、低置信 1 问 + 12 模板、模板占额度、示例 A、禁用词、顺延、改动保留、最小必做、**词表不限数量（抄写 20 词 5 组 / 听写 20 词 4 组 / 1 词 1 步 / 清空才不出步）** |
+| `node miniprogram/scripts/check-project.js` | **ALL PASS**：14 页四件套齐全；20 个 JSON 可解析；15 个 WXSS 引用有效；151 处事件绑定都有对应方法；640 个静态 class 都有定义；WXML 无 `?.` `??` `=>` 函数调用、无白名单外标签、`wx:for` 都有 `wx:key`；`confirmText / cancelText` 全部 ≤ 4 字；孩子端禁用词命中 0 |
+| `node miniprogram/scripts/test-planner.js` | **22/22 通过**：底数、预处理打码、三类分拣、raw_quote 定位、查表 128/65/77、16:20 与 21:00 排期、听写（至少 1 词即可）、换词、打印张数、可选准备、改期、commit、低置信 1 问 + 12 模板、模板占额度、示例 A、禁用词、顺延、改动保留、最小必做、词表不限数量（抄写 20 词 5 组 / 听写 20 词 4 组 / 1 词 1 步 / 清空才不出步）、**听写播报（带词表 `program_read` + 341 词离线音频文件齐全）** |
 | `node miniprogram/scripts/smoke-pages.js` | **8/8 通过**（Node 模拟 `wx`，并模拟 `showModal` 按钮文案 ≤ 4 字限制）：确认页构建视图 / 切听写（4 词 1 步、清空才消失并提示）/ 换词 + 全选超 12 词 + 全不选 / 改期+移除+最小必做（弹窗文案 ≤ 4 字）/ 加入计划写入 / 任务板分组+改日期+清原话+删整条（弹窗文案 ≤ 4 字）/ 内容签字与撤回 / 工具改档案+改口令+导出+清空 |
+| `node miniprogram/scripts/test-dictation.js` | **8/8 通过**（Node 模拟 `wx.createInnerAudioContext`）：听写进入写作业模式不显示家长读词卡 / 读第一遍 → 10 秒 → 提示音 + 第二遍 → 8 秒 → 下一词 / 5 词读完进「全部读完啦」+ 结尾提示音（收尾提示音失败不退回）/ 「重播这个词」按轮次重计时 / 离开暂停 + 继续 / 休息自动暂停、回来接着播 / 音频出错或环境不支持退回家长读词卡并显示词表 / 非听写步骤不显示播报卡且切换步骤清音频 |
 | `node --check` 全部 `.js` | 通过 |
+| 音频文件可解码检查 | 343 个 `.m4a` 全部 `afinfo` 通过、`afconvert` 解码回 PCM 通过 |
 | `python3 content/scripts/validate_content.py` | **ALL PASS**（内容台账未改动，回归） |
 
 ## 统计接入
@@ -89,7 +98,7 @@ python3 content/scripts/build_mp_data.py
 
 - 未在微信开发者工具 / 真机中编译与预览（本机未装工具）；页面视觉、键盘遮挡、真机性能尚未人工走查。
 - 未接云端、未接微信登录；换设备或删除小程序数据不跟随（可「导出数据」复制备份）。
-- 语音、拍照 OCR、英语示范音频、pypinyin 静态题、错题「再见面」盒均未做（按 1A / M1.5 首版范围）。
+- 语音识别、拍照 OCR、英语示范音频、pypinyin 静态题、错题「再见面」盒均未做（按 1A / M1.5 首版范围）。听写播报用的是**离线合成语音**（非真人录音、也非在线 TTS），未在真机试听；个别多音字可能读错。
 - 内容页本机签字只写本机，与 `content/` 台账文件的「签字」是两条路径，需要家长另行告知以更新台账。
 - 奖励清单固定 4 项（各 3 星），暂不支持家长增删；专注段默认 10 / 15 分钟两档。
 - `catalog.js` 中数学 / 英语内容只展示数量与结构，尚未在小程序内做练习或英语音频播放。

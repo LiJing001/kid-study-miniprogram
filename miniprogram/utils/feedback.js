@@ -27,7 +27,7 @@ function stepFeedback(ctx) {
             ? '你把 ' + wordCount + ' 个词一个一个抄了一遍，手一直没停。'
             : '你把要抄的词一个一个抄完了，手一直没停。';
     } else if (t === 'dictation' || /听写/.test(title)) {
-        body = '你听完词就写下来了，写完还自己看了一眼。';
+        body = '你听完播报就把词写下来了，写完还自己看了一眼。';
     } else if (t === 'read' || /读|朗读/.test(title)) {
         body = '你大声读完了这一部分，读的时候眼睛一直看着字。';
     } else if (t === 'practice' || /练习|做打印/.test(title)) {
@@ -87,7 +87,7 @@ function weeklyAdvice(ctx) {
 // 4) 12 类手动建卡模板（解析失败 / 家长想自己建时用）
 const TEMPLATES = [
     { key: 'oral', name: '口算 N 题', desc: '每 8 题一段，约 4 分钟', subject: '数学', task_type: '口算', tpl: 'oral', quantity: 16, page: null },
-    { key: 'dictation', name: '听写词语', desc: '每 5 个一组，家长读词', subject: '语文', task_type: '听写', tpl: 'dictation', quantity: 5, scope: { kind: 'unit', units: [1, 2] } },
+    { key: 'dictation', name: '听写词语', desc: '每 5 个一组，程序播报读词', subject: '语文', task_type: '听写', tpl: 'dictation', quantity: 5, scope: { kind: 'unit', units: [1, 2] } },
     { key: 'read_text', name: '朗读课文', desc: '读 3 遍，约 10 分钟', subject: '语文', task_type: '朗读', tpl: 'read_text', quantity: 3 },
     { key: 'recite', name: '背诵', desc: '读 3 遍 → 看提示背 → 完整背', subject: '语文', task_type: '背诵', tpl: 'recite' },
     { key: 'copy', name: '抄写词语', desc: '每 4 个词一组，每组 6～8 分钟', subject: '语文', task_type: '抄写', tpl: 'copy', quantity: 8, scope: { kind: 'unit', units: [1] } },

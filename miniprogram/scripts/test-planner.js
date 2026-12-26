@@ -154,7 +154,7 @@ check('改选听写：默认勾 10 个词（5+5）生成 2 步各 6 分钟；词
     planner.recalc(draft, NOW_1620, st);
     const dict = draft.steps.filter(function (s) { return s.task_kind === 'dictation'; });
     assert.strictEqual(dict.length, 2);
-    assert.strictEqual(dict[0].verify_mode, 'parent_read');
+    assert.strictEqual(dict[0].verify_mode, 'program_read');
     assert.strictEqual(dict[0].title_child, '听写第 1、2 单元 挑的易错词 第 1 组（5 个）');
     assert.strictEqual(dict[1].title_child, '听写第 1、2 单元 挑的易错词 第 2 组（5 个）');
     assert.strictEqual(dict[0].est_min, 6);
@@ -295,7 +295,7 @@ check('一般消息（示例 A）：口算 20 道拆 3 段（8/8/4）；英语�
     assert.ok(titles.some(function (t) { return /先听 1 分钟旧字母音热身\|1\|self/.test(t); }), titles.join('\n'));
     assert.ok(titles.some(function (t) { return /Unit 5 听 1 遍，再跟读 1 遍\|8\|self/.test(t); }), titles.join('\n'));
     assert.ok(titles.some(function (t) { return /Unit 5 再跟读 1 遍\|4\|self/.test(t); }), titles.join('\n'));
-    assert.ok(titles.some(function (t) { return /听写第 21 课 词语 第 1 组（5 个）\|6\|parent_read/.test(t); }), titles.join('\n'));
+    assert.ok(titles.some(function (t) { return /听写第 21 课 词语 第 1 组（5 个）\|6\|program_read/.test(t); }), titles.join('\n'));
     d.steps.forEach(function (s) { assert.ok(s.est_min <= 15, s.title_child); });
 });
 
@@ -469,6 +469,53 @@ check('词表不限数量：抄写第 1 单元选 20 词（5 组）、选 1 词�
     const st3 = store.defaultState();
     const manual = planner.createManualDraft('dictation', NOW_1620, st3);
     assert.ok(manual.dictWordsByUid[manual.items[0].uid].length <= 5, '无范围模板不带词表默认 5 词以内');
+});
+
+// 22. 听写播报：听写步骤带词表时由程序播报（program_read），没词表的退回家长读词
+check('听写播报：有词表的听写步骤 verify_mode=program_read + 引导语；没词表的模板听写仍是 parent_read；词都有离线音频', function () {
+    const st = store.defaultState();
+    const d = planner.createDraft(parsed, NOW_1620, st);
+    d.choice = '听写';
+    planner.recalc(d, NOW_1620, st);
+    const dict = d.steps.filter(function (s) { return s.task_kind === 'dictation'; });
+    assert.strictEqual(dict.length, 2);
+    assert.ok(dict.every(function (s) { return s.verify_mode === 'program_read'; }));
+    assert.ok(dict.every(function (s) { return s.guide.indexOf('小步星球播报') >= 0; }));
+    assert.ok(dict.every(function (s) { return s.words.length === 5; }));
+
+    // 无范围、无词表的模板听写：没有词可播，保持家长读词
+    const manual = planner.createManualDraft('dictation', NOW_1620, store.defaultState());
+    const md = manual.items[0];
+    const msteps = planner.commitDraft(manual).planItems.length ? manual.steps : manual.steps;
+    if (md && md.scope && md.scope.units && md.scope.units.length) {
+        assert.ok(msteps.every(function (s) { return s.verify_mode === 'program_read'; }));
+    } else {
+        assert.ok(msteps.every(function (s) { return s.verify_mode === 'parent_read'; }));
+    }
+    // 带范围的听写模板（默认第一、二单元）也走程序播报
+    const manual2 = planner.createManualDraft('dictation', NOW_1620, store.defaultState());
+    manual2.dictWordsByUid[manual2.items[0].uid] = ['妈妈', '他们'];
+    planner.recalc(manual2, NOW_1620, store.defaultState());
+    assert.ok(manual2.steps.length >= 1);
+    assert.strictEqual(manual2.steps[0].verify_mode, 'program_read');
+
+    // 离线音频索引：每个词都有音频文件，且文件真实存在
+    const dictAudio = require('../data/dict-audio.js');
+    const fs = require('fs');
+    const path = require('path');
+    const all = [];
+    [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (u) {
+        zlib.wordsInUnits([u]).forEach(function (w) { all.push(w.word); });
+    });
+    const uniq = all.filter(function (w, i) { return all.indexOf(w) === i; });
+    assert.strictEqual(uniq.length, 341);
+    uniq.forEach(function (w) {
+        const src = dictAudio.srcFor(w);
+        assert.ok(src, '缺音频索引：' + w);
+        assert.ok(fs.existsSync(path.join(__dirname, '..', src)), '缺音频文件：' + w + ' → ' + src);
+    });
+    assert.ok(dictAudio.promptSrc('again') && dictAudio.promptSrc('end'));
+    assert.strictEqual(fs.readdirSync(path.join(__dirname, '..', 'audio', 'dict')).filter(function (f) { return /\.m4a$/.test(f); }).length, 343);
 });
 
 const failed = checks.filter(function (c) { return !c.ok; });

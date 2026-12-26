@@ -174,3 +174,16 @@
 - 影响：`miniprogram/utils/planner.js`、`pages/parent/confirm/confirm.{js,wxml}`、`pages/parent/board/board.js`、`utils/parser.js`（选项元数据 `pick_count: 'any'`）、三个校验脚本与相关文档。
 - 验证：`test-planner.js` **21/21**；`smoke-pages.js` **8/8**；`check-project.js` **ALL PASS**（149 处事件 / 631 个 class / 按钮文案全部 ≤ 4 字）；`validate_content.py` ALL PASS。
 - 未变：词只从已签字的词语表取；孩子端禁用词命中 0；可选准备、20:30 后默认明天、超量顺延、日期/移除/最小必做在重算后保留等规则不变。
+
+## ADR-020 听写步骤由程序离线播报（program_read）
+- 日期：2026-12-26 晚｜状态：**已执行**
+- 触发：家长反馈「听写这一步，需要程序给孩子播报听写」。
+- 决策：
+  1. **播报方式**：不接在线 TTS、不接插件（项目是本地存储、`touristappid`、无网络请求）——用 macOS 自带中文语音 `Ting-Ting` **离线预合成**词语表全部词条（341 个去重词）为短音频，随小程序包分发；由**程序**在写作业模式里按节奏逐词播报，替代原来的「请家长读词」。
+  2. **数据与体积**：`content/scripts/build_dict_audio.py` 以 `content/语文/词语表-统编二上-2025.json`（印刷 + 手写核对词）为单一数据源 → `miniprogram/audio/dict/0001…0341.m4a`（AAC 16 kbps 单声道、裁掉首尾静音、去掉 m4a `free` 填充并修正 `stco`）+ `p-again.m4a` / `p-end.m4a` 两条提示音 → 索引 `miniprogram/data/dict-audio.js`（词 → 文件名，`srcFor / promptSrc`）；共 343 个文件约 883 KB，主包合计约 1.8 MB（含 node_modules）仍低于 2 MB 单包上限；脚本每次重跑会清掉不再使用的旧音频。
+  3. **步骤语义**：带词表的听写步骤（`review_choice` 选听写、`dictation` 模板有范围）`verify_mode = program_read`，引导语「听小步星球播报的词，写到本子上；每个词会读两遍，写完自己看一眼」；无词表的模板听写无音频可播，保留 `parent_read`。家长端总览待确认、确认页/任务板/今日标签同步（`程序播报 / 程序播报：词…`）；该步骤不再要求家长事后勾「看过了」（不阻塞，也不进待确认）。
+  4. **孩子端交互**（`pages/child/homework`）：听写步骤显示「听写播报」卡：`idle` 点「开始听写」→ 读第一遍（`first`）→ 写 10 秒（`write1`，倒计时）→ 提示音「再听一遍」+ 读第二遍（`again`）→ 写 8 秒（`write2`）→ 下一词；最后一词读完进 `done`（「全部读完啦」+ 结尾提示音）。播放用 `wx.createInnerAudioContext`（`obeyMuteSwitch = false`，静音键下也出声），每个片段播完 `stop + destroy` 再播下一段。「重播这个词」按当前轮次重新计时；`onHide` / 「休息一下」自动暂停（`paused`），回来点「继续听写」或休息结束从当前词接着听；收尾提示音失败不改变「已读完」。
+  5. **降级**：`InnerAudioContext` 不存在、创建/播放抛错或触发 `onError` → `broken`，自动显示家长读词卡 + 原词表（`revealWords = true`），不卡住孩子。
+  6. **验证**：新增 `miniprogram/scripts/test-dictation.js`（8/8，Node 模拟 `wx.createInnerAudioContext` 走完播报/重播/暂停/休息/失败降级/步骤切换）；`test-planner.js` 增补第 22 条（`program_read`、无词表仍 `parent_read`、341 词音频文件齐全）；`check-project.js` ALL PASS；343 个 `.m4a` 全部 `afinfo` 与 `afconvert` 解码回 PCM 通过。
+- 影响：`miniprogram/audio/dict/`（新增）、`miniprogram/data/dict-audio.js`（新增）、`content/scripts/build_dict_audio.py`（新增）、`utils/planner.js`、`utils/feedback.js`、`pages/child/homework/*`、`pages/child/today/today.js`、`pages/parent/{confirm,board,overview}`、三个测试脚本与文档。主包体积由约 0.6 MB 增至约 1.3 MB（不含 node_modules）。
+- 未覆盖 / 风险：语音为离线合成、非真人录音、也非在线自然语音；**多音字未逐词人工核对**，个别词可能读错（需家长给孩子试听后反馈，或后续换真人录音 / 在线 TTS）；本机未装微信开发者工具，`InnerAudioContext` 真机出声、静音键、切后台行为未实测；音频文件体积接近主包上限，后续再加音频（如英语示范）需改分包或压缩。

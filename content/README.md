@@ -17,7 +17,7 @@
 - `语文/`：词语表 JSON（按单元/课次；印刷词与手写补充词分列）、识字表 JSON（35 组、按书页顺序）、写字表 JSON（35 组、250 字，带印刷拼音）——三表同时是老师任务拆解的查表底表（`unit` 为 1～8、`lesson_no`、`section`）
 - `数学/`：程序生成的口算、应用题、三位数、有余数除法、图文题
 - `英语/`：字母认读 + 自然拼读（字母音 / CVC 词族 / 高频词 / 8 周计划）
-- `scripts/`：`gen_shizi.py`、`gen_xiezi.py`、`gen_math.py`、`gen_english.py`、`rebuild_ledger.py`、`validate_content.py`
+- `scripts/`：`gen_shizi.py`、`gen_xiezi.py`、`gen_math.py`、`gen_english.py`、`rebuild_ledger.py`、`validate_content.py`、`build_mp_data.py`（小程序离线字表/台账数据）、`build_dict_audio.py`（听写播报离线音频 + 词→音频索引，词取词语表印刷词 + 手写核对词）
 - `审核台账.csv`：全量内容审核记录（唯一可信来源，由 `rebuild_ledger.py` 从 JSON 重建）
 
 ## 审核状态

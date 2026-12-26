@@ -34,7 +34,7 @@
 
     <view class="card" wx:if="{{hasPendingChecks}}">
         <text class="h3">请家长事后看过的步骤</text>
-        <text class="small block">听写读词、家长看过、签字等步骤不阻塞孩子下一步，有空时再点「看过了」。</text>
+        <text class="small block">家长看过、签字等步骤不阻塞孩子下一步，有空时再点「看过了」。</text>
         <view class="check-row" wx:for="{{pendingChecks}}" wx:key="stepId">
             <view class="grow">
                 <view class="row">

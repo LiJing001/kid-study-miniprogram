@@ -37,8 +37,9 @@
   - 14 页：入口 `index`；孩子端 `today / homework（写作业模式整页）/ focus / calm / stars / me`；家长端 `overview / plan / input / confirm / board / content / tools`。
   - 云端大模型解析改为**本地确定性规则引擎**（`utils/parser.js` 三类分拣 + `utils/planner.js` 拆步/容量/排期/commit）：预处理去打码、`raw_quote` 可定位、低置信最多 1 问、12 类手动模板、抄写↔听写、选词只取已签词语表且**不设数量上限**（抄写/听写勾至少 1 个词就出步、清空才不出步并提示；面板可全选/全不选）、可选准备、20:30 后默认明天、超量顺延、手动改期/移除/最小必做在重算后保留；`wx.showModal` 按钮文案限 4 字内（避免弹窗失败像没反应）。
   - 识字表 / 写字表签字可在小程序「内容」页本机点「签字确认 / 撤回」放行孩子端查表（另与内容台账的聊天签字并行，尚未互通）。
-  - 自检：`check-project.js` ALL PASS（页面四件套 / JSON / WXML / 事件 / class / 孩子端禁用词 0）；`test-planner.js` 21/21；`smoke-pages.js` 8/8（Node 模拟 wx，模拟 showModal 4 字限制）；`validate_content.py` ALL PASS。
+  - **听写播报（2026-12-26 晚，ADR-020）**：带词表的听写步骤 `verify_mode=program_read`，写作业模式里由小程序用**本机离线音频**逐词播报（读一遍 → 留 10 秒写 → 「再听一遍」提示音 + 读第二遍 → 留 8 秒 → 下一词；全部读完播结尾提示音）；可「重播这个词」、离开自动暂停回来点「继续听写」、休息回来自动接着播；音频以 AAC 存 `miniprogram/audio/dict/`（341 词 + 2 条提示音，约 883 KB），由 `content/scripts/build_dict_audio.py` 从词语表离线合成（macOS `Ting-Ting` 语音，逐词去首尾静音、去掉 m4a 填充）；播不出来（出错/无音频能力）自动退回家长读词卡并显示词表；无词表的模板听写仍是家长读词。
+  - 自检：`check-project.js` ALL PASS（页面四件套 / JSON / WXML / 事件 / class / 孩子端禁用词 0）；`test-planner.js` 22/22；`smoke-pages.js` 8/8（Node 模拟 wx，模拟 showModal 4 字限制）；`test-dictation.js` 8/8（Node 模拟 InnerAudioContext 走完播报流程）；`validate_content.py` ALL PASS。
   - 统计：已装 `@tencent-ai/workbuddy-analytics@^0.1.4` 并在 `app.js` 的 `App(...)` 前接入（占位符保留）。
   - 应用卡：已创建「小步星球」小程序应用（`wbapp_h0hy6ZF9P1z9Tb5hzQRZ9Z`），**当前未发布**，可在预览面板右上角「分享 / Share」继续试用或绑定发布。
-  - 未覆盖：本机未装微信开发者工具 → 未编译/未真机预览；语音、OCR、英语音频、静态题未做（按 1A / M1.5 范围）；奖励暂固定 4 项。
+  - 未覆盖：本机未装微信开发者工具 → 未编译/未真机预览（听写播报的离线音频也只做了文件可解码与流程模拟，未真机试听）；语音识别、OCR、英语示范音频、静态题未做（按 1A / M1.5 范围）；奖励暂固定 4 项。
 - **下一步**：家长核对识字表 482 条 →「识字表签字」；核对写字表 250 条 →「写字表签字」（签字后作为查表底表放行，不做静态题；也可在小程序「内容」页本机签字）；在微信开发者工具或应用卡预览里走查页面；英语示范音频 + 7 个矢量图 + 专家复核；按 M1.5 验收 §10 逐条真机试用。
