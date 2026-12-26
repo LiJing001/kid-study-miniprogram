@@ -1,6 +1,7 @@
 // 孩子端 · 我的星星（星星只增不减；兑换要家长确认）
 const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
+const voice = require('../../../utils/voice.js');
 
 Page({
     data: {
@@ -68,11 +69,13 @@ Page({
         if (!reward) return;
         if ((state.stars || 0) < reward.cost) {
             wx.showToast({ title: '星星还差一点点，先存着', icon: 'none' });
+            voice.say('reward_short');
             return;
         }
         const already = (state.redeemRequests || []).some((r) => r.status === 'pending' && r.rewardId === id);
         if (already) {
             wx.showToast({ title: '已经告诉爸爸妈妈啦，等他们确认', icon: 'none' });
+            voice.say('reward_ok');
             return;
         }
         state.redeemRequests = state.redeemRequests || [];
@@ -86,6 +89,7 @@ Page({
         });
         store.save(state);
         wx.showToast({ title: '已经告诉爸爸妈妈啦，等他们确认', icon: 'none' });
+        voice.say('reward_ok');
         this.onShow();
     },
 

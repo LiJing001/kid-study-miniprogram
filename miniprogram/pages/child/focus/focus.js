@@ -3,6 +3,7 @@ const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
 const fb = require('../../../utils/feedback.js');
 const ui = require('../../../utils/ui.js');
+const voice = require('../../../utils/voice.js');
 
 Page({
     data: {
@@ -29,6 +30,11 @@ Page({
         this.runtime = null;
         this.recorded = false;
         this.finished = false;
+        this.spokenMid5 = false;
+        this.spokenMid10 = false;
+        this.spokenNear = false;
+        // 语音交互：进来先问一句想专注多久（从今日点「做一段专注练习」/「开始了」进来时说话）
+        voice.say('focus_setup');
     },
 
     onShow() {
@@ -44,8 +50,10 @@ Page({
                     tone: 'primary',
                 }, () => {
                     this.startTimer();
+                    voice.say('focus_resume');
                 }, () => {
                     this.setData({ paused: true });
+                    voice.say('focus_pause');
                 });
             } else {
                 this.startTimer();
@@ -76,6 +84,7 @@ Page({
         const min = Number(e.currentTarget.dataset.min);
         const options = this.data.options.map((o) => ({ min: o.min, active: o.min === min }));
         this.setData({ selectedMin: min, options: options, clockText: this.fmt(min * 60) });
+        voice.say(min === 15 ? 'min_15' : 'min_10');
     },
 
     start() {
@@ -86,6 +95,9 @@ Page({
         this.ready = true;
         this.finished = false;
         this.recorded = false;
+        this.spokenMid5 = false;
+        this.spokenMid10 = false;
+        this.spokenNear = false;
         this.setData({
             mode: 'run',
             paused: false,
@@ -94,6 +106,7 @@ Page({
             clockText: this.fmt(this.remain),
         });
         this.startTimer();
+        voice.say('focus_start');
     },
 
     startTimer() {
@@ -119,10 +132,25 @@ Page({
             this.remain = 0;
             this.stopTimer();
             this.setData({ clockText: '00:00', progressPct: 100, mode: 'timeup' });
+            voice.say('timeup');
             return;
         }
         const pct = Math.min(100, Math.round(((this.target - this.remain) / this.target) * 100));
         this.setData({ clockText: this.fmt(this.remain), progressPct: pct });
+        if (this.data.mode !== 'run' || this.data.paused) return;
+        // 语音鼓励：结束前 1 分钟（优先）、做了 5 分钟、做了 10 分钟
+        if (this.remain === 60 && this.target > 120 && !this.spokenNear) {
+            this.spokenNear = true;
+            voice.say('nearly_done');
+            return;
+        }
+        if (this.runtime.sec === 300 && !this.spokenMid5) {
+            this.spokenMid5 = true;
+            voice.say('mid_5');
+        } else if (this.runtime.sec === 600 && !this.spokenMid10) {
+            this.spokenMid10 = true;
+            voice.say('mid_10');
+        }
     },
 
     pause() {
@@ -134,19 +162,23 @@ Page({
         this.stopTimer();
         this.runtime.pauses += 1;
         this.setData({ paused: true, pauseUsed: true });
+        voice.say('focus_pause');
     },
 
     resume() {
         if (this.data.mode !== 'run') return;
         this.setData({ paused: false });
         this.startTimer();
+        voice.say('focus_resume');
     },
 
     moreTwo() {
         this.target += 120;
         this.remain += 120;
+        this.spokenNear = false;   // 再 2 分钟：结束前 1 分钟再提醒一次
         this.setData({ mode: 'run', clockText: this.fmt(this.remain) });
         this.startTimer();
+        voice.say('more_2min');
     },
 
     finish() {
@@ -178,6 +210,7 @@ Page({
             mode: 'done',
             feedback: fb.focusFeedback(actualMin, this.runtime.pauses),
         });
+        voice.say('focus_done');
     },
 
     recordPartial() {
@@ -213,6 +246,7 @@ Page({
         this.stopTimer();
         this.recordPartial();
         this.finished = true;
+        voice.say('pause_leave');
         this.backToday();
     },
 
@@ -233,6 +267,7 @@ Page({
             progressPct: 0,
             clockText: this.fmt(this.data.selectedMin * 60),
         });
+        voice.say('focus_setup');
     },
 
     backToday() {

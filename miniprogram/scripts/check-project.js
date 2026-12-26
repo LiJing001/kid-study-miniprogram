@@ -1,6 +1,6 @@
 // 小程序工程静态自检（不依赖微信开发者工具）
 // 用法：node miniprogram/scripts/check-project.js
-// 检查：页面四件套、JSON 严格性、WXML 表达式/标签/事件/class、WXSS 引用、孩子端禁用词、页内确认框接线
+// 检查：页面四件套、JSON 严格性、WXML 表达式/标签/事件/class、WXSS 引用、孩子端禁用词、页内确认框接线、孩子端语音交互
 const fs = require('fs');
 const path = require('path');
 const { findBanned } = require('../utils/text.js');
@@ -215,6 +215,55 @@ walk(path.join(ROOT, 'pages'), []).forEach(function (f) {
         if (!defsHandlers(js, name)) err('用了 ui.ask 但缺少方法 ' + name + '()：' + rel);
     });
 });
+
+// ---------- 5c. 孩子端语音交互（离线鼓励语音） ----------
+// 语音点放在 data/voice-audio.js（由 content/scripts/build_voice_audio.py 生成，音频在 audio/voice/）。
+// 规则：页面里 voice.say('key') / speak('key') 必须是已存在的语音点；文案过禁用词；
+//       音频文件齐全；每个语音点都要有页面在用（主包 2MB 上限，不留白占体积的音频）。
+(function () {
+    const voiceAudio = require('../data/voice-audio.js');
+    const dir = path.join(ROOT, 'audio', 'voice');
+    const clips = voiceAudio.clips || {};
+    const keys = Object.keys(clips);
+    keys.forEach(function (key) {
+        const c = clips[key] || {};
+        const p = path.join(dir, c.file || '');
+        if (!c.file || !fs.existsSync(p)) err('语音音频缺失：' + key + ' → audio/voice/' + c.file);
+        else if (fs.statSync(p).size < 400) err('语音音频过小（可能是空文件）：' + key);
+        if (!c.text) err('语音文案为空：' + key);
+        else {
+            const hits = findBanned(c.text);
+            if (hits.length) err('语音文案命中禁用词 [' + hits.join('、') + ']：' + key + ' → ' + c.text);
+        }
+    });
+    const used = {};
+    walk(path.join(ROOT, 'pages', 'child'), []).forEach(function (f) {
+        if (!f.endsWith('.js')) return;
+        const rel = path.relative(ROOT, f);
+        const rawJs = read(f);
+        const js = stripJsComments(rawJs);
+        if (!/\bvoice\s*\.\s*say\s*\(/.test(js)) return;
+        if (!/utils\/voice\.js/.test(rawJs)) err('用了语音交互但没引入 utils/voice.js：' + rel);
+        // 写在变量里的语音点（如开始/下一步/最后一步三选一）也算已用
+        jsStrings(js).forEach(function (v) {
+            if (clips[v]) used[v] = true;
+        });
+        // 调用里直接写的字面量语音点：必须存在
+        const callRe = /\bvoice\s*\.\s*say\s*\(([^()]*)\)|\bspeak\s*\(([^()]*)\)/g;
+        let m;
+        while ((m = callRe.exec(js))) {
+            const arg = m[1] !== undefined ? m[1] : m[2];
+            let km;
+            const keyRe = /['"]([a-z0-9_]+)['"]/g;
+            while ((km = keyRe.exec(arg))) {
+                if (!clips[km[1]]) err('语音点不存在：' + rel + ' → ' + km[1]);
+            }
+        }
+    });
+    keys.forEach(function (key) {
+        if (!used[key]) err('语音点没有被任何孩子端页面使用（白占包体）：' + key);
+    });
+})();
 
 // ---------- 6. 汇总 ----------
 console.log('检查结果：页面 ' + stat.pages + ' 个 / JSON ' + stat.json + ' 个 / WXSS ' + stat.wxss + ' 个 / 事件绑定 ' + stat.handlers + ' 处 / 静态 class ' + stat.classes + ' 个');

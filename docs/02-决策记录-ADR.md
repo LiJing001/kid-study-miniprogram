@@ -214,3 +214,22 @@
 - 影响：`miniprogram/app.js`、`pages/child/homework/homework.{js,wxml,wxss}`、`scripts/test-dictation.js`、`README.md`、`miniprogram/README.md`。
 - 验证：`test-dictation.js` **10/10**（新增：`wx.setInnerAudioOption` 在播放前以 `obeyMuteSwitch:false` 调用、`volume=1`；提示音报错后直接播词且不退回家长；无事件空壳环境看门狗超时后 `broken` + 家长读词卡 + `dictHint`）；`check-project.js` ALL PASS（181 事件 / 681 class）；`test-planner.js` 22/22；`smoke-pages.js` 10/10；`validate_content.py` ALL PASS；341 词映射 0 缺失、343 文件 0 未使用。
 - 未覆盖 / 风险：本机无微信开发者工具与真机，静音开关下的真机出声、看门狗超时在真机上的体感、WorkBuddy 电脑预览面板是否转发声音均未实测。若在电脑预览里仍听不到：大概率是预览模拟器不传声音，请在预览右上角「分享 → 试用小程序」用微信扫码在手机上试听；若手机上仍无声，会看到家长读词卡与排查提示。
+
+## ADR-023 孩子端语音交互（离线鼓励语音：每一步点击 + 开始/结束前 + 5 分钟鼓励）
+- 日期：2026-12-26 晚｜状态：**已执行**
+- 触发：家长提出「孩子端每一步点击都做一个语音交互，任务开始和结束前的鼓励话术，时间超过 5 分钟的鼓励等」。延续「预设话术 + 语音播报」定位（章程 ⑩、清单第 10 项），不接在线 TTS / 大模型。
+- 决策：
+  1. **音频生产方式同听写播报**：新增 `content/scripts/build_voice_audio.py`（复用 `build_dict_audio.py` 的 `say_to_wav / trim_wav / remove_free_and_fix`），用 macOS `Ting-Ting`、语速 200 离线合成 **31 条**鼓励语音，输出 `miniprogram/audio/voice/<key>.m4a`（AAC 12 kbps、单声道、16 kHz，`-d aac@16000 -b 12000`）与 `miniprogram/data/voice-audio.js`（`clips[key] = {file, text}`、`srcFor / textFor`）；生成前自查文案禁用词，增量生成、自动清旧文件。31 条共约 160 KB（主包 1.95 MiB < 2 MiB，余量约 50 KB）。
+  2. **统一播放器 `utils/voice.js`**：`say(key, opts)` / `stop()` / `isPlaying()` / `srcFor / textFor`；同一时间只说一句（`say` 先 `stop` 上一条）；每句 7 秒看门狗（`opts.timeoutMs` 可调），播完 / 报错 / 超时 / 无 `createInnerAudioContext` / 未知 key 都静默释放，不弹错、不阻断任务；`tune()` 调 `wx.setInnerAudioOption({ obeyMuteSwitch: false, mixWithOther: true, speakerOn: true })`，`volume = 1`，与 ADR-022 听写播报一致。
+  3. **写作业页（homework.js）**：新增 `speak(key)`（听写正在播词时先 `pauseDict()` 再说话，避免两路声音叠在一起）；`playClip` 开头 `voice.stop()`（点「开始听写 / 重播这个词」后由词音频接管）。
+     - `beginStep(idx, quiet)`：非静默时按情况说 `start_first`（第一步）/ `start_next`（接着来）/ `start_last`（只剩最后一步）/ `need_parent`（要家长看、签字、读词的步骤改说请家长）；`skipStep` 说 `skip_step` 后以 `quiet=true` 换到下一步（不重复报开始）。
+     - `doneStep` → `done_step`；`showSummary` → `summary`；`restNow` → `rest`；`resumeFromRest` → `resume_rest`（若听写自动续播则不叠这句）；`pauseAndLeave` → `pause_leave`；`callParent` → `called_parent`；`moreTwo` → `more_2min`。
+     - `tick`：`elapsed === 300` → `mid_5`；`elapsed === 600` → `mid_10`；剩余 ≤60 秒且步骤 >2 分钟 → `nearly_done`（**先于** 5 分钟判断：6 分钟步骤同一时刻只说「收个尾」）；到点 → `timeup`；`moreTwo` 重置收尾提醒并在延长后的最后 1 分钟再提醒。每项每步最多一次（`spokenMid5 / spokenMid10 / spokenNear`），`beginStep` 重置。
+  4. **专注页（focus.js）**：`onLoad` / `reset` → `focus_setup`；`selectMin` → `min_10` / `min_15`；`start` → `focus_start`；`pause` → `focus_pause`；`resume` 与「离开超 1 分钟回来选继续」→ `focus_resume`（选先停一下 → `focus_pause`）；`moreTwo` → `more_2min`；`finish` → `focus_done`；`leaveEarly` → `pause_leave`；`tick` 同样有 `mid_5`（300 秒）/ `mid_10`（600 秒）/ `nearly_done`（剩 60 秒）/ `timeup`，`moreTwo` 重置收尾提醒。
+  5. **冷静角（calm.js）**：`onLoad` → `calm_welcome`；`chooseEmotion` → `calm_breath`；`startThings` → `calm_thing`；`goAsk` → `calm_ask`；`finishBack` → `calm_back`；`finishParent` → `calm_parent`。
+  6. **我的星星（stars.js）**：`wantReward` 星星不够 → `reward_short`；申请成功 / 已在等确认 → `reward_ok`。
+  7. **不做语音的点击**：底部导航、纯跳转按钮（回到今日、去看看我的星星）与家长入口保持安静；点今日任务卡由进入写作业页的第一句承担；点「做一段专注练习 / 开始」由专注页首句承担；点「我需要冷静一下」由冷静角欢迎承担。
+  8. **防回归**：`scripts/check-project.js` 新增 5c 段——31 个语音点文件齐全且 ≥400B、文案过禁用词、调用的字面量语音点必须存在、每个语音点必须有页面在用；`scripts/test-voice.js` 新增 18 条用例；`scripts/test-dictation.js` 断言按 `/audio/dict/` 过滤，并新增「进入听写步骤先播开始鼓励、开始听写后词音频接管、听写中叫家长先暂停听写」。
+- 影响：新增 `content/scripts/build_voice_audio.py`、`miniprogram/utils/voice.js`、`miniprogram/data/voice-audio.js`、`miniprogram/audio/voice/*.m4a`（31）、`miniprogram/scripts/test-voice.js`；修改 `pages/child/{homework/homework.js, focus/focus.js, calm/calm.js, stars/stars.js}`、`scripts/check-project.js`、`scripts/test-dictation.js`、`README.md`、`miniprogram/README.md`。
+- 验证：`check-project.js` ALL PASS（181 事件 / 681 class）；`test-voice.js` **18/18**；`test-dictation.js` 10/10；`test-planner.js` 22/22；`smoke-pages.js` 10/10；`validate_content.py` ALL PASS；31 个语音 m4a 全部 `afconvert` 解码通过且非静音；主包 2,046,994 字节（1.95 MiB）< 2 MiB。
+- 未覆盖 / 风险：本机无微信开发者工具与真机，语音真机出声、静音开关、连续点击切换、与听写播报交替、后台/来电中断均未实测；语音为 `Ting-Ting` 离线合成、非真人录音，多音字个别可能读不准；音频占主包约 160 KB，主包余量已不多（再增功能需先挪资源或删减音频）。

@@ -1,5 +1,6 @@
 // 孩子端 · 冷静角（一键可达；不追问、不评价、不扣星、不记不良行为）
 const store = require('../../../utils/store.js');
+const voice = require('../../../utils/voice.js');
 
 const EMOTIONS = [
     { key: 'angry', label: '生气' },
@@ -40,6 +41,8 @@ Page({
         this.saved = false;
         this.breathTimer = null;
         this.thingsTimer = null;
+        // 语音交互：进冷静角先轻声说一句（不催、不追问）
+        voice.say('calm_welcome');
     },
 
     onShow() {
@@ -73,6 +76,7 @@ Page({
         const emotions = this.data.emotions.map((x) => ({ key: x.key, label: x.label, active: x.label === label }));
         this.setData({ selectedEmotion: label, emotions: emotions, step: 'breath', breathRound: 1, breathPhase: '吸气', breathHint: '跟着圆圈，轻轻吸气' });
         this.startBreath();
+        voice.say('calm_breath');
     },
 
     startBreath() {
@@ -113,6 +117,7 @@ Page({
         this.thingsStarted = true;
         this.setData({ step: 'things', thingsLeft: 30 });
         this.runThings();
+        voice.say('calm_thing');
     },
 
     runThings() {
@@ -144,6 +149,7 @@ Page({
 
     goAsk() {
         this.setData({ step: 'ask' });
+        voice.say('calm_ask');
     },
 
     saveLog(choice) {
@@ -168,12 +174,14 @@ Page({
     finishBack() {
         this.stopTimers();
         this.saveLog('back');
+        voice.say('calm_back');
         this.close();
     },
 
     finishParent() {
         this.stopTimers();
         this.saveLog('parent');
+        voice.say('calm_parent');
         this.close();
     },
 

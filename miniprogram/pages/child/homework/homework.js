@@ -4,6 +4,7 @@ const store = require('../../../utils/store.js');
 const dateUtil = require('../../../utils/date.js');
 const fb = require('../../../utils/feedback.js');
 const dictAudio = require('../../../data/dict-audio.js');
+const voice = require('../../../utils/voice.js');
 
 const VERIFY_TIPS = {
     parent_read: '这一步要请爸爸妈妈来读词',
@@ -81,6 +82,9 @@ Page({
         this.dictLeft = 0;
         this.dictBroken = false;
         this.dictResumeAfterRest = false;
+        this.spokenMid5 = false;    // 语音鼓励：这一步的 5 分钟提醒是否说过
+        this.spokenMid10 = false;   // 10 分钟提醒
+        this.spokenNear = false;    // 结束前 1 分钟提醒
         this.runtime = { startAt: Date.now(), pauses: 0, calledParent: 0, activeSeconds: 0, doneCount: 0, stars: 0, estBank: 0 };
         this.init();
     },
@@ -151,7 +155,7 @@ Page({
         this.beginStep(startIdx);
     },
 
-    beginStep(idx) {
+    beginStep(idx, quiet) {
         this.stopTimer();
         this.stopDictTimer();
         this.stopClip();
@@ -162,6 +166,9 @@ Page({
         const step = this.steps[idx];
         this.currentIdx = idx;
         this.elapsed = 0;
+        this.spokenMid5 = false;
+        this.spokenMid10 = false;
+        this.spokenNear = false;
         this.targetSec = Math.max(60, (step.est_min || 1) * 60);
 
         let prevMin = 0;
@@ -214,7 +221,21 @@ Page({
             dict: dict,
             dictHint: '',
         });
+        // 语音交互：进入一步先说话（要家长帮忙的步骤先说请家长；放一放跳过的那一步由「跳步」自己说话）
+        if (!quiet) {
+            const remaining = this.steps.filter((s) => s.status !== 'done').length;
+            const startKey = parentTip
+                ? 'need_parent'
+                : (remaining <= 1 ? 'start_last' : (doneBefore === 0 ? 'start_first' : 'start_next'));
+            this.speak(startKey);
+        }
         this.startTimer();
+    },
+
+    // 说一句鼓励语音；若听写播报正在读词，先暂停听写，避免两路声音叠在一起
+    speak(key) {
+        if (this.isDictPlaying()) this.pauseDict();
+        return voice.say(key);
     },
 
     // ---------- 听写播报（离线音频：逐词读两遍） ----------
@@ -413,6 +434,7 @@ Page({
         const silent = !!(opts && opts.silent);
         const optional = !!(opts && opts.optional);
         this.stopClip();
+        voice.stop();   // 听写播报开始：先停掉鼓励语音，同一时间只留一路声音
         if (!src || typeof wx.createInnerAudioContext !== 'function') return false;
         tuneAudio();
         let ctx;
@@ -507,15 +529,34 @@ Page({
         if (this.elapsed >= this.targetSec && !this.data.askedMore && this.data.mode === 'work' && !this.data.resting) {
             this.stopTimer();
             this.setData({ clockText: clockText, elapsedMin: mm, askedMore: true });
+            this.speak('timeup');
             return;
         }
         this.setData({ clockText: clockText, elapsedMin: mm });
+        if (this.data.mode !== 'work' || this.data.resting) return;
+
+        // 语音鼓励：结束前 1 分钟（优先，不跟 5 分钟提醒撞在一起）、做了 5 分钟、做了 10 分钟
+        const left = this.targetSec - this.elapsed;
+        if (left <= 60 && left > 0 && this.targetSec > 120 && !this.spokenNear) {
+            this.spokenNear = true;
+            this.speak('nearly_done');
+            return;
+        }
+        if (this.elapsed === 300 && !this.spokenMid5) {
+            this.spokenMid5 = true;
+            this.speak('mid_5');
+        } else if (this.elapsed === 600 && !this.spokenMid10) {
+            this.spokenMid10 = true;
+            this.speak('mid_10');
+        }
     },
 
     moreTwo() {
         this.targetSec = Math.max(this.targetSec, this.elapsed) + 120;
+        this.spokenNear = false;   // 再 2 分钟：结束前 1 分钟再提醒一次
         this.setData({ askedMore: false });
         this.startTimer();
+        this.speak('more_2min');
     },
 
     restNow() {
@@ -525,6 +566,7 @@ Page({
             this.pauseDict();
         }
         this.setData({ askedMore: false, resting: true });
+        this.speak('rest');
     },
 
     resumeFromRest() {
@@ -533,8 +575,12 @@ Page({
         this.startTimer();
         if (this.dictResumeAfterRest) {
             this.dictResumeAfterRest = false;
-            if (this.data.dict.stage === 'paused') this.playWord();
+            if (this.data.dict.stage === 'paused') {
+                this.playWord();   // 听写自动接着播当前词：词的声音本身就是反馈，不再叠一句
+                return;
+            }
         }
+        voice.say('resume_rest');
     },
 
     doneStep() {
@@ -582,6 +628,7 @@ Page({
         const hasNext = this.steps.some((s, i) => i > idx && s.status !== 'done');
         fbData.nextLabel = hasNext ? '下一步' : '看看今天的小结';
         this.setData({ mode: 'feedback', feedback: fbData });
+        this.speak('done_step');
         this.feedbackTimer = setTimeout(() => {
             this.feedbackTimer = null;
             if (this.data.mode === 'feedback') this.nextStep();
@@ -630,13 +677,16 @@ Page({
             wx.showToast({ title: '这一步先留到下次，先回今日吧', icon: 'none' });
             return;
         }
-        this.beginStep(next);
+        // 「放一放」这一步由 skip_step 说话，换到的新一步不再重复报开始
+        voice.say('skip_step');
+        this.beginStep(next, true);
     },
 
     callParent() {
         this.runtime.calledParent += 1;
         this.setData({ calledParent: true });
         wx.showToast({ title: '已经叫啦，等一等爸爸妈妈', icon: 'none' });
+        this.speak('called_parent');
     },
 
     toggleWords() {
@@ -655,6 +705,7 @@ Page({
         this.recordSession(true);
         this.recorded = true;
         this.finished = true;
+        voice.say('pause_leave');
         wx.showToast({ title: '进度留着，想继续时再回来', icon: 'none' });
         setTimeout(() => {
             wx.navigateBack({
@@ -720,6 +771,7 @@ Page({
                 starsText: starsText,
             },
         });
+        voice.say('summary');
     },
 
     backToday() {
