@@ -147,7 +147,7 @@ check('周六 21:00 录入：默认全部从明天（12-27）排起', function (
 });
 
 // 6. 改选听写 + 勾词
-check('改选听写：默认勾 10 个词（5+5）生成 2 步各 6 分钟；词全部来自已签词语表；少于 5 个不生成步骤', function () {
+check('改选听写：默认勾 10 个词（5+5）生成 2 步各 6 分钟；词全部来自已签词语表；勾 2 个词也生成 1 步、清空才不出步', function () {
     const st = store.defaultState();
     const draft = planner.createDraft(parsed, NOW_1620, st);
     draft.choice = '听写';
@@ -165,11 +165,18 @@ check('改选听写：默认勾 10 个词（5+5）生成 2 步各 6 分钟；词
         s.words.forEach(function (w) { assert.ok(pool.indexOf(w) >= 0, '词不在词语表: ' + w); });
     });
     const rc = draft.items[0];
+    // 词表不限数量：只勾 2 个词也生成 1 步（2 个词）
     draft.dictWordsByUid[rc.uid] = ['妈妈', '他们'];
     planner.recalc(draft, NOW_1620, st);
+    let dict2 = draft.steps.filter(function (s) { return s.task_kind === 'dictation'; });
+    assert.strictEqual(dict2.length, 1);
+    assert.strictEqual(dict2[0].words.length, 2);
+    // 清空选词后才不生成听写步骤，并给出提示
+    draft.dictWordsByUid[rc.uid] = [];
+    planner.recalc(draft, NOW_1620, st);
     assert.strictEqual(draft.steps.filter(function (s) { return s.task_kind === 'dictation'; }).length, 0);
-    assert.ok(/勾选 5～10 个词/.test(draft.summary.note), draft.summary.note);
-    assert.ok(/勾选 5～10 个词/.test(draft.summary.note), draft.summary.note);
+    assert.ok(draft.gapNote.indexOf('至少 1 个') >= 0, draft.gapNote);
+    assert.ok(/至少 1 个/.test(draft.summary.note), draft.summary.note);
 });
 
 // 7. 抄写换词
@@ -355,14 +362,23 @@ check('家长改动保留：改期与移除后，换词 / 切换抄写听写再�
     const kept2 = d.steps.filter(function (s) { return s.title_child === first.title_child; })[0];
     assert.ok(kept2, '原步骤应重新生成');
     assert.strictEqual(kept2.scheduled_date, '2026-12-27', '手动日期跨切换保留');
-    // 停在听写且不足 5 词：提示保留在 gapNote（供确认页展示）
+    // 停在听写：只留 4 个词仍生成 1 步；清空选词才不出步，提示保留在 gapNote（供确认页展示）
     const d2 = planner.createDraft(parseMessage(WANG_MSG, { today: TODAY }), NOW_1620, st);
     d2.choice = '听写';
     const rc = d2.items.filter(function (i) { return i.tpl === 'review_choice'; })[0];
     d2.dictWordsByUid[rc.uid] = d2.dictWordsByUid[rc.uid].slice(0, 4);
     planner.recalc(d2, NOW_1620, st);
+    const d2dict = d2.steps.filter(function (s) { return s.task_kind === 'dictation'; });
+    assert.strictEqual(d2dict.length, 1);
+    assert.strictEqual(d2dict[0].words.length, 4);
+    d2.dictWordsByUid[rc.uid] = [];
+    planner.recalc(d2, NOW_1620, st);
     assert.strictEqual(d2.steps.filter(function (s) { return s.task_kind === 'dictation'; }).length, 0);
-    assert.ok(d2.gapNote.indexOf('5～10') >= 0, d2.gapNote);
+    assert.ok(d2.gapNote.indexOf('至少 1 个') >= 0, d2.gapNote);
+    // 改日期后 gapNote 不被清空
+    const other = d2.steps[0];
+    planner.setStepDate(d2, other.id, '2026-12-27');
+    assert.ok(d2.gapNote.indexOf('至少 1 个') >= 0, 'setStepDate 后仍保留 gapNote');
 });
 
 // 18. 只留最小必做
@@ -393,6 +409,66 @@ check('只留最小必做：抄写每单元 1 组 4 词、朗读只读第 1 单�
     assert.strictEqual(dd.length, 1);
     assert.strictEqual(dd[0].words.length, 5);
     assert.strictEqual(d2.steps.filter(function (s) { return s.task_kind === 'read'; }).length, 1);
+});
+
+// 21. 词表不限数量（抄写 / 听写）
+check('词表不限数量：抄写第 1 单元选 20 词（5 组）、选 1 词（1 组）；听写 20 词（4 组）、1 词（1 步）；清空才不出步', function () {
+    const st = store.defaultState();
+    const d = planner.createDraft(parsed, NOW_1620, st);
+    const pool = zlib.wordsInUnits([1]).map(function (w) { return w.word; });
+    assert.ok(pool.length >= 25, '第 1 单元词量 ' + pool.length);
+    // 抄写：第 1 单元 20 个词 → 5 组，不被 12 词 / 5 组截断
+    d.copyWords[1] = pool.slice(0, 20);
+    planner.recalc(d, NOW_1620, st);
+    let copyU1 = d.steps.filter(function (s) { return s.task_kind === 'copy' && s.title_child.indexOf('第 1 单元') >= 0; });
+    assert.strictEqual(copyU1.length, 5);
+    assert.strictEqual(copyU1.reduce(function (a, s) { return a + s.words.length; }, 0), 20);
+    // 每个单元都只留 1 个词也各生成 1 组
+    d.copyWords[1] = [pool[0]];
+    d.copyWords[2] = [pool[10]];
+    planner.recalc(d, NOW_1620, st);
+    copyU1 = d.steps.filter(function (s) { return s.task_kind === 'copy'; });
+    assert.strictEqual(copyU1.length, 2);
+    assert.ok(copyU1.every(function (s) { return s.words.length === 1; }));
+    // 清空第 1 单元：该单元不生成抄写步骤
+    d.copyWords[1] = [];
+    d.copyWords[2] = pool.slice(0, 8);
+    planner.recalc(d, NOW_1620, st);
+    assert.strictEqual(d.steps.filter(function (s) { return s.task_kind === 'copy' && s.title_child.indexOf('第 1 单元') >= 0; }).length, 0);
+    assert.ok(d.steps.some(function (s) { return s.task_kind === 'copy' && s.title_child.indexOf('第 2 单元') >= 0; }));
+    // 听写：选 20 个词 → 4 组 5 词，不被 10 个截断
+    d.choice = '听写';
+    const rc = d.items.filter(function (i) { return i.tpl === 'review_choice'; })[0];
+    d.dictWordsByUid[rc.uid] = pool.slice(0, 20);
+    planner.recalc(d, NOW_1620, st);
+    let dict = d.steps.filter(function (s) { return s.task_kind === 'dictation'; });
+    assert.strictEqual(dict.length, 4);
+    assert.strictEqual(dict.reduce(function (a, s) { return a + s.words.length; }, 0), 20);
+    // 只勾 1 个词也生成 1 步
+    d.dictWordsByUid[rc.uid] = [pool[0]];
+    planner.recalc(d, NOW_1620, st);
+    dict = d.steps.filter(function (s) { return s.task_kind === 'dictation'; });
+    assert.strictEqual(dict.length, 1);
+    assert.strictEqual(dict[0].words.length, 1);
+    // 清空 → 0 步 + 提示
+    d.dictWordsByUid[rc.uid] = [];
+    planner.recalc(d, NOW_1620, st);
+    assert.strictEqual(d.steps.filter(function (s) { return s.task_kind === 'dictation'; }).length, 0);
+    assert.ok(d.gapNote.indexOf('至少 1 个') >= 0, d.gapNote);
+
+    // 直接构造模板（copy / dictation）也不设 12 / 10 上限
+    const fakeCopy = { uid: 'fx1', item_kind: 'study', tpl: 'copy', subject: '语文', scope: { kind: 'unit', units: [1] }, quantity: 20 };
+    const copySteps = planner._internal.buildItemSteps(fakeCopy, { copyWords: {}, dictWordsByUid: {} }, { slowWriting: false });
+    assert.strictEqual(copySteps.length, 5);
+    assert.strictEqual(copySteps.reduce(function (a, s) { return a + s.words.length; }, 0), 20);
+    const fakeDict = { uid: 'fx2', item_kind: 'study', tpl: 'dictation', subject: '语文', scope: { kind: 'unit', units: [1] }, quantity: 25 };
+    const dictSteps = planner._internal.buildItemSteps(fakeDict, { copyWords: {}, dictWordsByUid: { fx2: pool.slice(0, 25) } }, { slowWriting: false });
+    assert.strictEqual(dictSteps.length, 5);
+    assert.strictEqual(dictSteps.reduce(function (a, s) { return a + s.words.length; }, 0), 25);
+    // 模板默认选词也不再截断到 10 个（quantity 25 的听写模板）
+    const st3 = store.defaultState();
+    const manual = planner.createManualDraft('dictation', NOW_1620, st3);
+    assert.ok(manual.dictWordsByUid[manual.items[0].uid].length <= 5, '无范围模板不带词表默认 5 词以内');
 });
 
 const failed = checks.filter(function (c) { return !c.ok; });

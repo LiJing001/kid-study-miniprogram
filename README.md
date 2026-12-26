@@ -35,9 +35,9 @@
 - **小程序工程（2026-12-26 晚，本地存储版 v0.1）**：`miniprogram/` 原生微信小程序已搭好并自检通过（见 `miniprogram/README.md`、ADR-018）。
   - 数据只存本机（`wx.setStorageSync('wb_state_v1')`、草稿 `wb_draft_v1`），不接云服务、不调 `wx.login`；家长端与孩子端同一台设备通过 4 位口令切换。
   - 14 页：入口 `index`；孩子端 `today / homework（写作业模式整页）/ focus / calm / stars / me`；家长端 `overview / plan / input / confirm / board / content / tools`。
-  - 云端大模型解析改为**本地确定性规则引擎**（`utils/parser.js` 三类分拣 + `utils/planner.js` 拆步/容量/排期/commit）：预处理去打码、`raw_quote` 可定位、低置信最多 1 问、12 类手动模板、抄写↔听写、选词只取已签词语表、听写不足 5 词不出步、可选准备、20:30 后默认明天、超量顺延、手动改期/移除/最小必做在重算后保留。
+  - 云端大模型解析改为**本地确定性规则引擎**（`utils/parser.js` 三类分拣 + `utils/planner.js` 拆步/容量/排期/commit）：预处理去打码、`raw_quote` 可定位、低置信最多 1 问、12 类手动模板、抄写↔听写、选词只取已签词语表且**不设数量上限**（抄写/听写勾至少 1 个词就出步、清空才不出步并提示；面板可全选/全不选）、可选准备、20:30 后默认明天、超量顺延、手动改期/移除/最小必做在重算后保留；`wx.showModal` 按钮文案限 4 字内（避免弹窗失败像没反应）。
   - 识字表 / 写字表签字可在小程序「内容」页本机点「签字确认 / 撤回」放行孩子端查表（另与内容台账的聊天签字并行，尚未互通）。
-  - 自检：`check-project.js` ALL PASS（页面四件套 / JSON / WXML / 事件 / class / 孩子端禁用词 0）；`test-planner.js` 20/20；`smoke-pages.js` 8/8（Node 模拟 wx）；`validate_content.py` ALL PASS。
+  - 自检：`check-project.js` ALL PASS（页面四件套 / JSON / WXML / 事件 / class / 孩子端禁用词 0）；`test-planner.js` 21/21；`smoke-pages.js` 8/8（Node 模拟 wx，模拟 showModal 4 字限制）；`validate_content.py` ALL PASS。
   - 统计：已装 `@tencent-ai/workbuddy-analytics@^0.1.4` 并在 `app.js` 的 `App(...)` 前接入（占位符保留）。
   - 应用卡：已创建「小步星球」小程序应用（`wbapp_h0hy6ZF9P1z9Tb5hzQRZ9Z`），**当前未发布**，可在预览面板右上角「分享 / Share」继续试用或绑定发布。
   - 未覆盖：本机未装微信开发者工具 → 未编译/未真机预览；语音、OCR、英语音频、静态题未做（按 1A / M1.5 范围）；奖励暂固定 4 项。

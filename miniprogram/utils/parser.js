@@ -213,7 +213,7 @@ function parseStudy(clause, rawClause, ctx) {
     // B. 复习单元生字词（抄写 / 听写二选一，或只给抄写）
     if (/(复习|巩固|温习)/.test(s) && hasUnits && /(生字词|字词|词语|生字)/.test(s)) {
         const options = [{ mode: '抄写' }];
-        if (/听写/.test(s)) options.push({ mode: '听写', pick_from: 'words', pick_count: '5-10' });
+        if (/听写/.test(s)) options.push({ mode: '听写', pick_from: 'words', pick_count: 'any' });
         const flexible = /自主|可以|可选|也可以|自己|挑选/.test(s) || /听写/.test(s);
         return make({
             subject: '语文',
@@ -624,7 +624,7 @@ function parseMessage(raw, opts) {
         const segScope = extractScope(seg);
         if (/(复习|巩固|温习)/.test(seg) && /(生字词|字词|词语|生字)/.test(seg) && /(抄写|听写)/.test(seg) && segScope.units.length) {
             const options = [{ mode: '抄写' }];
-            if (/听写/.test(seg)) options.push({ mode: '听写', pick_from: 'words', pick_count: '5-10' });
+            if (/听写/.test(seg)) options.push({ mode: '听写', pick_from: 'words', pick_count: 'any' });
             const refUnits = segScope.units;
             const sc = baseScope(refUnits, segScope.lessons);
             sc.targets = ['chars', 'words'];

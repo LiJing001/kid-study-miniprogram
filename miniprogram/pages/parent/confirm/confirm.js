@@ -110,7 +110,7 @@ Page({
             const detailBits = [];
             if (it.scope && it.scope.kind !== 'none') detailBits.push('范围：' + zlib.scopeLabel(it.scope));
             if (it.tpl === 'review_choice') {
-                detailBits.push('老师没写数量 → 给最小建议方案：抄写 每单元 2 组 × 4 词 / 听写 从词表勾 5～10 个词');
+                detailBits.push('老师没写数量 → 先按建议勾好词（抄写每单元 8 个词 / 听写 5 个词），可在「看 / 换词」里随意增减，不设数量上限');
             } else if (it.quantity && it.unit) {
                 detailBits.push('数量：' + it.quantity + ' ' + (it.unit === '全' ? '个词' : it.unit));
             }
@@ -191,7 +191,7 @@ Page({
         let dictInfo = null;
         if (review && modes.indexOf('听写') >= 0) {
             const selected = (d.dictWordsByUid[review.uid] || []).length;
-            dictInfo = { uid: review.uid, count: selected, min: 5, max: 10, enough: selected >= 5 };
+            dictInfo = { uid: review.uid, count: selected, enough: selected > 0 };
         }
         const hasSheets = (d.items || []).some(function (it) { return it.item_kind === 'study' && it.tpl === 'printed_practice'; });
 
@@ -227,7 +227,9 @@ Page({
         let gapNote = d.gapNote || '';
         if (!steps.length && !gapNote) {
             if (d.choice === '听写' && review) {
-                gapNote = '听写要先勾选 5～10 个词，勾够才会生成听写步骤。点上面的「看 / 改听写词」来选。';
+                gapNote = '听写要先在词表里勾上词，勾至少 1 个就会生成听写步骤（数量不限）。点上面的「看 / 改听写词」来选。';
+            } else if (review) {
+                gapNote = '抄写要先在词表里勾上词，勾至少 1 个就会生成抄写步骤（数量不限）。点上面的「看 / 换词」来选。';
             } else if (d.manual) {
                 gapNote = '这个模板还没有生成步骤，请返回重选一个模板。';
             } else {
@@ -328,11 +330,11 @@ Page({
             show: true,
             mode: 'copy',
             title: '换抄写的词',
-            hint: '每个单元至少留 4 个词、最多 12 个词；按 4 个一组抄写。词只从已签字的词语表里取。',
+            hint: '词只从已签字的词语表里取；每个单元想抄几个就勾几个，不限数量，按 4 个一组抄写。',
             groups: groups,
             selectedCount: selectedCount,
             min: 0,
-            max: 12,
+            max: 0,
             itemUid: review ? review.uid : '',
         };
     },
@@ -368,7 +370,7 @@ Page({
             show: true,
             mode: 'dict',
             title: '选听写的词',
-            hint: '从已签字的词语表里选 5～10 个词，只考这些词；听写时家长读词（一个词读一遍，再补一句短句）。',
+            hint: '从已签字的词语表里选词，想听写几个就勾几个，不限数量；听写时家长读词（一个词读一遍，再补一句短句）。',
             groups: [
                 {
                     label: zlib.scopeLabel(scope) + ' 词语',
@@ -383,8 +385,8 @@ Page({
                 },
             ],
             selectedCount: selected.length,
-            min: 5,
-            max: 10,
+            min: 0,
+            max: 0,
             itemUid: itemUid,
         };
     },
@@ -421,32 +423,58 @@ Page({
             const unit = String(e.currentTarget.dataset.unit);
             const arr = (this.draft.copyWords[unit] || []).slice();
             const idx = arr.indexOf(word);
-            if (idx >= 0) {
-                arr.splice(idx, 1);
-            } else {
-                if (arr.length >= 12) {
-                    wx.showToast({ title: '每个单元最多选 12 个词', icon: 'none' });
-                    return;
-                }
-                arr.push(word);
-            }
+            if (idx >= 0) arr.splice(idx, 1);
+            else arr.push(word);
             this.draft.copyWords[unit] = arr;
             this.draft.minimal = false;
         } else if (panel.mode === 'dict') {
             const uid = panel.itemUid;
             const arr = (this.draft.dictWordsByUid[uid] || []).slice();
             const idx = arr.indexOf(word);
-            if (idx >= 0) {
-                arr.splice(idx, 1);
-            } else {
-                if (arr.length >= 10) {
-                    wx.showToast({ title: '最多选 10 个词', icon: 'none' });
-                    return;
-                }
-                arr.push(word);
-            }
+            if (idx >= 0) arr.splice(idx, 1);
+            else arr.push(word);
             this.draft.dictWordsByUid[uid] = arr;
+            this.draft.minimal = false;
         }
+        this.afterWordChange();
+    },
+
+    // 全选 / 全不选（词表不限数量：可以一次全勾上）
+    selectAllWords() {
+        const panel = this.data.wordPanel;
+        if (!panel.show) return;
+        if (panel.mode === 'copy') {
+            panel.groups.forEach((g) => {
+                this.draft.copyWords[String(g.unit)] = g.words.map(function (w) { return w.word; });
+            });
+        } else if (panel.mode === 'dict') {
+            const all = [];
+            panel.groups.forEach(function (g) {
+                g.words.forEach(function (w) {
+                    if (all.indexOf(w.word) < 0) all.push(w.word);
+                });
+            });
+            this.draft.dictWordsByUid[panel.itemUid] = all;
+        }
+        this.draft.minimal = false;
+        this.afterWordChange();
+    },
+
+    clearAllWords() {
+        const panel = this.data.wordPanel;
+        if (!panel.show) return;
+        if (panel.mode === 'copy') {
+            panel.groups.forEach((g) => {
+                this.draft.copyWords[String(g.unit)] = [];
+            });
+        } else if (panel.mode === 'dict') {
+            this.draft.dictWordsByUid[panel.itemUid] = [];
+        }
+        this.draft.minimal = false;
+        this.afterWordChange();
+    },
+
+    afterWordChange() {
         planner.recalc(this.draft, this.now, this.state);
         store.saveDraft(this.draft);
         this.applyView();
@@ -482,7 +510,7 @@ Page({
         wx.showModal({
             title: '只留最小必做',
             content: '每个单元只留 1 组抄写（4 个词）或 5 个听写词；朗读只读第 1 单元；打印练习 1 张。其余这一次先不做，想全做可以再录一次。',
-            confirmText: '只留最小必做',
+            confirmText: '只留必做',
             cancelText: '先不改',
             success: (res) => {
                 if (!res.confirm) return;

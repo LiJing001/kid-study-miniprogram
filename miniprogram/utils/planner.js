@@ -83,13 +83,13 @@ function initWordSelections(draft, state) {
                 units.forEach(function (u) {
                     d = d.concat(defaultWordsForUnit(u, 5));
                 });
-                draft.dictWordsByUid[it.uid] = d.slice(0, 10);
+                draft.dictWordsByUid[it.uid] = d;
             }
         } else if (it.tpl === 'dictation') {
             if (!draft.dictWordsByUid[it.uid]) {
                 const pool = uniqueWords(poolForScope(it.scope)).map(function (p) { return p.word; });
                 const want = it.quantity && it.quantity > 0 ? it.quantity : 5;
-                draft.dictWordsByUid[it.uid] = pool.slice(0, Math.min(Math.max(want, Math.min(5, pool.length)), 10, pool.length));
+                draft.dictWordsByUid[it.uid] = pool.slice(0, Math.min(Math.max(want, 1), pool.length));
             }
         }
     });
@@ -98,8 +98,8 @@ function initWordSelections(draft, state) {
 function resolveDictWords(draft, item) {
     const pool = uniqueWords(poolForScope(item.scope)).map(function (p) { return p.word; });
     const picked = (draft.dictWordsByUid && draft.dictWordsByUid[item.uid]) || [];
-    if (!pool.length) return picked.slice(0, 10);
-    return picked.filter(function (w) { return pool.indexOf(w) >= 0; }).slice(0, 10);
+    if (!pool.length) return picked.slice();
+    return picked.filter(function (w) { return pool.indexOf(w) >= 0; });
 }
 
 // ---------- 单个学习项的步骤模板 ----------
@@ -122,8 +122,9 @@ function buildItemSteps(item, draft, profile) {
         const modes = (item.options || []).map(function (o) { return o.mode; });
         const choice = modes.indexOf('听写') >= 0 && draft.choice === '听写' ? '听写' : '抄写';
         if (choice === '听写') {
-            const picked = resolveDictWords(draft, item);
-            if (picked.length < 5) return steps; // 听写须先勾 5～10 个词，勾够才生成步骤
+            let picked = resolveDictWords(draft, item);
+            if (draft.minimal && picked.length > 5) picked = picked.slice(0, 5);
+            if (!picked.length) return steps; // 词表不限数量：勾至少 1 个词就生成听写步骤（「只留最小必做」除外）
             const groups = chunk(picked, 5);
             groups.forEach(function (g, i) {
                 push({
@@ -139,7 +140,9 @@ function buildItemSteps(item, draft, profile) {
         } else {
             units.forEach(function (u) {
                 let words = draft.copyWords[u];
-                if (!words || !words.length) words = defaultWordsForUnit(u, 8);
+                if (words === undefined || words === null) words = defaultWordsForUnit(u, 8);
+                if (draft.minimal && words.length > 4) words = words.slice(0, 4);
+                if (!words.length) return; // 词表不限数量：该单元没勾词就不生成抄写步骤
                 const groups = chunk(words, 4);
                 groups.forEach(function (g, i) {
                     push({
@@ -161,8 +164,8 @@ function buildItemSteps(item, draft, profile) {
         const pool = uniqueWords(poolForScope(item.scope)).map(function (p) { return p.word; });
         if (pool.length) {
             let want = item.quantity && item.quantity > 0 ? item.quantity : Math.min(pool.length, 8);
-            want = Math.max(1, Math.min(want, 12, pool.length));
-            const groups = chunk(pool.slice(0, want), 4).slice(0, 5);
+            want = Math.max(1, Math.min(want, pool.length));
+            const groups = chunk(pool.slice(0, want), 4);
             groups.forEach(function (g, i) {
                 push({
                     title_child: '抄写' + label + ' 词语 第 ' + (i + 1) + ' 组（' + g.length + ' 个，抄 1 遍）',
@@ -187,9 +190,10 @@ function buildItemSteps(item, draft, profile) {
     }
 
     if (tpl === 'dictation') {
-        const picked = resolveDictWords(draft, item);
+        let picked = resolveDictWords(draft, item);
         const hasPool = uniqueWords(poolForScope(item.scope)).length > 0;
-        if (hasPool && picked.length < 5) return steps; // 勾够 5～10 个词才生成步骤
+        if (draft.minimal && picked.length > 5) picked = picked.slice(0, 5);
+        if (hasPool && !picked.length) return steps; // 词表不限数量：勾至少 1 个词就生成听写步骤
         if (picked.length) {
             const groups = chunk(picked, 5);
             groups.forEach(function (g, i) {
@@ -662,10 +666,16 @@ function recalc(draft, now, state) {
     draft.tables = buildTables(draft.items, contentSign);
     draft.wordPools = buildWordPools(draft.tables);
     draft.gapNote = '';
-    const needDict = draft.choice === '听写' && (draft.items || []).some(function (it) { return it.tpl === 'review_choice' && it.item_kind === 'study'; });
+    const hasReview = (draft.items || []).some(function (it) { return it.tpl === 'review_choice' && it.item_kind === 'study'; });
+    const needDict = draft.choice === '听写' && hasReview;
     const hasDictStep = steps.some(function (s) { return s.task_kind === 'dictation'; });
     if (needDict && !hasDictStep) {
-        draft.gapNote = '听写要先在下面的词表里勾选 5～10 个词，勾够才会生成听写步骤';
+        draft.gapNote = '听写要先在词表里勾上词，勾至少 1 个就会生成听写步骤（数量不限）';
+    }
+    const needCopy = draft.choice !== '听写' && hasReview;
+    const hasCopyStep = steps.some(function (s) { return s.task_kind === 'copy'; });
+    if (needCopy && !hasCopyStep) {
+        draft.gapNote = '抄写要先在词表里勾上词，勾至少 1 个就会生成抄写步骤（数量不限）';
     }
     summarize(draft);
     return draft;
@@ -710,7 +720,7 @@ function createDraft(parsed, now, state) {
 function createManualDraft(templateKey, now, state) {
     const t = templateByKey(templateKey) || TEMPLATES[0];
     const scope = t.scope ? { kind: t.scope.kind, units: t.scope.units || [], lessons: t.scope.lessons || [], targets: ['chars', 'words'] } : { kind: 'none', units: [], lessons: [], targets: [] };
-    const options = t.tpl === 'review_choice' ? [{ mode: '抄写' }, { mode: '听写', pick_from: 'words', pick_count: '5-10' }] : [];
+    const options = t.tpl === 'review_choice' ? [{ mode: '抄写' }, { mode: '听写', pick_from: 'words', pick_count: 'any' }] : [];
     const item = {
         uid: 'it1',
         item_kind: 'study',
@@ -758,7 +768,6 @@ function setStepDate(draft, stepId, dateStr) {
         draft.dateLocks[stepKey(hit)] = dateStr;
     }
     summarize(draft);
-    draft.gapNote = '';
     return hit;
 }
 

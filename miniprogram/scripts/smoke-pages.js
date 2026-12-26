@@ -6,7 +6,7 @@ const path = require('path');
 
 // ---------- wx 模拟 ----------
 const storage = {};
-const calls = { toast: [], modal: [], nav: [], clipboard: [] };
+const calls = { toast: [], modal: [], nav: [], clipboard: [], modalFails: [] };
 let modalConfirm = true;
 
 global.wx = {
@@ -15,6 +15,15 @@ global.wx = {
     removeStorageSync: function (k) { delete storage[k]; },
     showToast: function (o) { calls.toast.push(o.title || ''); },
     showModal: function (o) {
+        // 模拟微信限制：confirmText / cancelText 最多 4 个汉字，超了 showModal 直接失败（按钮像没反应）
+        const bad = [];
+        if (o.confirmText && Array.from(String(o.confirmText)).length > 4) bad.push('confirmText=' + o.confirmText);
+        if (o.cancelText && Array.from(String(o.cancelText)).length > 4) bad.push('cancelText=' + o.cancelText);
+        if (bad.length) {
+            calls.modalFails.push((o.title || '') + ' → ' + bad.join('、'));
+            if (typeof o.fail === 'function') o.fail({ errMsg: 'showModal:fail ' + bad.join('、') });
+            return;
+        }
         calls.modal.push({ title: o.title, content: o.content });
         if (typeof o.success === 'function') o.success({ confirm: modalConfirm, cancel: !modalConfirm });
     },
@@ -117,7 +126,7 @@ step('确认页：构建视图（3 学习项 + 1 家长准备 + 2 提醒 + 6 步
     assert.ok(page.data.summaryNote.indexOf('其余 1 步顺延到明天') >= 0, page.data.summaryNote);
 });
 
-step('确认页：切到听写 → 2 步听写（家长读词）；取消几个词凑不够 5 个 → 听写步骤消失并给提示', function () {
+step('确认页：切到听写 → 2 步听写（家长读词）；留 4 个词仍 1 步、清空选词才消失并给提示', function () {
     resetDraft();
     const page = loadPage('pages/parent/confirm/confirm.js');
     page.onLoad({});
@@ -139,9 +148,16 @@ step('确认页：切到听写 → 2 步听写（家长读词）；取消几个�
     const needDrop = checked.length - 4;
     for (let i = 0; i < needDrop; i++) page.toggleWord(tap({ word: checked[i].word, unit: '' }));
     assert.strictEqual(page.data.wordPanel.selectedCount, 4);
+    // 词表不限数量：只剩 4 个词也生成 1 步听写（4 个词）
     dictSteps = page.data.steps.filter(function (s) { return s.verifyLabel === '家长读词'; });
-    assert.strictEqual(dictSteps.length, 0, '不足 5 个词不生成听写步骤');
-    assert.ok(page.data.gapNote.indexOf('5～10') >= 0, page.data.gapNote);
+    assert.strictEqual(dictSteps.length, 1, '4 个词应生成 1 步听写');
+    assert.strictEqual(dictSteps[0].wordsText.split('、').length, 4);
+    // 再把剩下 4 个也取消 → 清空选词才不出听写步骤，并给提示
+    const rest = page.data.wordPanel.groups[0].words.filter(function (w) { return w.checked; });
+    rest.forEach(function (w) { page.toggleWord(tap({ word: w.word, unit: '' })); });
+    assert.strictEqual(page.data.wordPanel.selectedCount, 0);
+    assert.strictEqual(page.data.steps.filter(function (s) { return s.verifyLabel === '家长读词'; }).length, 0, '清空选词后不生成听写步骤');
+    assert.ok(page.data.gapNote.indexOf('至少 1 个') >= 0, page.data.gapNote);
 
     // 切回抄写
     page.closeWordPanel();
@@ -166,8 +182,22 @@ step('确认页：打开抄写词面板并换词，步骤跟着重算', function
     // 再点回来
     page.toggleWord(tap({ word: target, unit: g.unit }));
     assert.strictEqual(page.data.wordPanel.groups[0].words[0].checked, true);
+    // 词表不限数量：全选后已选远超 12 个，抄写步骤跟着变多
+    page.selectAllWords();
+    const allCount = page.data.wordPanel.selectedCount;
+    assert.ok(allCount > 12, '抄写选词应不限数量，全选后已选 ' + allCount + ' 个');
     page.closeWordPanel();
     assert.strictEqual(page.data.wordPanel.show, false);
+    let copySteps = page.data.steps.filter(function (s) { return s.title.indexOf('抄写') === 0; });
+    assert.ok(copySteps.length > 6, '全选后抄写步骤应变多：' + copySteps.length);
+    assert.ok(copySteps.every(function (s) { return /（\d+ 个，抄 1 遍）$/.test(s.title); }), '每步最多 4 个词一组');
+    // 全不选 → 抄写步骤消失并提示
+    page.openCopyPanel();
+    page.clearAllWords();
+    assert.strictEqual(page.data.wordPanel.selectedCount, 0);
+    page.closeWordPanel();
+    assert.strictEqual(page.data.steps.filter(function (s) { return s.title.indexOf('抄写') === 0; }).length, 0);
+    assert.ok(page.data.gapNote.indexOf('至少 1 个') >= 0, page.data.gapNote);
 });
 
 step('确认页：改一步日期到明天 + 移除一步（重算后仍保留改动）+ 只留最小必做', function () {
@@ -351,4 +381,8 @@ step('工具页：改档案、改口令、导出、清空', function () {
 
 const passed = results.filter(function (r) { return r.ok; }).length;
 console.log('\n' + passed + '/' + results.length + ' 通过');
+if (calls.modalFails.length) {
+    console.log('FAIL  showModal 按钮文案超过 4 个字（真机上弹窗会失败）：' + calls.modalFails.join(' | '));
+    process.exit(1);
+}
 if (passed !== results.length) process.exit(1);

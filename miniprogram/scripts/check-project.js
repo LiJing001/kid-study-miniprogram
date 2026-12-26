@@ -190,6 +190,21 @@ walk(childDir, []).forEach(function (f) {
     });
 });
 
+// ---------- 5b. showModal 按钮文案长度 ----------
+// 微信限制 confirmText / cancelText 最多 4 个汉字；超过 4 个字 showModal 会直接失败，用户会觉得按钮没反应
+walk(path.join(ROOT, 'pages'), []).forEach(function (f) {
+    if (!f.endsWith('.js')) return;
+    const rel = path.relative(ROOT, f);
+    const js = stripJsComments(read(f));
+    const re = /\b(confirmText|cancelText)\s*:\s*(['"])([^'"]*)\2/g;
+    let m;
+    while ((m = re.exec(js))) {
+        const text = m[3].trim();
+        const len = Array.from(text).length;
+        if (len > 4) err('showModal 按钮文案超过 4 个字（弹窗会失败）：' + rel + ' → ' + m[1] + " '" + text + "'（" + len + ' 字）');
+    }
+});
+
 // ---------- 6. 汇总 ----------
 console.log('检查结果：页面 ' + stat.pages + ' 个 / JSON ' + stat.json + ' 个 / WXSS ' + stat.wxss + ' 个 / 事件绑定 ' + stat.handlers + ' 处 / 静态 class ' + stat.classes + ' 个');
 if (warnings.length) {

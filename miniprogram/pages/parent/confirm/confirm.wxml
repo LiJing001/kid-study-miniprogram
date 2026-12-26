@@ -133,16 +133,16 @@
                             <text class="chip" wx:for="{{item.words}}" wx:for-item="w" wx:key="*this">{{w}}</text>
                         </view>
                     </view>
-                    <text class="tiny">词语表来自已签字内容；每个单元最多 12 个词。</text>
+                    <text class="tiny">词语表来自已签字内容；每个单元想抄几个就勾几个，不限数量。</text>
                 </block>
 
                 <!-- 听写：选词入口 -->
                 <block wx:if="{{dictInfo}}">
                     <view class="divider"></view>
                     <view class="row-between">
-                        <view>
-                            <text class="small">听写词：已勾 {{dictInfo.count}} / 最多 {{dictInfo.max}} 个</text>
-                            <text class="small block" wx:if="{{!dictInfo.enough}}">至少勾 5 个词才会生成听写步骤</text>
+                        <view class="grow">
+                            <text class="small">听写词：已勾 {{dictInfo.count}} 个（不限数量）</text>
+                            <text class="small block" wx:if="{{!dictInfo.enough}}">勾上词就会生成听写步骤，勾几个都可以</text>
                         </view>
                         <button class="btn btn-soft btn-sm" data-uid="{{dictInfo.uid}}" bindtap="openDictPanel">{{dictInfo.enough ? '看 / 改听写词' : '去选听写词'}}</button>
                     </view>
@@ -265,6 +265,11 @@
             <text class="small">已选 {{wordPanel.selectedCount}} 个</text>
         </view>
         <text class="small block">{{wordPanel.hint}}</text>
+        <view class="row mt8">
+            <button class="link-btn" bindtap="selectAllWords">全选</button>
+            <button class="link-btn ml16" bindtap="clearAllWords">全不选</button>
+            <text class="small grow"></text>
+        </view>
         <view class="panel-body">
             <view class="panel-group" wx:for="{{wordPanel.groups}}" wx:for-item="g" wx:key="label">
                 <text class="panel-group-label">{{g.label}}</text>

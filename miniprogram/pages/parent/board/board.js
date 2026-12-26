@@ -214,7 +214,7 @@ Page({
         wx.showModal({
             title: '删掉这条老师任务？',
             content: '会移除它排出的 ' + relatedSteps + ' 步和对应日程提醒，并清掉本机保存的老师原话。已得到的星星不会扣。',
-            confirmText: '删除并清原文',
+            confirmText: '删除',
             cancelText: '先留着',
             success: (res) => {
                 if (!res.confirm) return;

@@ -163,3 +163,14 @@
 - 影响：新增 `miniprogram/` 整个工程与 `content/scripts/build_mp_data.py`；根 `README.md`、PRD v0.8 §10、核对清单 v0.6 §7、规格 v1.1 附录 A 同步更新。
 - 验证：`check-project.js` ALL PASS；`test-planner.js` 20/20；`smoke-pages.js` 8/8（Node 模拟 `wx` 走通确认→加入计划→任务板→内容签字→工具）；`validate_content.py` ALL PASS（内容未改动）。
 - 未覆盖：本机未检测到微信开发者工具（`/Applications/wechatwebdevtools.app` 不存在），**未编译、未在模拟器或真机预览**；语音、拍照 OCR、英语音频、pypinyin 静态题、错题「再见面」盒未做（按 1A / M1.5 范围）；奖励固定 4 项、专注段 10/15 两档。
+
+## ADR-019 词表选词不限数量 + 修复任务删除按钮无反应
+- 日期：2026-12-26 晚｜状态：**已执行**
+- 触发：家长试用后反馈「写字表和词语表不要做数量限制，程序里面任务删除按钮按下没反应」。
+- 决策：
+  1. **取消选词数量限制**：词语表在抄写 / 听写中均可任意勾选——移除抄写「每单元至少 4 个、最多 12 个、最多 5 组」与听写「5～10 个、不足 5 个不出步、截断前 10 个」；4 词一组 / 5 词一组只作步骤分组步长，不再限制总词数；至少勾 1 个词即生成步骤，清空才不出步并给提示；选词面板新增「全选 / 全不选」；`copy` / `dictation` 模板同步去掉 12 / 10 上限。「只留最小必做」作为显式按钮保留（抄写每单元 4 词 / 听写 5 词 / 朗读只读第 1 单元 / 打印 1 张）。
+  2. **修复删除按钮无反应**：根因是 `wx.showModal` 要求 `confirmText / cancelText` 最多 4 个汉字，超过时 API 直接失败，弹窗不出现，看起来像按钮没反应。修复：`pages/parent/board/board.js`「删除整条」确认按钮「删除并清原文」→「删除」；`pages/parent/confirm/confirm.js`「只留最小必做」确认按钮 →「只留必做」。
+  3. **防回归**：`scripts/check-project.js` 新增扫描所有页面 JS 中 `confirmText / cancelText` 超过 4 字的写法并直接报错；`scripts/smoke-pages.js` 的 `wx.showModal` 模拟同一 4 字限制（超限即失败并整体判失败）；`scripts/test-planner.js` 更新听写用例并新增「词表不限数量」用例。
+- 影响：`miniprogram/utils/planner.js`、`pages/parent/confirm/confirm.{js,wxml}`、`pages/parent/board/board.js`、`utils/parser.js`（选项元数据 `pick_count: 'any'`）、三个校验脚本与相关文档。
+- 验证：`test-planner.js` **21/21**；`smoke-pages.js` **8/8**；`check-project.js` **ALL PASS**（149 处事件 / 631 个 class / 按钮文案全部 ≤ 4 字）；`validate_content.py` ALL PASS。
+- 未变：词只从已签字的词语表取；孩子端禁用词命中 0；可选准备、20:30 后默认明天、超量顺延、日期/移除/最小必做在重算后保留等规则不变。
