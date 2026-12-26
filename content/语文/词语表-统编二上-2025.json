@@ -5,18 +5,34 @@
     "source_pages": "p116-118",
     "imported_at": "2026-12-26",
     "book_stated_total": 236,
-    "note": "印刷词表依据家长拍摄的教材《词语表》p116-118 逐词转录，共 236 词，与书页标注‘共236个词’一致（此前疑似多计的‘宽广’经复核为印刷词，保留；‘金桂’经复核为手写补充词，已移入手写列表）。页面铅笔手写补充词共 110 条，单独列在每课 handwritten 字段，未与印刷词表混计；其中 8 条字迹较模糊已标 verify=true，请家长核对。",
-    "status_rule": "所有词条均为 needs_parent（待家长核对），核对签字前不进入孩子端",
+    "note": "印刷词表依据家长拍摄的教材《词语表》p116-118 逐词转录，共 236 词，与书页标注‘共236个词’一致（‘宽广’经复核为印刷词保留；‘金桂’经复核为手写补充词，移入手写列表）。页面铅笔手写补充词转录 110 条，经家长 2026-12-26 核对指出第9课无「犬」字，删除后为 109 条，仍单列于每课 handwritten 字段；其中 7 条字迹较模糊已标 verify=true（午休/肥肉/直尺/金银/第九/地洞/是呢），家长已回复「语文签字」确认。",
+    "status_rule": "全部 27 课次已由家长 2026-12-26 回复「语文签字」，status=signed，可进入孩子端。",
     "printed_total": 236,
-    "handwritten_total": 110,
-    "total": 346,
+    "handwritten_total": 109,
+    "total": 345,
     "counts": {
       "lessons": 27,
       "printed": 236,
-      "handwritten": 110,
-      "total": 346
+      "handwritten": 109,
+      "total": 345
     },
-    "printed_status": "印刷词表 needs_parent（待家长签字）；手写补充词同为 needs_parent"
+    "printed_status": "已签字（signed）",
+    "sign": {
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「语文签字」，并核对指出第9课手写词中无「犬」字",
+      "scope": "27 课次、印刷 236 词 + 手写补充 109 条（共 345 词条）",
+      "correction": "第9课《日月潭》手写词「犬」经家长核对书页不存在，已删除（原 110 条手写 → 109 条）"
+    },
+    "verify_remaining": [
+      "午休",
+      "肥肉",
+      "直尺",
+      "金银",
+      "第九",
+      "地洞",
+      "是呢"
+    ]
   },
   "hear_tip": "听写读词时使用‘词语+短句语境’防同音歧义；例如‘苹果，红红的苹果’。不读单字，不显示红叉。 手写补充词同样按「词语+语境短句」读，仅家长核对/签字后进入孩子端。",
   "lessons": [
@@ -42,7 +58,7 @@
         "宽广"
       ],
       "count": 12,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -54,7 +70,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 2
+      "handwritten_count": 2,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-1-2",
@@ -79,7 +97,7 @@
         "你们"
       ],
       "count": 13,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -91,7 +109,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 2
+      "handwritten_count": 2,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-1-3",
@@ -114,7 +134,7 @@
         "知识"
       ],
       "count": 11,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -126,7 +146,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 2
+      "handwritten_count": 2,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-2-识字1",
@@ -142,7 +164,7 @@
         "欢笑"
       ],
       "count": 4,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -166,7 +188,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 5
+      "handwritten_count": 5,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-2-识字2",
@@ -183,7 +207,7 @@
         "开花"
       ],
       "count": 5,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -195,7 +219,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 2
+      "handwritten_count": 2,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-2-识字3",
@@ -214,7 +240,7 @@
         "保护"
       ],
       "count": 7,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -222,7 +248,9 @@
           "verify": true
         }
       ],
-      "handwritten_count": 1
+      "handwritten_count": 1,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-2-识字4",
@@ -241,7 +269,7 @@
         "心里"
       ],
       "count": 7,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -261,7 +289,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 4
+      "handwritten_count": 4,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-3-4",
@@ -282,7 +312,7 @@
         "彩云"
       ],
       "count": 9,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p116 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -306,7 +336,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 5
+      "handwritten_count": 5,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-3-5",
@@ -328,7 +360,7 @@
         "出门"
       ],
       "count": 10,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -352,7 +384,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 5
+      "handwritten_count": 5,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-3-6",
@@ -376,7 +410,7 @@
         "后来"
       ],
       "count": 12,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -400,7 +434,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 5
+      "handwritten_count": 5,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-4-7",
@@ -411,7 +447,7 @@
       "page": 117,
       "words": [],
       "count": 0,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p117 页边/页脚手写补充词（2026-12-26，家长拍照转录）",
       "note": "本课为古诗二首，印刷《词语表》未列词语，仅有手写补充词",
       "handwritten": [
@@ -456,7 +492,9 @@
           "verify": true
         }
       ],
-      "handwritten_count": 10
+      "handwritten_count": 10,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-4-8",
@@ -475,7 +513,7 @@
         "仙女"
       ],
       "count": 7,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -487,7 +525,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 2
+      "handwritten_count": 2,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-4-9",
@@ -508,7 +548,7 @@
         "中外"
       ],
       "count": 9,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -540,15 +580,14 @@
           "verify": false
         },
         {
-          "word": "犬",
-          "verify": true
-        },
-        {
           "word": "小猫",
           "verify": false
         }
       ],
-      "handwritten_count": 9
+      "handwritten_count": 8,
+      "note": "手写词「犬」经家长 2026-12-26 核对书页不存在，已删除",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-4-10",
@@ -574,7 +613,7 @@
         "有名"
       ],
       "count": 14,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -586,7 +625,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 2
+      "handwritten_count": 2,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-5-11",
@@ -605,7 +646,7 @@
         "抬头"
       ],
       "count": 7,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -617,7 +658,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 2
+      "handwritten_count": 2,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-5-12",
@@ -643,7 +686,7 @@
         "出来"
       ],
       "count": 14,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -663,7 +706,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 4
+      "handwritten_count": 4,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-5-13",
@@ -684,7 +729,7 @@
         "奇怪"
       ],
       "count": 9,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -708,7 +753,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 5
+      "handwritten_count": 5,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-6-14",
@@ -726,7 +773,7 @@
         "道路"
       ],
       "count": 6,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -742,7 +789,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 3
+      "handwritten_count": 3,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-6-15",
@@ -764,7 +813,7 @@
         "白天"
       ],
       "count": 10,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -776,7 +825,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 2
+      "handwritten_count": 2,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-6-16",
@@ -798,7 +849,7 @@
         "欢乐"
       ],
       "count": 10,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p117 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -818,7 +869,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 4
+      "handwritten_count": 4,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-6-17",
@@ -837,7 +890,7 @@
         "消息"
       ],
       "count": 7,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p118 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -861,7 +914,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 5
+      "handwritten_count": 5,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-7-18",
@@ -872,7 +927,7 @@
       "page": 118,
       "words": [],
       "count": 0,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p118 页边/页脚手写补充词（2026-12-26，家长拍照转录）",
       "note": "本课为古诗二首，印刷《词语表》未列词语，仅有手写补充词",
       "handwritten": [
@@ -909,7 +964,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 8
+      "handwritten_count": 8,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-7-19",
@@ -934,7 +991,7 @@
         "消失"
       ],
       "count": 13,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p118 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -946,7 +1003,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 2
+      "handwritten_count": 2,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-7-20",
@@ -970,7 +1029,7 @@
         "白云"
       ],
       "count": 12,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p118 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -990,7 +1049,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 4
+      "handwritten_count": 4,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-8-21",
@@ -1012,7 +1073,7 @@
         "这么"
       ],
       "count": 10,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p118 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -1040,7 +1101,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 6
+      "handwritten_count": 6,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-8-22",
@@ -1058,7 +1121,7 @@
         "和好"
       ],
       "count": 6,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p118 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -1090,7 +1153,9 @@
           "verify": false
         }
       ],
-      "handwritten_count": 7
+      "handwritten_count": 7,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YW-CB-8-23",
@@ -1114,7 +1179,7 @@
         "远方"
       ],
       "count": 12,
-      "status": "needs_parent",
+      "status": "signed",
       "source": "教材《词语表》p118 家长拍照转录（2026-12-26）",
       "handwritten": [
         {
@@ -1126,7 +1191,9 @@
           "verify": true
         }
       ],
-      "handwritten_count": 2
+      "handwritten_count": 2,
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     }
   ]
 }

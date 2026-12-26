@@ -2,7 +2,7 @@
 """生成苏教版二上数学题库（程序生成 + 自动校验）。
 用法：python3 content/scripts/gen_math.py
 范围：100 以内加减、表内乘除、认识三位数、有余数的除法、图文题。
-家长已签字：原有 150 题（口算 120 + 应用题 30）status=signed；新增 80 题 status=auto_ok，待家长审核。
+家长已签字：原有 150 题（口算 120 + 应用题 30）2026-12-26 第一轮签字；新增 80 题（三位数 30 + 有余数除法 30 + 图文题 20）同日回复「新增数学签字」，全部 230 题 status=signed。
 """
 import json, random
 from pathlib import Path
@@ -13,6 +13,7 @@ OUT = ROOT / "content" / "数学"
 OUT.mkdir(parents=True, exist_ok=True)
 
 SIGN_INFO = {"signed_by": "家长", "signed_at": "2026-12-26", "sign_note": "家长回复「数学同意签字」"}
+SIGN_INFO_V2 = {"signed_by": "家长", "signed_at": "2026-12-26", "sign_note": "家长回复「新增数学签字」"}
 
 
 def add_questions():
@@ -164,7 +165,7 @@ def three_digit():
             return False
         seen.add(prompt)
         out.append({"type": "三位数", "subtype": sub, "prompt": prompt, "answer": answer, "check": check,
-                    "hint": hint, "unit": U, "basis": BASIS, "source": "程序生成+自动校验", "status": "auto_ok"})
+                    "hint": hint, "unit": U, "basis": BASIS, "source": "程序生成+自动校验", "status": "signed", **SIGN_INFO_V2})
         return True
 
     # 组成（4）
@@ -227,7 +228,7 @@ def remainder():
         seen.add(prompt)
         out.append({"type": "有余数除法", "subtype": sub, "kind": kind, "prompt": prompt, "answer": answer,
                     "check": check, "hint": hint, "unit": U, "basis": BASIS,
-                    "source": "程序生成+自动校验", "status": "auto_ok"})
+                    "source": "程序生成+自动校验", "status": "signed", **SIGN_INFO_V2})
         return True
 
     # 计算（12）：a ÷ b = q …… r
@@ -307,7 +308,7 @@ def picture():
                     "figure": figure, "check": check, "hint": hint,
                     "unit": "综合（表内乘除、有余数、100 以内加减）",
                     "basis": "苏教版二上（2025修订）表内乘除法 / 100 以内加减法 / 有余数的除法",
-                    "source": "程序生成+自动校验（emoji 图示）", "status": "auto_ok"})
+                    "source": "程序生成+自动校验（emoji 图示）", "status": "signed", **SIGN_INFO_V2})
         return True
 
     def fig(emoji, rows, alt):
@@ -376,9 +377,10 @@ doc = {
         "generated_at": "2026-12-26", "seed": 20261226,
         "counts": {"口算": len(oral), "应用题": len(word), "三位数": len(sw), "有余数除法": len(ys),
                    "图文题": len(tw), "total": len(oral) + len(word) + len(sw) + len(ys) + len(tw),
-                   "signed": len(oral) + len(word), "auto_ok": len(sw) + len(ys) + len(tw)},
+                   "signed": len(oral) + len(word) + len(sw) + len(ys) + len(tw), "auto_ok": 0,
+                   "signed_round1": len(oral) + len(word), "signed_round2": len(sw) + len(ys) + len(tw)},
         "scope_note": "按家长 2026-12-26 确认范围生成：100 以内加减口算及应用题、表内乘除法口算及应用题、认识三位数、有余数的除法、图文题。未生成：算盘、七巧板、方向、人民币购物等需实物/图示配套的内容。",
-        "status_rule": "原有 150 题（口算 120 + 应用题 30）已由家长签字 status=signed；新增 80 题（三位数 30 + 有余数除法 30 + 图文题 20）status=auto_ok，待家长审核签字后才进入孩子端。",
+        "status_rule": "全部 230 题已由家长签字 status=signed：第一轮 150 题（口算 120 + 应用题 30，2026-12-26「数学同意签字」）；第二轮新增 80 题（三位数 30 + 有余数除法 30 + 图文题 20，2026-12-26「新增数学签字」）。全部可进入孩子端。",
     },
     "oral": oral, "word": word, "three_digit": sw, "remainder": ys, "picture": tw,
 }

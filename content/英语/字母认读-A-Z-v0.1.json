@@ -5,8 +5,13 @@
     "generated_at": "2026-12-26",
     "count": 26,
     "scope_note": "A-Z 字母名与字形认读（字母认读层），配合《自然拼读-从0起步-v0.1.json》的字母音层使用；不依赖教材单元。",
-    "status_rule": "全部 auto_ok，待家长审核签字后进入孩子端。",
-    "role": "字母名/形认读（26 条）"
+    "status_rule": "全部 26 条已由家长 2026-12-26 回复「英语签字」，status=signed，可进入孩子端。",
+    "role": "字母名/形认读（26 条）",
+    "sign": {
+      "signed_by": "家长",
+      "signed_at": "2026-12-26",
+      "sign_note": "家长回复「英语签字」"
+    }
   },
   "letters": [
     {
@@ -15,8 +20,10 @@
       "lower": "a",
       "example_word": "apple",
       "example_cn": "苹果",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-02",
@@ -24,8 +31,10 @@
       "lower": "b",
       "example_word": "ball",
       "example_cn": "球",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-03",
@@ -33,8 +42,10 @@
       "lower": "c",
       "example_word": "cat",
       "example_cn": "猫",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-04",
@@ -42,8 +53,10 @@
       "lower": "d",
       "example_word": "dog",
       "example_cn": "狗",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-05",
@@ -51,8 +64,10 @@
       "lower": "e",
       "example_word": "egg",
       "example_cn": "鸡蛋",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-06",
@@ -60,8 +75,10 @@
       "lower": "f",
       "example_word": "fish",
       "example_cn": "鱼",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-07",
@@ -69,8 +86,10 @@
       "lower": "g",
       "example_word": "grape",
       "example_cn": "葡萄",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-08",
@@ -78,8 +97,10 @@
       "lower": "h",
       "example_word": "hat",
       "example_cn": "帽子",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-09",
@@ -87,8 +108,10 @@
       "lower": "i",
       "example_word": "ice",
       "example_cn": "冰",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-10",
@@ -96,8 +119,10 @@
       "lower": "j",
       "example_word": "juice",
       "example_cn": "果汁",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-11",
@@ -105,8 +130,10 @@
       "lower": "k",
       "example_word": "kite",
       "example_cn": "风筝",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-12",
@@ -114,8 +141,10 @@
       "lower": "l",
       "example_word": "lion",
       "example_cn": "狮子",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-13",
@@ -123,8 +152,10 @@
       "lower": "m",
       "example_word": "moon",
       "example_cn": "月亮",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-14",
@@ -132,8 +163,10 @@
       "lower": "n",
       "example_word": "nose",
       "example_cn": "鼻子",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-15",
@@ -141,8 +174,10 @@
       "lower": "o",
       "example_word": "orange",
       "example_cn": "橙子",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-16",
@@ -150,8 +185,10 @@
       "lower": "p",
       "example_word": "pen",
       "example_cn": "钢笔",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-17",
@@ -159,8 +196,10 @@
       "lower": "q",
       "example_word": "queen",
       "example_cn": "女王",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-18",
@@ -168,8 +207,10 @@
       "lower": "r",
       "example_word": "rabbit",
       "example_cn": "兔子",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-19",
@@ -177,8 +218,10 @@
       "lower": "s",
       "example_word": "sun",
       "example_cn": "太阳",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-20",
@@ -186,8 +229,10 @@
       "lower": "t",
       "example_word": "tiger",
       "example_cn": "老虎",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-21",
@@ -195,8 +240,10 @@
       "lower": "u",
       "example_word": "umbrella",
       "example_cn": "雨伞",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-22",
@@ -204,8 +251,10 @@
       "lower": "v",
       "example_word": "van",
       "example_cn": "小货车",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-23",
@@ -213,8 +262,10 @@
       "lower": "w",
       "example_word": "water",
       "example_cn": "水",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-24",
@@ -222,8 +273,10 @@
       "lower": "x",
       "example_word": "box",
       "example_cn": "盒子（含 x 音）",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-25",
@@ -231,8 +284,10 @@
       "lower": "y",
       "example_word": "yellow",
       "example_cn": "黄色",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     },
     {
       "id": "YY-AZ-26",
@@ -240,8 +295,10 @@
       "lower": "z",
       "example_word": "zoo",
       "example_cn": "动物园",
-      "status": "auto_ok",
-      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）"
+      "status": "signed",
+      "basis": "课标英语预备级 视听说起步；字母认读（通用内容，不依赖教材单元词表）",
+      "signed_by": "家长",
+      "signed_at": "2026-12-26"
     }
   ]
 }

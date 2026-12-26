@@ -14,14 +14,15 @@ DATE = "2026-12-26"
 
 # ---------- 语文 ----------
 cn = json.load(open(CONTENT / "语文/词语表-统编二上-2025.json", encoding="utf-8"))
+CN_SIGN = cn["meta"]["sign"]
 for l in cn["lessons"]:
     unit = f"第{l['unit']}单元"
     lesson = f"{l['title']}"
     if l["words"]:
         rows.append([l["id"], "语文", "二年级上册", unit, lesson, "词语表听写(印刷词表)",
                      f"《{l['title']}》印刷词语 {l['count']} 个（p{l['page']}）", "见 content/语文/词语表-统编二上-2025.json",
-                     f"教材《词语表》p{l['page']}；课标 识字与写字/阅读", "家长拍照转录", "needs_parent", DATE, "", "",
-                     "；".join(l["words"])])
+                     f"教材《词语表》p{l['page']}；课标 识字与写字/阅读", "家长拍照转录", l["status"], DATE,
+                     CN_SIGN["signed_by"], CN_SIGN["signed_at"], "；".join(l["words"])])
     if l["handwritten"]:
         words = [h["word"] for h in l["handwritten"]]
         verify = [h["word"] for h in l["handwritten"] if h["verify"]]
@@ -30,18 +31,23 @@ for l in cn["lessons"]:
             note += "；后 3 个（接受、句号、哭声）位于页脚并标有『22.』"
         if verify:
             note += f"；字迹待核：{'、'.join(verify)}"
+        if l.get("note"):
+            note += f"；{l['note']}"
         rows.append([l["id"] + "-HW", "语文", "二年级上册", unit, lesson, "手写补充词听写",
                      f"《{l['title']}》手写补充词 {l['handwritten_count']} 个", "见 content/语文/词语表-统编二上-2025.json",
-                     f"教材《词语表》p{l['page']} 页边/页脚手写补充（家长拍照）", "家长拍照转录", "needs_parent", DATE, "", "",
-                     note])
+                     f"教材《词语表》p{l['page']} 页边/页脚手写补充（家长拍照）", "家长拍照转录", l["status"], DATE,
+                     CN_SIGN["signed_by"], CN_SIGN["signed_at"], note])
 
 # ---------- 数学 ----------
 m = json.load(open(CONTENT / "数学/数学题库-苏教二上-v0.2.json", encoding="utf-8"))
 def add_math(q, typ):
     note = q.get("hint", "")
     if q["status"] == "signed":
+        if "新增" in q.get("sign_note", ""):
+            note = (note + "；" if note else "") + f"签字说明：{q['sign_note']}"
         rows.append([q["id"], "数学", "二年级上册", q["unit"], "", typ, q["prompt"], str(q["answer"]), q["basis"],
-                     q.get("source", "程序生成+自动验算"), "signed", DATE, "家长", "2026-12-26", note])
+                     q.get("source", "程序生成+自动验算"), "signed", DATE,
+                     q.get("signed_by", "家长"), q.get("signed_at", DATE), note])
     else:
         rows.append([q["id"], "数学", "二年级上册", q["unit"], "", typ, q["prompt"], str(q["answer"]), q["basis"],
                      q.get("source", "程序生成+自动校验"), "auto_ok", DATE, "", "", note])
@@ -58,26 +64,31 @@ for q in m["picture"]:
 
 # ---------- 英语 ----------
 en_letter = json.load(open(CONTENT / "英语/字母认读-A-Z-v0.1.json", encoding="utf-8"))
+EN_SIGN = en_letter["meta"]["sign"]
+def en_row(x, unit, typ, stem, ans, basis, src, note):
+    rows.append([x["id"], "英语", "从0起步（不依赖教材）", unit, "", typ, stem, ans, basis, src,
+                 x.get("status", "auto_ok"), DATE,
+                 EN_SIGN["signed_by"] if x.get("status") == "signed" else "",
+                 EN_SIGN["signed_at"] if x.get("status") == "signed" else "", note])
 for x in en_letter["letters"]:
-    rows.append([x["id"], "英语", "从0起步（不依赖教材）", "字母认读", "", "字母名/形认读",
-                 f"字母 {x['upper']}{x['lower']}（示例词 {x['example_word']} {x['example_cn']}）", f"{x['upper']}/{x['lower']}",
-                 x["basis"], "通用字母内容", "auto_ok", DATE, "", "", "字母名与字形；示例词为通用词"])
+    en_row(x, "字母认读", "字母名/形认读",
+           f"字母 {x['upper']}{x['lower']}（示例词 {x['example_word']} {x['example_cn']}）", f"{x['upper']}/{x['lower']}",
+           x["basis"], "通用字母内容", "字母名与字形；示例词为通用词")
 
 ph = json.load(open(CONTENT / "英语/自然拼读-从0起步-v0.1.json", encoding="utf-8"))
 for x in ph["letter_sounds"]:
-    rows.append([x["id"], "英语", "从0起步（不依赖教材）", "自然拼读·字母音", "", "字母音认读/听辨",
-                 f"{x['letter']}{x['lower']} 发 {x['sound']}；例词 {x['keyword']}（{x['keyword_cn']}）", x["sound"],
-                 x["basis"], "自然拼读通用内容（英式）", "auto_ok", DATE, "", "",
-                 f"口型：{x['guide']}；字母名 {x['letter_name']} 先不强调"])
+    en_row(x, "自然拼读·字母音", "字母音认读/听辨",
+           f"{x['letter']}{x['lower']} 发 {x['sound']}；例词 {x['keyword']}（{x['keyword_cn']}）", x["sound"],
+           x["basis"], "自然拼读通用内容（英式）", f"口型：{x['guide']}；字母名 {x['letter_name']} 先不强调")
 for x in ph["cvc_words"]:
-    rows.append([x["id"], "英语", "从0起步（不依赖教材）", f"自然拼读·词族 {x['rime']}", "", "CVC 拼读",
-                 f"{x['onset']} + {x['rime']} → {x['word']}（{x['cn']}）", x["word"],
-                 "自然拼读（短元音 CVC）；英语课标预备级 视听说", "自然拼读通用内容（英式）", "auto_ok", DATE, "", "",
-                 f"拆音：{'-'.join(x['word'])}；配图：{'有' if x['emoji'] else '待补'}"])
+    en_row(x, f"自然拼读·词族 {x['rime']}", "CVC 拼读",
+           f"{x['onset']} + {x['rime']} → {x['word']}（{x['cn']}）", x["word"],
+           "自然拼读（短元音 CVC）；英语课标预备级 视听说", "自然拼读通用内容（英式）",
+           f"拆音：{'-'.join(x['word'])}；配图：{'有' if x['emoji'] else '待补（已定用矢量图）'}")
 for x in ph["sight_words"]:
-    rows.append([x["id"], "英语", "从0起步（不依赖教材）", "高频词（整词认读）", "", "高频词认读",
-                 f"{x['word']}（{x['cn']}）", x["word"], "Dolch 高频词（通用）；英语课标预备级 视听说",
-                 "通用高频词", "auto_ok", DATE, "", "", x["note"]])
+    en_row(x, "高频词（整词认读）", "高频词认读",
+           f"{x['word']}（{x['cn']}）", x["word"], "Dolch 高频词（通用）；英语课标预备级 视听说",
+           "通用高频词", x["note"])
 
 out = CONTENT / "审核台账.csv"
 with open(out, "w", encoding="utf-8-sig", newline="") as f:

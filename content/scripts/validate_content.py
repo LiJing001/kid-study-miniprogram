@@ -24,21 +24,25 @@ printed = sum(len(l["words"]) for l in ls)
 hand = sum(l["handwritten_count"] for l in ls)
 check(len(ls) == 27, f"语文课次 27（含第7、18课古诗二首）：实际 {len(ls)}")
 check(printed == cn["meta"]["printed_total"] == 236, f"印刷词表 236 词（与书页标注 236 一致）：{printed}")
-check(hand == cn["meta"]["handwritten_total"] == 110, f"手写补充词 110 条：{hand}")
+check(hand == cn["meta"]["handwritten_total"] == 109, f"手写补充词 109 条（原 110，家长核对删除「犬」）：{hand}")
+check(cn["meta"]["total"] == 345 and cn["meta"]["counts"]["total"] == 345, "语文词条合计 345（印刷 236 + 手写 109）")
+_l9 = next(x for x in ls if x["id"] == "YW-CB-4-9")
+check(_l9["handwritten_count"] == 8 and "犬" not in [h["word"] for h in _l9["handwritten"]], "第9课手写词 8 个且不含「犬」")
 check(all(l["count"] == len(l["words"]) and l["handwritten_count"] == len(l["handwritten"]) for l in ls), "各课 count 与列表长度一致")
 check(cn["meta"]["book_stated_total"] == 236, "书页标注 236 已记录")
 words_all = [w for l in ls for w in l["words"]]
 hand_all = [h["word"] for l in ls for h in l["handwritten"]]
 check("宽广" in words_all and "金桂" not in words_all, "宽广 归印刷；金桂 归手写补充")
+check("犬" not in hand_all, "手写词「犬」已按家长核对删除（第9课）")
 check("金桂" in hand_all and "年轮" in hand_all and "五谷丰登" in hand_all and "孤舟" in hand_all, "手写补充词抽查存在（金桂/年轮/五谷丰登/孤舟）")
 check(len(set(words_all)) == 236, "印刷词表 236 词无重复")
 check(all(len(w) >= 1 for w in words_all + hand_all), "词条无空串")
-check(all(l["status"] == "needs_parent" for l in ls), "语文 27 课次全部 needs_parent（未直接放行）")
+check(all(l["status"] == "signed" for l in ls) and cn["meta"]["sign"]["signed_by"] == "家长", "语文 27 课次全部 signed（家长 2026-12-26 语文签字）")
 for no in ("7", "18"):
     l = next(x for x in ls if x["lesson_no"] == no)
     check(l["words"] == [] and l["handwritten_count"] > 0 and l["title"] == "古诗二首", f"第{no}课古诗二首仅手写补充词")
 vflag = [h["word"] for l in ls for h in l["handwritten"] if h["verify"]]
-check(len(vflag) == 8, f"低置信手写词 8 条已标 verify（{ '、'.join(vflag) }）")
+check(len(vflag) == 7, f"低置信手写词 7 条仍标 verify 留痕（{ '、'.join(vflag) }）")
 # 同课印刷词与手写词不重
 dup_same = [(l["lesson_no"], w) for l in ls for w in l["handwritten"] if w["word"] in l["words"]]
 check(not dup_same, f"同课手写词不与印刷词重复（异常：{dup_same[:3]}）")
@@ -48,7 +52,7 @@ m = json.load(open(ROOT / "content/数学/数学题库-苏教二上-v0.2.json", 
 cnt = m["meta"]["counts"]
 check((len(m["oral"]), len(m["word"]), len(m["three_digit"]), len(m["remainder"]), len(m["picture"])) == (120, 30, 30, 30, 20),
       "数学题量：口算120 应用题30 三位数30 有余数30 图文20")
-check(cnt["total"] == 230 and cnt["signed"] == 150 and cnt["auto_ok"] == 80, f"数学计数：总230 signed150 auto_ok80（实际 {cnt}）")
+check(cnt["total"] == 230 and cnt["signed"] == 230 and cnt["auto_ok"] == 0 and cnt["signed_round1"] == 150 and cnt["signed_round2"] == 80, f"数学计数：总230 全部 signed（首轮150+新增80）（实际 {cnt}）")
 
 errs = []
 for q in m["oral"]:
@@ -117,7 +121,7 @@ check(not tw_errs, f"图文题 20 题校验通过（图示数量与题干一致�
 all_math = m["oral"] + m["word"] + m["three_digit"] + m["remainder"] + m["picture"]
 check(len({q["id"] for q in all_math}) == 230 and len({q["prompt"] for q in all_math}) == 230, "数学 230 题 ID 与题干均唯一")
 check(all(q["status"] == "signed" for q in m["oral"] + m["word"]), "原 150 题（口算+应用题）已 signed")
-check(all(q["status"] == "auto_ok" for q in m["three_digit"] + m["remainder"] + m["picture"]), "新增 80 题 auto_ok 待家长签字")
+check(all(q["status"] == "signed" and q.get("signed_by") == "家长" and q.get("signed_at") == "2026-12-26" and "新增数学签字" in q.get("sign_note", "") for q in m["three_digit"] + m["remainder"] + m["picture"]), "新增 80 题已 signed（家长回复「新增数学签字」）")
 check(all(q.get("signed_by") == "家长" and q.get("signed_at") == "2026-12-26" for q in m["oral"] + m["word"]), "150 题签字人与日期已记录")
 
 # ---------------- 英语 ----------------
@@ -135,7 +139,9 @@ check(len(ph["sight_words"]) == 40 and len({x["word"] for x in ph["sight_words"]
 wk = ph["weeks"]
 check([w["week"] for w in wk] == list(range(1, 9)), "8 周计划完整")
 check(sum(len(w["families"]) for w in wk[4:]) == 12 and all(len(w["sight"]) == 10 for w in wk[4:]), "第 5～8 周覆盖 12 词族、40 高频词")
-check(all(x["status"] == "auto_ok" for x in ph["letter_sounds"] + ph["cvc_words"] + ph["sight_words"]), "英语内容全部 auto_ok（待签字）")
+check(all(x["status"] == "signed" for x in ph["letter_sounds"] + ph["cvc_words"] + ph["sight_words"]), "自然拼读 125 条全部 signed（家长 2026-12-26 英语签字）")
+check(all(x["status"] == "signed" for x in ea["letters"]) and ea["meta"]["sign"]["signed_by"] == "家长", "字母认读 26 条全部 signed")
+check("默认执行" in ph["meta"]["sign"]["defaults_adopted"], "英语签字 4 问按方案默认已记录")
 
 # ---------------- 台账 ----------------
 rows = list(csv.reader(open(ROOT / "content/审核台账.csv", encoding="utf-8-sig")))
@@ -143,7 +149,7 @@ hdr, data = rows[0], [r for r in rows[1:] if any(r)]
 check(len(hdr) == 15 and all(len(r) == 15 for r in data), "台账 15 列")
 check(len(data) == 433, f"台账 433 条（实际 {len(data)}）")
 st = Counter(r[10] for r in data)
-check(st == {"needs_parent": 52, "signed": 150, "auto_ok": 231}, f"台账状态分布：{dict(st)}")
+check(st == {"signed": 433}, f"台账状态分布：{dict(st)}")
 check(all(r[10] in ("draft", "auto_ok", "needs_parent", "rejected", "signed") for r in data), "台账状态取值合法")
 ids_ledger = {r[0] for r in data}
 ids_content = set()
@@ -152,8 +158,12 @@ ids_content |= {q["id"] for q in all_math}
 ids_content |= {x["id"] for x in ea["letters"]} | {x["id"] for x in ph["letter_sounds"] + ph["cvc_words"] + ph["sight_words"]}
 check(ids_ledger == ids_content and len(ids_ledger) == 433, "台账题号与内容 JSON 一一对应")
 check(all(r[11] == "2026-12-26" for r in data), "编写日期完整")
-check(all((r[12] == "家长" and r[13] == "2026-12-26") if r[10] == "signed" else r[12] == "" for r in data), "仅 signed 行有审核人/审核日期")
-check(not any(r[10] == "signed" for r in data if r[1] in ("语文", "英语")), "语文/英语尚无 signed，未直接进孩子端")
+check(all(r[12] == "家长" and r[13] == "2026-12-26" for r in data), "全部 433 行审核人为家长、审核日期 2026-12-26")
+check(all(r[10] == "signed" for r in data), "全部 433 条 signed，可进入孩子端")
+_hw9 = [r for r in data if r[0] == "YW-CB-4-9-HW"]
+check(len(_hw9) == 1 and "犬" in _hw9[0][14] and "不存在" in _hw9[0][14] and "8 个" in _hw9[0][14], "台账第9课手写行已记录删除「犬」并按 8 个计")
+_hw = sum(1 for r in data if r[1] == "语文" and r[5] == "手写补充词听写")
+check(_hw == 27, f"语文手写补充行覆盖 27 课次（实际 {_hw}）")
 
 print("\nRESULT:", "ALL PASS" if ok else "FAILED")
 sys.exit(0 if ok else 1)

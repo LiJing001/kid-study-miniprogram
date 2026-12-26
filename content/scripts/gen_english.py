@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """生成英语从 0 起步内容：26 字母音 + 12 个 CVC 词族（59 词）+ 40 个高频词。
 不依赖教材单元；自然拼读（Synthetic Phonics）短元音 CVC 起步。
+家长 2026-12-26 回复「英语签字」，全部条目 status=signed。
 运行：python3 content/scripts/gen_english.py
 """
 import json
@@ -9,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "content" / "英语"
 OUT.mkdir(parents=True, exist_ok=True)
+SIGN_INFO = {"signed_by": "家长", "signed_at": "2026-12-26", "sign_note": "家长回复「英语签字」"}
 
 # letter, letter_name, sound, guide, keyword, kw_cn, emoji
 LETTERS = [
@@ -82,7 +84,7 @@ letters = []
 for i, (L, name, sound, guide, kw, cn, emoji) in enumerate(LETTERS, 1):
     letters.append({"id": f"YY-LS-{i:02d}", "letter": L, "lower": L.lower(), "letter_name": name, "sound": sound,
                     "guide": guide, "keyword": kw, "keyword_cn": cn, "keyword_emoji": emoji,
-                    "status": "auto_ok", "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"})
+                    "status": "signed", **SIGN_INFO, "basis": "自然拼读（Synthetic Phonics）字母音；参考英语课标预备级「视听说」"})
 
 words = []
 for fam, items in FAMILIES:
@@ -90,11 +92,11 @@ for fam, items in FAMILIES:
     for w, cn, emoji in items:
         assert w.endswith(onset_set) and len(w) == len(onset_set) + 1, w
         words.append({"word": w, "cn": cn, "emoji": emoji, "onset": w[: len(w) - len(fam) + 1], "rime": fam,
-                      "status": "auto_ok"})
+                      "status": "signed", **SIGN_INFO})
 for i, x in enumerate(words, 1):
     x["id"] = f"YY-CVC-{i:03d}"
 
-sight = [{"word": w, "cn": cn, "note": "整词认读，不按拼读规则拆", "status": "auto_ok"} for w, cn in SIGHT]
+sight = [{"word": w, "cn": cn, "note": "整词认读，不按拼读规则拆", "status": "signed", **SIGN_INFO} for w, cn in SIGHT]
 for i, x in enumerate(sight, 1):
     x["id"] = f"YY-SW-{i:03d}"
 
@@ -106,8 +108,10 @@ doc = {
         "generated_at": "2026-12-26",
         "daily_minutes": 30, "weeks": 8,
         "counts": {"letter_sounds": len(letters), "cvc_families": len(FAMILIES), "cvc_words": len(words), "sight_words": len(sight)},
-        "status_rule": "全部 auto_ok（待英语专家/家长审核签字）；signed 前不进入孩子端。音频为下一步用审核后的发音录制/TTS 生成。",
+        "status_rule": "全部 151 条（字母认读 26 + 字母音 26 + CVC 59 + 高频词 40）已由家长 2026-12-26 回复「英语签字」，status=signed，可进入孩子端。音频为下一步用审核后的文本生成。",
+        "sign": {"signed_by": "家长", "signed_at": "2026-12-26", "sign_note": "家长回复「英语签字」", "defaults_adopted": "家长未另答 4 问，按方案默认执行：英式口音；高频词保留 40；7 个缺图词用矢量图补；第 5 周开可选 CVC 听写（仅已过关词、不判错）。如需调整可随时改版。", "expert_review": "英语专家复核仍建议在生成音频前完成（不阻塞签字）"},
         "notes": [
+            "2026-12-26 家长签字，按方案默认：英式口音；高频词 40；7 个缺图词（mat/fan/fig/wig/bit/fit/lot）用矢量图；第 5 周开可选 CVC 听写（每周 2 次、每次 3～5 个已过关词、不判错）。",
             "字母音（sound）优先于字母名（letter_name）；先学 /æ/ 再认 A 的名字 /eɪ/，避免把字母名当发音。",
             "首版只教短元音 CVC，不混入 magic e（a_e/i_e/o_e/u_e）、字母组合（sh/ch/th）等进阶规则，放第二阶段。",
             "CVC 词均为可拼读的规则词；高频词多为不规则词（the, said, you 等），用整词认读，不要求拼读。",
